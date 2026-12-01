@@ -48,6 +48,11 @@ body{
 .chart-card h2{font-size:12px;font-weight:600;margin-bottom:8px;color:#f3f4f6}
 .chart-controls{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .chart-controls label{font-size:11px;color:#9ca3af;font-weight:500;white-space:nowrap}
+.date-select{display:flex;align-items:center;gap:4px;font-size:10px;color:#d1d5db;white-space:nowrap}
+.date-select input{font-size:10px;padding:2px 4px;border:1px solid #3f3f46;border-radius:4px;background:#16161b;color:#d1d5db}
+.date-clear{font-size:10px;line-height:1.4;padding:2px 8px;border:1px solid #3f3f46;border-radius:4px;background:transparent;color:#fbbf24;cursor:pointer;white-space:nowrap}
+.date-clear[hidden]{display:none}
+.date-clear:hover{background:rgba(251,191,36,.14)}
 .corr-dd{position:relative;flex-shrink:0}
 .corr-dd-btn{font-size:10px;padding:2px 8px;border:1px solid #3f3f46;border-radius:4px;background:#16161b;color:#d1d5db;cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .corr-dd-btn .caret{font-size:8px;color:#9ca3af}
@@ -124,7 +129,7 @@ td.down{color:#ef4444}
 }
 @media(max-width:480px){
   .chart-controls{flex-wrap:wrap;gap:4px}
-  .chart-controls>label:not(.corr-show){display:none}
+  .chart-controls>label:not(.corr-show):not(.date-select){display:none}
   .zoom-group{width:100%;margin-left:0;justify-content:space-between}
   #corrS2{max-width:none;flex:1;min-width:0}
   .corr-dd{flex:1;min-width:0}
@@ -195,18 +200,20 @@ function fmtEventDate(date){
 }
 
 let currentXauEventMonth;
-function renderXauEvents(month,force){
-  if(!force&&month===currentXauEventMonth) return;
+let currentXauEventDate;
+function renderXauEvents(month,force,date){
+  if(!force&&month===currentXauEventMonth&&(date||null)===currentXauEventDate) return;
   currentXauEventMonth=month;
+  currentXauEventDate=date||null;
   const events=window.XAU_EVENTS;
   if(!Array.isArray(events)) throw new Error('Failed to load XAU event data');
   const list=document.getElementById('xauEventList');
   list.replaceChildren();
-  const monthEvents=month?events.filter(event=>event.month===month):[];
+  const monthEvents=month?events.filter(event=>event.month===month&&(!date||event.date===date)):[];
   if(!monthEvents.length){
     const empty=document.createElement('p');
     empty.className='event-note';
-    empty.textContent=month?`No curated major events for ${month}.`:'Click a month on the chart to see its events.';
+    empty.textContent=date?'No curated major events for this date.':month?`No curated major events for ${month}.`:'Click a date on the chart to see its events.';
     list.append(empty);
     return;
   }
@@ -218,7 +225,7 @@ function renderXauEvents(month,force){
   const items=document.createElement('ul');
   for(const event of monthEvents){
     const li=document.createElement('li');
-    if(event.date){
+    if(event.date&&!date){
       const when=document.createElement('span');
       when.className='xau-event-date';
       when.textContent=fmtEventDate(event.date);
@@ -286,15 +293,34 @@ function render(rows,predictions,dailyRows){
   }
   const monthIndexByMonth={};
   labels.forEach((month,index)=>{monthIndexByMonth[month]=index});
-  const dailyPointsFor=(valueKey)=>daily.filter(row=>row[valueKey]!=null).map(row=>{
-    const index=monthIndexByMonth[row.date.slice(0,7)];
+  const dateToX=date=>{
+    const index=monthIndexByMonth[date.slice(0,7)];
     if(index==null) return null;
-    const [year,month,day]=row.date.split('-').map(Number);
+    const [year,month,day]=date.split('-').map(Number);
     const daysInMonth=new Date(year,month,0).getDate();
-    return {x:index+(day-(daysInMonth+1)/2)/daysInMonth,y:row[valueKey]};
+    return index+(day-(daysInMonth+1)/2)/daysInMonth;
+  };
+  const dateFromX=(month,x)=>{
+    const index=monthIndexByMonth[month];
+    if(index==null||x==null) return null;
+    const [year,m]=month.split('-').map(Number);
+    const daysInMonth=new Date(year,m,0).getDate();
+    const day=Math.min(daysInMonth,Math.max(1,Math.round((x-index)*daysInMonth+(daysInMonth+1)/2)));
+    return month+'-'+String(day).padStart(2,'0');
+  };
+  const dailyPoints=daily.map(row=>{
+    const x=dateToX(row.date);
+    if(x==null) return null;
+    return {
+      date:row.date,
+      x,
+      close:row.close,
+      comexClose:row.comexClose
+    };
   }).filter(Boolean);
-  const dailyXauPoints=dailyPointsFor('close');
-  const dailyComexGoldPoints=dailyPointsFor('comexClose');
+  const dailyPointByDate=new Map(dailyPoints.map(point=>[point.date,point]));
+  const dailyXauPoints=dailyPoints.filter(point=>point.close!=null).map(point=>({x:point.x,y:point.close}));
+  const dailyComexGoldPoints=dailyPoints.filter(point=>point.comexClose!=null).map(point=>({x:point.x,y:point.comexClose}));
   const gprices=[...new Array(preLabels.length).fill(null),...goldMonths.map(m=>num(M[m].au9999_close)),...new Array(extMonths.length).fill(null),...new Array(labels.length-preLabels.length-goldMonths.length-extMonths.length).fill(null)];
   const col=key=>labels.map(m=>{const r=M[m];return r&&r[key]!==''?num(r[key]):null});
   const usdOnLabels=col('usd_index');
@@ -459,7 +485,7 @@ function render(rows,predictions,dailyRows){
   };
 
   let hoverValues;
-  let pinnedXauMonth=null;
+  let pinnedDate=null;
   function hoverValue(dataset,value){
     if(value==null||!Number.isFinite(value)) return null;
     const axis=dataset.yAxisID;
@@ -495,8 +521,37 @@ function render(rows,predictions,dailyRows){
     hoverValues.innerHTML=`<span class="hover-month">${esc(labels[index]||'')}</span>${values.join('')}`;
   }
 
+  function isCurveVisible(chart,label){
+    const index=chart.data.datasets.findIndex(dataset=>dataset.label===label);
+    return index>=0&&!chart.data.datasets[index].hidden&&!chart.getDatasetMeta(index).hidden;
+  }
+
+  function showValuesForDate(chart,date){
+    const point=dailyPointByDate.get(date);
+    const values=[];
+    if(!point) values.push('<span class="hover-value">No daily close on this date</span>');
+    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose']]){
+      if(!point||point[key]==null||!isCurveVisible(chart,label)) continue;
+      const dataset=chart.data.datasets.find(ds=>ds.label===label);
+      const value=hoverValue(dataset,point[key]);
+      if(value) values.push(value);
+    }
+    const monthIndex=monthIndexByMonth[date.slice(0,7)];
+    if(monthIndex!=null){
+      const monthlyValues=chart.data.datasets
+        .filter((dataset,index)=>{
+          const meta=chart.getDatasetMeta(index);
+          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel;
+        })
+        .map(dataset=>hoverValue(dataset,dataset.data[monthIndex]))
+        .filter(Boolean);
+      values.push(...monthlyValues);
+    }
+    hoverValues.innerHTML=values.join('');
+  }
+
   function updateHoverValues(chart){
-    if(pinnedXauMonth!=null) return;
+    if(pinnedDate!=null) return;
     const active=chart._active||[];
     if(!active.length){
       hoverValues.textContent='';
@@ -506,15 +561,75 @@ function render(rows,predictions,dailyRows){
   }
 
   function updateXauPanel(){
-    xauEventsEl.classList.toggle('pinned',pinnedXauMonth!=null);
+    xauEventsEl.classList.toggle('pinned',pinnedDate!=null);
   }
 
-  function setPin(month){
-    pinnedXauMonth=month;
+  function clearPin(){
+    pinnedDate=null;
+    dateInput.value='';
+    dateClear.hidden=true;
     updateXauPanel();
-    showValuesForIndex(chart,labels.indexOf(pinnedXauMonth));
-    renderXauEvents(pinnedXauMonth,true);
+    hoverValues.textContent='';
+    renderXauEvents(null,true);
     chart.render();
+  }
+
+  function revealDate(date){
+    const x=dateToX(date);
+    if(x==null||!chart.scales.x) return;
+    const scale=chart.scales.x;
+    const min=Number.isFinite(scale.min)?scale.min:chart.options.scales.x.min;
+    const max=Number.isFinite(scale.max)?scale.max:chart.options.scales.x.max;
+    if(x>=min&&x<=max) return;
+    const span=max-min||1;
+    const lower=Math.max(0,x-span/2);
+    const upper=Math.min(labels.length-1,x+span/2);
+    chart.options.scales.x.min=lower;
+    chart.options.scales.x.max=upper;
+    chart.update('none');
+    updateZoomReset();
+  }
+
+  function setPinDate(date,reveal){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    if(reveal) revealDate(date);
+    pinnedDate=date;
+    dateInput.value=date;
+    dateClear.hidden=false;
+    updateXauPanel();
+    showValuesForDate(chart,date);
+    renderXauEvents(date.slice(0,7),true,date);
+    chart.render();
+  }
+
+  function pixelToXIndex(scale,pixel){
+    const first=scale.getPixelForValue(0);
+    const second=scale.getPixelForValue(1);
+    if(!Number.isFinite(first)||!Number.isFinite(second)||first===second){
+      const value=scale.getValueForPixel(pixel);
+      return Number.isFinite(value)?value:null;
+    }
+    return (pixel-first)/(second-first);
+  }
+
+  function nearestDailyDate(chart,pixel){
+    const scale=chart.scales.x;
+    const xIndex=pixelToXIndex(scale,pixel);
+    if(xIndex==null) return null;
+    let best=null;
+    let bestDistance=Infinity;
+    for(const point of dailyPoints){
+      const distance=Math.abs(point.x-xIndex);
+      if(distance<bestDistance){
+        best=point;
+        bestDistance=distance;
+      }
+    }
+    if(!best) return null;
+    const bestPixel=scale.getPixelForValue(best.x);
+    const monthPixel=Math.abs(scale.getPixelForValue(1)-scale.getPixelForValue(0));
+    const threshold=Math.max(8,Math.min(24,monthPixel/2));
+    return Number.isFinite(bestPixel)&&Math.abs(bestPixel-pixel)<=threshold?best.date:null;
   }
 
   function r2(pairs){
@@ -629,6 +744,8 @@ function render(rows,predictions,dailyRows){
           <span class="zoom-hint">Drag right for earlier data &middot; Shift-drag to zoom</span>
           <button type="button" class="zoom-reset" id="zoomReset" hidden>Reset view</button>
         </div>
+        <label class="date-select" for="dateSelect">Date: <input type="date" id="dateSelect" min="${daily[0]?.date||''}" max="${daily.at(-1)?.date||''}"></label>
+        <button type="button" class="date-clear" id="dateClear" hidden>Clear</button>
         <div class="corr-dd" id="corrDD">
           <button class="corr-dd-btn" id="corrDDToggle" type="button">Select curves <span class="caret">&#9662;</span></button>
           <div class="corr-dd-panel" id="corrDDPanel">
@@ -665,6 +782,8 @@ function render(rows,predictions,dailyRows){
 
   hoverValues=document.getElementById('hoverValues');
   const xauEventsEl=document.getElementById('xauEvents');
+  const dateInput=document.getElementById('dateSelect');
+  const dateClear=document.getElementById('dateClear');
   const chart=new Chart(document.getElementById('priceChart'),{
     type:'line',
     data:{
@@ -1448,12 +1567,12 @@ function render(rows,predictions,dailyRows){
       id:'crosshair',
       afterDraw(chart){
         updateHoverValues(chart);
-        const pinned=pinnedXauMonth!=null;
+        const pinned=pinnedDate!=null;
         let x=null;
         if(pinned){
-          const idx=labels.indexOf(pinnedXauMonth);
-          if(idx>=0){
-            const px=chart.scales.x.getPixelForValue(idx);
+          const xIndex=dateToX(pinnedDate);
+          if(xIndex!=null){
+            const px=chart.scales.x.getPixelForValue(xIndex);
             const area=chart.chartArea;
             if(px>=area.left&&px<=area.right) x=px;
           }
@@ -1478,16 +1597,10 @@ function render(rows,predictions,dailyRows){
         ctx.moveTo(x,top);
         ctx.lineTo(x,bot);
         ctx.stroke();
-        if(pinned){
-          ctx.font='10px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-          ctx.textAlign=x>chart.chartArea.right-52?'right':'left';
-          ctx.fillStyle='#fbbf24';
-          ctx.fillText(pinnedXauMonth,x+(ctx.textAlign==='right'?-4:4),top+10);
-        }
         ctx.restore();
       },
       afterEvent(chart,args){
-        if(pinnedXauMonth!=null) return;
+        if(pinnedDate!=null) return;
         if(args.event.type==='mouseout'||args.event.type==='mouseleave'){
           hoverValues.textContent='';
         }
@@ -1499,9 +1612,12 @@ function render(rows,predictions,dailyRows){
       onClick(evt,els,chart){
         const area=chart.chartArea;
         if(!area||evt.x<area.left||evt.x>area.right||evt.y<area.top||evt.y>area.bottom) return;
-        const idx=chart.scales.x.getValueForPixel(evt.x);
-        if(!(idx>=0&&idx<labels.length)) return;
-        setPin(labels[idx]);
+        const date=nearestDailyDate(chart,evt.x)||(()=>{
+          const idx=chart.scales.x.getValueForPixel(evt.x);
+          if(!(idx>=0&&idx<labels.length)) return null;
+          return dateFromX(labels[Math.round(idx)],pixelToXIndex(chart.scales.x,evt.x));
+        })();
+        if(date) setPinDate(date);
       },
       plugins:{
         legend:{display:false},
@@ -1784,6 +1900,17 @@ function render(rows,predictions,dailyRows){
     chart.options.scales.x.max=defaultEnd;
     chart.update('none');
     updateZoomReset();
+  });
+  dateInput.addEventListener('change',()=>{
+    if(!dateInput.value){
+      clearPin();
+      return;
+    }
+    setPinDate(dateInput.value,true);
+  });
+  dateClear.addEventListener('click',clearPin);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&pinnedDate!=null) clearPin();
   });
   renderXauEvents(null);
   chart.update('none');
