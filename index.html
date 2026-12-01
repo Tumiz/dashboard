@@ -261,8 +261,14 @@ function render(rows,predictions,dailyRows){
   const lastActualMonth=actualMonths.at(-1);
   const extMonths=lastActualMonth?months.filter(m=>m>lastActualMonth):[];
   const [fy,fm]=goldMonths[0].split('-').map(Number);
+  const firstMonth=months[0];
   const preLabels=[];
-  for(let y=2000;y<=fy;y++){const endM=y===fy?fm-1:12;for(let m=1;m<=endM;m++)preLabels.push(y+'-'+String(m).padStart(2,'0'))}
+  const [sy,sm]=firstMonth.split('-').map(Number);
+  for(let y=sy;y<=fy;y++){
+    const startM=y===sy?sm:1;
+    const endM=y===fy?fm-1:12;
+    for(let m=startM;m<=endM;m++) preLabels.push(y+'-'+String(m).padStart(2,'0'));
+  }
   const labels=[...preLabels,...goldMonths];
   const today=new Date();
   const nextQuarterEnd=new Date(today.getFullYear(),(Math.floor(today.getMonth()/3)+2)*3,0);
@@ -1726,9 +1732,10 @@ function render(rows,predictions,dailyRows){
 
   const zoomReset=document.getElementById('zoomReset');
   const lastIdx=labels.length-1;
+  const year2000Idx=Math.max(0,labels.indexOf('2000-01'));
   const firstBtcIdx=btcOnLabels.findIndex(v=>v!=null);
   const firstDailyIdx=daily.length?monthIndexByMonth[daily[0].date.slice(0,7)]:null;
-  const defaultStart=firstDailyIdx!=null?Math.max(0,firstDailyIdx-0.5):(firstBtcIdx>=0?firstBtcIdx:0);
+  const defaultStart=Math.max(year2000Idx,firstDailyIdx!=null?Math.max(0,firstDailyIdx-0.5):(firstBtcIdx>=0?firstBtcIdx:0));
   const nextQuarterEndIdx=labels.indexOf(nextQuarterEndMonth);
   const lastActualIdx=labels.indexOf(lastActualMonth);
   const firstFutureIdx=arr=>{
