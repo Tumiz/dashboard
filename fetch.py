@@ -311,12 +311,55 @@ def fetch_xau():
     )
 
 
+def fetch_comex_gold():
+    """Save AkShare/Sina COMEX closes to the monthly and daily dashboard series."""
+    df = ak.futures_foreign_hist(symbol="GC")[["date", "close"]].copy()
+    df["date"] = pd.to_datetime(df["date"])
+    df = df.dropna(subset=["close"]).sort_values("date").drop_duplicates("date")
+    if df.empty:
+        raise ValueError("COMEX gold (GC) history contained no valid closes")
+    _merge_daily_comex_gold(df)
+    df = last_trading_day_close(df)
+    df["month"] = df["month"].astype(str)
+    update_dashboard(
+        df[["month", "close"]].rename(columns={"close": "comex_gold_close"}).round(1)
+    )
+
+
+def _merge_daily_comex_gold(df: pd.DataFrame, output: str = "daily_series.csv"):
+    """Merge COMEX closes without replacing existing historical source values."""
+    updates = df[["date", "close"]].copy()
+    updates["date"] = pd.to_datetime(updates["date"]).dt.strftime("%Y-%m-%d")
+    updates = updates.rename(columns={"close": "comex_gc_close"})
+    if os.path.exists(output):
+        daily = pd.read_csv(output)
+        daily["date"] = pd.to_datetime(daily["date"]).dt.strftime("%Y-%m-%d")
+    else:
+        daily = pd.DataFrame(columns=["date"])
+    merged = daily.merge(updates, on="date", how="outer", suffixes=("", "_new"))
+    if "comex_gc_close" in daily.columns:
+        merged["comex_gc_close"] = merged["comex_gc_close"].combine_first(
+            merged["comex_gc_close_new"]
+        )
+        merged = merged.drop(columns="comex_gc_close_new")
+    merged = merged.sort_values("date").reset_index(drop=True)
+    merged.to_csv(output, index=False)
+    print(f"Updated {len(merged)} daily rows in {output}")
+
+
 def fetch_daily_series(output: str = "daily_series.csv"):
     """Save daily XAU OHLC joined with the market-implied Fed rate history."""
     xau = _xau_daily_history()
     fed = _fetch_fed_rate_market_implied_daily()
     fed = fed.rename(columns={"quote_date": "date"})
     merged = xau.merge(fed, on="date", how="outer").sort_values("date")
+    if os.path.exists(output):
+        existing = pd.read_csv(output)
+        if "comex_gc_close" in existing.columns:
+            existing["date"] = pd.to_datetime(existing["date"])
+            merged = merged.merge(
+                existing[["date", "comex_gc_close"]], on="date", how="outer"
+            ).sort_values("date")
     merged.to_csv(output, index=False)
     print(f"Saved {len(merged)} daily observations to {output}")
 
@@ -827,6 +870,7 @@ def update_all(timeout: int = TASK_TIMEOUT):
         ("gold_etf_flows", fetch_gold_etf_flows, (), {}),
         ("btc", fetch_btc, (), {}),
         ("xau", fetch_xau, (), {}),
+        ("comex_gold", fetch_comex_gold, (), {}),
         ("xag", fetch_xag, (), {}),
         ("copper", fetch_copper, (), {}),
         ("oil", fetch_oil, (), {}),
@@ -957,6 +1001,7 @@ if __name__ == "__main__":
     parser.add_argument("--gold-etf-flows", action="store_true", help="Fetch monthly global gold ETF flows (tonnes)")
     parser.add_argument("--btc", action="store_true", help="Fetch monthly BTC/USD price")
     parser.add_argument("--xau", action="store_true", help="Fetch monthly XAU/USD (gold spot) price")
+    parser.add_argument("--comex-gold", action="store_true", help="Fetch monthly COMEX gold futures (GC) price, USD/oz")
     parser.add_argument("--daily-series", action="store_true", help="Save daily XAU OHLC with market-implied Fed rates")
     parser.add_argument("--xag", action="store_true", help="Fetch monthly XAG/USD (silver spot) price")
     parser.add_argument("--copper", action="store_true", help="Fetch monthly COMEX copper (HG) price")
@@ -1056,6 +1101,8 @@ if __name__ == "__main__":
         fetch_btc()
     elif args.xau:
         fetch_xau()
+    elif args.comex_gold:
+        fetch_comex_gold()
     elif args.daily_series:
         fetch_daily_series()
     elif args.xag:
