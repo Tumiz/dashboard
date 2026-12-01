@@ -592,6 +592,20 @@ def fetch_usd_cny():
     update_dashboard(df[["month", "usd_cny"]].round(2))
 
 
+def fetch_walcl():
+    url = (
+        "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        "?id=WALCL&cosd=2002-12-18&coed=9999-12-31"
+    )
+    df = pd.read_csv(io.BytesIO(http_get(url)))
+    df.columns = ["date", "walcl"]
+    df["date"] = pd.to_datetime(df["date"])
+    df["walcl"] = pd.to_numeric(df["walcl"], errors="coerce") / 1000
+    df = df.dropna(subset=["walcl"]).set_index("date").resample("ME").last().dropna().reset_index()
+    df["month"] = df["date"].dt.strftime("%Y-%m")
+    update_dashboard(df[["month", "walcl"]].round(1))
+
+
 def _china_quarterly_gdp_yoy() -> pd.DataFrame:
     df = ak.macro_china_nbs_nation(
         kind="季度数据",
@@ -822,6 +836,7 @@ def update_all(timeout: int = TASK_TIMEOUT):
         ("daily_series", fetch_daily_series, (), {}),
         ("fed_rates_and_cleveland", fetch_fed_rate_cleveland, (), {}),
         ("iorb", fetch_iorb, (), {}),
+        ("walcl", fetch_walcl, (), {}),
         ("china_lpr", fetch_china_lpr, (), {}),
         ("gdp_growth", fetch_gdp_growth, (), {}),
         ("fund_010990", fetch_fund_010990, (), {}),
@@ -958,6 +973,7 @@ if __name__ == "__main__":
     parser.add_argument("--nasdaq", action="store_true", help="Fetch monthly NASDAQ Composite index")
     parser.add_argument("--fed-rates", action="store_true", help="Fetch monthly Fed Funds rate")
     parser.add_argument("--iorb", action="store_true", help="Fetch monthly interest rate on reserve balances (IORB)")
+    parser.add_argument("--walcl", action="store_true", help="Fetch monthly Federal Reserve total assets (FRED WALCL, USD bn)")
     parser.add_argument(
         "--fed-market-implied",
         action="store_true",
@@ -1010,6 +1026,8 @@ if __name__ == "__main__":
         fetch_fed_rates()
     elif args.iorb:
         fetch_iorb()
+    elif args.walcl:
+        fetch_walcl()
     elif args.fed_market_implied:
         fetch_fed_rate_market_implied()
     elif args.fed_cleveland:

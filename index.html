@@ -302,6 +302,7 @@ function render(rows,predictions,dailyRows){
   const goldProdOnLabels=col('gold_mine_production_t');
   const fedOnLabels=col('fed_rate_pct');
   const iorbOnLabels=col('iorb_pct');
+  const walclOnLabels=col('walcl');
   const fomcMonths=new Set((window.XAU_EVENTS||[]).filter(event=>event.fomc&&event.date).map(event=>event.date.slice(0,7)));
   const fedMarket3mOnLabels=col('fed_rate_market_implied_3m_pct');
   const fedClevelandOnLabels=col('fed_rate_cleveland_pct');
@@ -450,7 +451,7 @@ function render(rows,predictions,dailyRows){
     let formatted;
     if(axis==='y') formatted='¥'+value.toFixed(2);
     else if(axis==='y6'||axis==='y24') formatted=value.toFixed(1)+'t';
-    else if(axis==='y27') formatted='$'+value.toFixed(1)+'bn';
+    else if(axis==='y27'||axis==='y41') formatted='$'+value.toFixed(1)+'bn';
     else if(axis==='y28'||axis==='y2'||axis==='y8') formatted=value.toFixed(2)+'%';
     else if(axis==='y7'||axis==='y5'||axis==='y29'||axis==='y31') formatted='$'+value.toFixed(2);
     else if(axis==='y13') formatted='¥'+value.toFixed(2);
@@ -553,6 +554,7 @@ function render(rows,predictions,dailyRows){
     'Gold Mine Production (t)':goldProdOnLabels,
     'Fed Funds Rate (%)':fedOnLabels,
     'Interest on Reserve Balances (%)':iorbOnLabels,
+    'Fed Total Assets (WALCL, USD bn)':walclOnLabels,
     'Fed Funds Rate (~3M Ahead, CME)':fedMarket3mOnLabels,
     'Fed Funds Rate (Cleveland Fed)':fedClevelandOnLabels,
     'China LPR 1Y (%)':chinaLprOnLabels,
@@ -920,6 +922,21 @@ function render(rows,predictions,dailyRows){
         pointHoverRadius:0,
         pointHitRadius:0,
         yAxisID:'y8'
+      },{
+        label:'Fed Total Assets (WALCL, USD bn)',
+        data:walclOnLabels,
+        hidden:true,
+        borderColor:'#f472b6',
+        backgroundColor:'rgba(244,114,182,0.1)',
+        fill:false,
+        tension:0,
+        pointBackgroundColor:'#f472b6',
+        pointBorderColor:'#fff',
+        pointBorderWidth:1.5,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        yAxisID:'y41'
       },{
         label:'Fed Funds Rate (~3M Ahead, CME)',
         data:fedMarket3mOnLabels,
@@ -1478,7 +1495,7 @@ function render(rows,predictions,dailyRows){
               let v=ctx.parsed.y;
               if(ctx.dataset.yAxisID==='y') v='¥'+v.toFixed(2);
               else if(ctx.dataset.yAxisID==='y6') v=v.toFixed(1)+'t';
-              else if(ctx.dataset.yAxisID==='y27') v='$'+v.toFixed(1)+'bn';
+              else if(ctx.dataset.yAxisID==='y27'||ctx.dataset.yAxisID==='y41') v='$'+v.toFixed(1)+'bn';
               else if(ctx.dataset.yAxisID==='y28') v=v.toFixed(2)+'%';
               else if(ctx.dataset.yAxisID==='y24') v=v.toFixed(1)+'t';
               else if(ctx.dataset.yAxisID==='y2') v=v.toFixed(2)+'%';
@@ -1663,6 +1680,10 @@ function render(rows,predictions,dailyRows){
         },
         y40:{
           position:'right',title:{display:true,text:'Military Reform NAV (CNY)'},
+          grid:{display:false},display:false,offset:true
+        },
+        y41:{
+          position:'right',title:{display:true,text:'Fed Total Assets (USD bn)'},
           grid:{display:false},display:false,offset:true
         }
       }
