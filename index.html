@@ -212,8 +212,12 @@ function renderXauEvents(month,force,date){
   if(!Array.isArray(events)) throw new Error('Failed to load XAU event data');
   const list=document.getElementById('xauEventList');
   list.replaceChildren();
-  const monthEvents=month?events.filter(event=>event.month===month&&(!date||event.date===date)):[];
-  if(!monthEvents.length){
+  const selected=month?events.filter(event=>{
+    if(event.month!==month) return false;
+    if(!date) return true;
+    return event.date===date||!event.date;
+  }):[];
+  if(!selected.length){
     const empty=document.createElement('p');
     empty.className='event-note';
     empty.textContent=date?'No curated major events for this date.':month?`No curated major events for ${month}.`:'Click a date on the chart to see its events.';
@@ -223,17 +227,15 @@ function renderXauEvents(month,force,date){
   const section=document.createElement('section');
   section.className='xau-event-month';
   const heading=document.createElement('h4');
-  heading.textContent=month;
+  heading.textContent=date?fmtEventDate(date):month;
   section.append(heading);
   const items=document.createElement('ul');
-  for(const event of monthEvents){
+  for(const event of selected){
     const li=document.createElement('li');
-    if(event.date&&!date){
-      const when=document.createElement('span');
-      when.className='xau-event-date';
-      when.textContent=fmtEventDate(event.date);
-      li.append(when);
-    }
+    const when=document.createElement('span');
+    when.className='xau-event-date';
+    when.textContent=event.date?fmtEventDate(event.date):`${month} (month)`;
+    li.append(when);
     const title=document.createElement('strong');
     title.textContent=event.title;
     li.append(title);
@@ -1621,6 +1623,33 @@ function render(rows,predictions,dailyRows){
       }]
     },
     plugins:[{
+      id:'eventDots',
+      afterDatasetsDraw(chart){
+        const dots=(window.XAU_EVENTS||[]).map(event=>{
+          if(!event.date) return null;
+          const x=dateToX(event.date);
+          if(x==null) return null;
+          const px=chart.scales.x.getPixelForValue(x);
+          const area=chart.chartArea;
+          if(px<area.left||px>area.right) return null;
+          return {x:px,date:event.date};
+        }).filter(Boolean);
+        if(!dots.length) return;
+        const ctx=chart.ctx;
+        const y=chart.chartArea.bottom-4;
+        ctx.save();
+        for(const dot of dots){
+          ctx.beginPath();
+          ctx.fillStyle=pinnedDate===dot.date?'#fbbf24':'rgba(251,191,36,0.85)';
+          ctx.strokeStyle='rgba(0,0,0,0.45)';
+          ctx.lineWidth=1;
+          ctx.arc(dot.x,y,3,0,Math.PI*2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    },{
       id:'crosshair',
       afterDraw(chart){
         updateHoverValues(chart);
