@@ -73,9 +73,9 @@ body{
 .hover-values:empty{visibility:hidden}
 .hover-values .hover-month{color:#fff;font-weight:600;margin-right:10px}
 .hover-values .hover-value{margin-right:10px}
-.curve-info{min-height:16px;margin:-2px 0 6px;color:#9ca3af;font-size:10px;line-height:1.4}
-.curve-info:empty{display:none}
-.curve-info strong{color:#d1d5db}
+.corr-dd-info{font-size:10px;color:#9ca3af;padding:4px 4px 2px;border-top:1px solid #26262c;margin-top:2px;max-height:140px;overflow:auto;line-height:1.4;white-space:normal}
+.corr-dd-info:empty{display:none}
+.corr-dd-info strong{color:#d1d5db}
 .zoom-group{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap}
 .zoom-hint{font-size:10px;color:#9ca3af;white-space:nowrap}
 .zoom-reset{font-size:10px;line-height:1.4;padding:1px 8px;border:1px solid #6366f1;border-radius:4px;background:transparent;color:#a5b4fc;cursor:pointer;white-space:nowrap}
@@ -807,6 +807,7 @@ function render(rows,predictions,dailyRows){
           <div class="corr-dd-panel" id="corrDDPanel">
             <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel?' checked':''}>${s}</label>`).join('')}</div>
             <div class="corr-dd-actions"><button type="button" id="corrAll">All</button><button type="button" id="corrNone">None</button></div>
+            <div class="corr-dd-info" id="curveInfo" aria-live="polite"></div>
           </div>
         </div>
         <select id="corrS2" style="font-size:10px;padding:2px 4px;border:1px solid #3f3f46;border-radius:4px;max-width:110px;background:#16161b;color:#d1d5db"><option value="">— pan —</option></select>
@@ -816,7 +817,6 @@ function render(rows,predictions,dailyRows){
         </label>
       </div>
       <div class="hover-values" id="hoverValues" aria-live="polite"></div>
-      <div class="curve-info" id="curveInfo" aria-live="polite"></div>
       <div class="chart-wrapper"><canvas id="priceChart"></canvas></div>
       <section class="xau-events" id="xauEvents">
         <div class="xau-event-list" id="xauEventList" aria-live="polite"></div>
