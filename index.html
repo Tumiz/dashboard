@@ -73,6 +73,9 @@ body{
 .hover-values:empty{visibility:hidden}
 .hover-values .hover-month{color:#fff;font-weight:600;margin-right:10px}
 .hover-values .hover-value{margin-right:10px}
+.curve-info{min-height:16px;margin:-2px 0 6px;color:#9ca3af;font-size:10px;line-height:1.4}
+.curve-info:empty{display:none}
+.curve-info strong{color:#d1d5db}
 .zoom-group{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap}
 .zoom-hint{font-size:10px;color:#9ca3af;white-space:nowrap}
 .zoom-reset{font-size:10px;line-height:1.4;padding:1px 8px;border:1px solid #6366f1;border-radius:4px;background:transparent;color:#a5b4fc;cursor:pointer;white-space:nowrap}
@@ -719,6 +722,59 @@ function render(rows,predictions,dailyRows){
   const dailyCloseLabel='XAU/USD (Daily Close)';
   const dailyComexGoldLabel='COMEX Gold (Daily Close)';
   const curveNames=[dailyCloseLabel,dailyComexGoldLabel,...Object.keys(signalMap).sort((a,b)=>a.localeCompare(b))];
+  const curveMeaning={
+    [dailyCloseLabel]:'Daily spot gold close in USD per troy ounce (XAU/USD).',
+    [dailyComexGoldLabel]:'Daily COMEX gold futures close in USD per troy ounce (GC).',
+    'Au99.99 (¥/g)':'China Au99.99 spot gold price in yuan per gram (SGE).',
+    'USD Index':'US Dollar Index (DXY), strength of USD against a basket of currencies.',
+    'US CPI YoY (%)':'US Consumer Price Index year-over-year inflation rate.',
+    'US PCE YoY (%)':'US Personal Consumption Expenditures year-over-year inflation rate.',
+    'US Core PCE YoY (%)':'US Core PCE inflation, excludes food and energy; Fed inflation gauge.',
+    'Real 10Y Yield (%)':'US 10-year real yield (inflation-adjusted Treasury yield).',
+    'GPR':'Geopolitical Risk Index; higher values mean more geopolitical tension/news risk.',
+    'GVZ (Gold Implied Vol)':'CBOE Gold ETF Volatility Index; expected gold price volatility.',
+    'VIX':'CBOE Volatility Index; expected S&P 500 volatility, a broad risk gauge.',
+    'CFTC Managed Money Net (contracts)':'Net futures position of managed money in COMEX gold; speculative positioning.',
+    'Gold ETF Flows (t)':'Monthly gold ETF net flows in tonnes; positive means inflows/demand.',
+    'BTC/USD':'Bitcoin price in USD; risk/liquidity alternative asset comparison.',
+    'XAG/USD':'Silver spot price in USD per troy ounce.',
+    'CB Demand (tonnes)':'Central bank net gold purchases in tonnes.',
+    'Central Bank USD Reserves (USD bn)':'Global central bank USD reserves, in USD billions.',
+    'Central Bank USD Share (%)':'USD share of allocated global central bank reserves.',
+    'Gold Mine Production (t)':'Global gold mine production in tonnes.',
+    'Fed Funds Rate (%)':'US Federal Reserve policy target rate (effective).',
+    'Interest on Reserve Balances (%)':'Interest rate paid by Fed on reserve balances (IORB).',
+    'Fed Total Assets (WALCL, USD bn)':'Federal Reserve total assets balance sheet (WALCL), USD billions.',
+    'Fed Funds Rate (~3M Ahead, CME)':'Market-implied Fed Funds rate about 3 months ahead (CME).',
+    'Fed Funds Rate (Cleveland Fed)':'Cleveland Fed model/path estimate for Fed Funds rate.',
+    'China LPR 1Y (%)':'China 1-year Loan Prime Rate; benchmark lending rate.',
+    'China GDP Growth (YoY, %)':'China real GDP growth, year-over-year.',
+    'US GDP Growth (YoY, %)':'US real GDP growth, year-over-year.',
+    'Japan GDP Growth (YoY, %)':'Japan real GDP growth, year-over-year.',
+    'EU GDP Growth (YoY, %)':'Euro area/EU real GDP growth, year-over-year.',
+    'NASDAQ':'NASDAQ Composite index level; US growth/tech equity benchmark.',
+    'Tencent (0700.HK)':'Tencent Holdings stock price in HKD (0700.HK).',
+    'USD/CNY':'US dollar to Chinese yuan exchange rate.',
+    'Trade-Wtd USD (TWEXB)':'Trade-weighted US dollar index (broad).',
+    'Zijin Mining (601899)':'Zijin Mining stock price in CNY (601899.SS).',
+    'Nonferrous Metals ETF Feeder (010990)':'NAV of Nonferrous Metals ETF feeder fund (010990).',
+    'Grain Industry ETF Feeder A (020650)':'NAV of Grain Industry ETF feeder fund A (020650).',
+    'Power Grid Equipment Index A (025832)':'NAV of Power Grid Equipment Index fund A (025832).',
+    'A-Share Grid Equipment ETF Feeder A (023638)':'NAV of A-Share Grid Equipment ETF feeder A (023638).',
+    'Military Reform Flexible Allocation C (011148)':'NAV of Military Reform Flexible Allocation fund C (011148).',
+    'Copper (COMEX)':'COMEX copper futures price; industrial demand/proxy.',
+    'Crude Oil WTI':'WTI crude oil price in USD per barrel.',
+    'Brent Crude':'Brent crude oil price in USD per barrel.',
+    'CAC 40':'France CAC 40 equity index.',
+    'DAX':'Germany DAX equity index.',
+    'S&P 500':'S&P 500 US large-cap equity index.',
+    'Nikkei 225':'Japan Nikkei 225 equity index.',
+    'Shanghai':'Shanghai Composite equity index.',
+    'KOSPI':'South Korea KOSPI equity index.',
+    'Hang Seng Index':'Hong Kong Hang Seng equity index.',
+    'AUX/XAG':'Gold/silver ratio using AUX and XAG prices.',
+    'BTC/XAU':'Bitcoin priced in ounces of gold (BTC/XAU ratio).'
+  };
 
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
@@ -760,6 +816,7 @@ function render(rows,predictions,dailyRows){
         </label>
       </div>
       <div class="hover-values" id="hoverValues" aria-live="polite"></div>
+      <div class="curve-info" id="curveInfo" aria-live="polite"></div>
       <div class="chart-wrapper"><canvas id="priceChart"></canvas></div>
       <section class="xau-events" id="xauEvents">
         <div class="xau-event-list" id="xauEventList" aria-live="polite"></div>
@@ -1922,6 +1979,13 @@ function render(rows,predictions,dailyRows){
   const corrS2=document.getElementById('corrS2');
   const shiftSlider=document.getElementById('shiftSlider');
   const shiftLabel=document.getElementById('shiftLabel');
+  const curveInfo=document.getElementById('curveInfo');
+  function updateCurveInfo(checked){
+    if(!checked.length){ curveInfo.textContent=''; return; }
+    const items=checked.slice(0,4).map(name=>`<div><strong>${esc(name)}</strong>: ${esc(curveMeaning[name]||'No description available.')}</div>`).join('');
+    const more=checked.length>4?`<div>+${checked.length-4} more selected curves.</div>`:'';
+    curveInfo.innerHTML=items+more;
+  }
   const lineIdx={};
   chart.data.datasets.forEach((ds,idx)=>{ lineIdx[ds.label]=idx; });
   function shiftArray(arr,n){
@@ -1990,6 +2054,7 @@ function render(rows,predictions,dailyRows){
     });
     updatePanDropdown(checked);
     updateDDLabel(checked);
+    updateCurveInfo(checked);
     const v2=corrS2.value;
     const shift=parseInt(shiftSlider.value);
     if(v2 && signalMap[v2]){
