@@ -326,6 +326,66 @@ function render(rows,predictions,dailyRows){
   const dailyPointByDate=new Map(dailyPoints.map(point=>[point.date,point]));
   const dailyXauPoints=dailyPoints.filter(point=>point.close!=null).map(point=>({x:point.x,y:point.close}));
   const dailyComexGoldPoints=dailyPoints.filter(point=>point.comexClose!=null).map(point=>({x:point.x,y:point.comexClose}));
+  const dailyComexGoldCurvePoints=(()=>{
+    const monthlyLows=new Map();
+    for(const point of dailyPoints){
+      if(point.comexClose==null||point.comexClose<=0) continue;
+      const month=point.date.slice(0,7);
+      const anchor=monthlyLows.get(month)||{
+        x:monthIndexByMonth[month],
+        logPrice:Math.log(point.comexClose)
+      };
+      anchor.logPrice=Math.min(anchor.logPrice,Math.log(point.comexClose));
+      monthlyLows.set(month,anchor);
+    }
+    const anchors=[...monthlyLows.values()];
+    if(anchors.length<2) return [];
+
+    const coverage=0.05;
+    const meanX=anchors.reduce((sum,point)=>sum+point.x,0)/anchors.length;
+    const interceptForSlope=slope=>{
+      const residuals=anchors
+        .map(point=>point.logPrice-slope*(point.x-meanX))
+        .sort((a,b)=>a-b);
+      const rank=(residuals.length-1)*coverage;
+      const lower=Math.floor(rank);
+      const fraction=rank-lower;
+      return residuals[lower]+(residuals[Math.ceil(rank)]-residuals[lower])*fraction;
+    };
+    const lossForSlope=slope=>{
+      const intercept=interceptForSlope(slope);
+      return anchors.reduce((loss,point)=>{
+        const error=point.logPrice-intercept-slope*(point.x-meanX);
+        return loss+(error>=0?coverage*error:(coverage-1)*error);
+      },0);
+    };
+    let lowerSlope=-0.1;
+    let upperSlope=0.1;
+    for(let i=0;i<100;i++){
+      const left=lowerSlope+(upperSlope-lowerSlope)/3;
+      const right=upperSlope-(upperSlope-lowerSlope)/3;
+      if(lossForSlope(left)<=lossForSlope(right)) upperSlope=right;
+      else lowerSlope=left;
+    }
+    const slope=(lowerSlope+upperSlope)/2;
+    const intercept=interceptForSlope(slope);
+    const logPriceAt=(pointX)=>intercept+slope*(pointX-meanX);
+    const clearance=Math.max(0,...dailyComexGoldPoints.map(point=>
+      logPriceAt(point.x)-Math.log(point.y)
+    ))+Math.log1p(0.001);
+    return dailyComexGoldPoints.map(point=>({
+      x:point.x,
+      y:Math.exp(logPriceAt(point.x)-clearance)
+    }));
+  })();
+  const dailyComexGoldCurveByDate=new Map(
+    dailyPoints.filter(point=>point.comexClose!=null).map((point,index)=>[
+      point.date,dailyComexGoldCurvePoints[index]?.y
+    ])
+  );
+  dailyPoints.forEach(point=>{
+    point.comexCurve=dailyComexGoldCurveByDate.get(point.date)??null;
+  });
   const gprices=[...new Array(preLabels.length).fill(null),...goldMonths.map(m=>num(M[m].au9999_close)),...new Array(extMonths.length).fill(null),...new Array(labels.length-preLabels.length-goldMonths.length-extMonths.length).fill(null)];
   const col=key=>labels.map(m=>{const r=M[m];return r&&r[key]!==''?num(r[key]):null});
   const usdOnLabels=col('usd_index');
@@ -466,7 +526,7 @@ function render(rows,predictions,dailyRows){
   Chart.Interaction.modes.monthlyIndex = function(chart,event,_options,useFinalPosition){
     const dailyIndices=new Set(chart.data.datasets
       .map((dataset,index)=>[dataset.label,index])
-      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel)
+      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel||label===dailyComexGoldCurveLabel)
       .map(([,index])=>index));
     const metas=chart.getSortedVisibleDatasetMetas().filter(meta=>!dailyIndices.has(meta.index));
     if(!metas.length) return [];
@@ -520,7 +580,7 @@ function render(rows,predictions,dailyRows){
         const meta=chart.getDatasetMeta(datasetIndex);
         return !dataset.hidden&&!meta.hidden;
       })
-      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel)
+      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel)
       .map(dataset=>hoverValue(dataset,dataset.data[index]))
       .filter(Boolean);
     hoverValues.innerHTML=`<span class="hover-month">${esc(labels[index]||'')}</span>${values.join('')}`;
@@ -535,7 +595,7 @@ function render(rows,predictions,dailyRows){
     const point=dailyPointByDate.get(date);
     const values=[];
     if(!point) values.push('<span class="hover-value">No daily close on this date</span>');
-    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose']]){
+    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose'],[dailyComexGoldCurveLabel,'comexCurve']]){
       if(!point||point[key]==null||!isCurveVisible(chart,label)) continue;
       const dataset=chart.data.datasets.find(ds=>ds.label===label);
       const value=hoverValue(dataset,point[key]);
@@ -546,7 +606,7 @@ function render(rows,predictions,dailyRows){
       const monthlyValues=chart.data.datasets
         .filter((dataset,index)=>{
           const meta=chart.getDatasetMeta(index);
-          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel;
+          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel;
         })
         .map(dataset=>hoverValue(dataset,dataset.data[monthIndex]))
         .filter(Boolean);
@@ -723,10 +783,17 @@ function render(rows,predictions,dailyRows){
   };
   const dailyCloseLabel='XAU/USD (Daily Close)';
   const dailyComexGoldLabel='COMEX Gold (Daily Close)';
-  const curveNames=[dailyCloseLabel,dailyComexGoldLabel,...Object.keys(signalMap).sort((a,b)=>a.localeCompare(b))];
+  const dailyComexGoldCurveLabel='COMEX Gold (5% Log-Price Support Curve)';
+  const curveNames=[
+    dailyCloseLabel,
+    dailyComexGoldLabel,
+    dailyComexGoldCurveLabel,
+    ...Object.keys(signalMap).sort((a,b)=>a.localeCompare(b))
+  ];
   const curveMeaning={
     [dailyCloseLabel]:'Daily spot gold close in USD per troy ounce (XAU/USD).',
     [dailyComexGoldLabel]:'Daily COMEX gold futures close in USD per troy ounce (GC).',
+    [dailyComexGoldCurveLabel]:'5th-percentile trend of monthly COMEX lows in log-price space, shifted at least 0.1% below every daily close.',
     'Au99.99 (¥/g)':'China Au99.99 spot gold price in yuan per gram (SGE).',
     'USD Index':'US Dollar Index (DXY), strength of USD against a basket of currencies.',
     'US CPI YoY (%)':'US Consumer Price Index year-over-year inflation rate.',
@@ -807,7 +874,7 @@ function render(rows,predictions,dailyRows){
         <div class="corr-dd" id="corrDD">
           <button class="corr-dd-btn" id="corrDDToggle" type="button">Select curves <span class="caret">&#9662;</span></button>
           <div class="corr-dd-panel" id="corrDDPanel">
-            <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel?' checked':''}>${s}</label>`).join('')}</div>
+            <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel||s===dailyComexGoldCurveLabel?' checked':''}>${s}</label>`).join('')}</div>
             <div class="corr-dd-actions"><button type="button" id="corrAll">All</button><button type="button" id="corrNone">None</button></div>
             <div class="corr-dd-info" id="curveInfo" aria-live="polite"></div>
           </div>
@@ -1562,6 +1629,20 @@ function render(rows,predictions,dailyRows){
         pointHoverRadius:0,
         pointHitRadius:0,
         yAxisID:'y31'
+      },{
+        label:dailyComexGoldCurveLabel,
+        data:dailyComexGoldCurvePoints,
+        parsing:false,
+        borderColor:'#22d3ee',
+        backgroundColor:'rgba(34,211,238,0.08)',
+        fill:false,
+        tension:0.25,
+        spanGaps:false,
+        borderWidth:2,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        yAxisID:'y5'
       },{
         label:dailyComexGoldLabel,
         data:dailyComexGoldPoints,
