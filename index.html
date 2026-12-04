@@ -4,13 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gold & Macro & Stock Dashboard</title>
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
-  startup: { typeset: false }
-};
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
@@ -29,21 +22,6 @@ body{
 .header h1{font-size:18px;font-weight:600}
 .header p{font-size:12px;color:#a8b2d1;margin-top:2px}
 .container{max-width:1200px;margin:0 auto;padding:12px}
-.formula-card{background:#16161b;border:1px solid #2d2d35;border-radius:10px;padding:12px 14px;margin:12px 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-.formula-card h2{font-size:12px;font-weight:600;margin-bottom:8px;color:#f3f4f6}
-.formula-card .equation-section+ .equation-section{margin-top:10px;padding-top:8px;border-top:1px solid #2d2d35}
-.formula-card h3{font-size:11px;font-weight:600;margin-bottom:4px;color:#a8b2d1}
-.formula-card .formula{font-size:12px;line-height:1.6;color:#dfe7ff;font-weight:600;overflow-x:auto;padding:2px 0}
-.formula-card .formula-note{margin-top:6px;font-size:11px;color:#a8b2d1}
-.formula-card .formula-stats{margin-top:4px;font-size:10px;color:#9ca3af}
-.formula-card .equation-status{margin-top:6px;font-size:10px;color:#ef4444}
-.equation-breakdown{margin-top:5px;color:#9ca3af;font-size:10px;line-height:1.55}
-.equation-breakdown summary{cursor:pointer;color:#a8b2d1}
-.equation-breakdown ul{padding:4px 0 0 16px}
-.equation-breakdown li{padding:1px 0;overflow-wrap:anywhere}
-.next-month-forecast{margin-top:10px;padding:8px 10px;border:1px solid #2d2d35;border-radius:8px;background:#101014;font-size:12px;color:#dfe7ff;font-weight:600}
-.next-month-forecast:empty{display:none}
-.next-month-forecast .forecast-label{color:#9ca3af;font-weight:500}
 .chart-card{background:#16161b;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.5);margin-bottom:12px}
 .chart-card h2{font-size:12px;font-weight:600;margin-bottom:8px;color:#f3f4f6}
 .chart-controls{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -155,33 +133,6 @@ td.down{color:#ef4444}
   <h1>Gold &middot; Macro &middot; Stock Dashboard</h1>
 </div>
 <div class="container">
-  <div class="formula-card" id="formulaCard">
-    <h2>Final XAU forecast equations</h2>
-    <div class="equation-section">
-      <h3>Monthly model</h3>
-      <div class="formula" id="monthlyModelEquation"></div>
-      <div class="formula-stats" id="monthlyModelStats"></div>
-      <div class="formula-note">Next-month forecast with the latest input values:</div>
-      <div class="formula" id="monthlyForecastEquation"></div>
-      <details class="equation-breakdown">
-        <summary>How the monthly values were calculated</summary>
-        <ul id="monthlyInputBreakdown"></ul>
-      </details>
-    </div>
-    <div class="equation-section">
-      <h3>Quarterly model</h3>
-      <div class="formula" id="quarterlyModelEquation"></div>
-      <div class="formula-stats" id="quarterlyModelStats"></div>
-      <div class="formula-note">Next-quarter forecast with the latest three-month window input values:</div>
-      <div class="formula" id="quarterlyForecastEquation"></div>
-      <details class="equation-breakdown">
-        <summary>How the quarterly values were calculated</summary>
-        <ul id="quarterlyInputBreakdown"></ul>
-      </details>
-    </div>
-    <div class="equation-status" id="equationStatus" role="status" aria-live="polite"></div>
-    <div class="next-month-forecast" id="nextMonthForecast"></div>
-  </div>
   <div id="app"><div class="loading">Loading...</div></div>
 </div>
 
@@ -276,6 +227,10 @@ function render(rows,predictions,dailyRows){
   const actualMonths=months.filter(m=>num(M[m].xau_usd)!=null);
   const lastActualMonth=actualMonths.at(-1);
   const extMonths=lastActualMonth?months.filter(m=>m>lastActualMonth):[];
+  const forecastMonths=[
+    predictions.forecasts?.next_month?.month,
+    predictions.forecasts?.three_months?.month
+  ].filter(Boolean);
   const [fy,fm]=goldMonths[0].split('-').map(Number);
   const firstMonth=months[0];
   const preLabels=[];
@@ -290,7 +245,7 @@ function render(rows,predictions,dailyRows){
   const nextQuarterEnd=new Date(today.getFullYear(),(Math.floor(today.getMonth()/3)+2)*3,0);
   const nextQuarterEndMonth=nextQuarterEnd.getFullYear()+'-'+String(nextQuarterEnd.getMonth()+1).padStart(2,'0');
   const lastExtMonth=extMonths.at(-1);
-  const lastLabelMonth=[nextQuarterEndMonth,lastExtMonth].filter(Boolean).sort().at(-1);
+  const lastLabelMonth=[nextQuarterEndMonth,lastExtMonth,...forecastMonths].filter(Boolean).sort().at(-1);
   while(labels.at(-1)<lastLabelMonth){
     let [year,month]=labels.at(-1).split('-').map(Number);
     if(++month>12){year++;month=1}
@@ -373,10 +328,18 @@ function render(rows,predictions,dailyRows){
     const clearance=Math.max(0,...dailyComexGoldPoints.map(point=>
       logPriceAt(point.x)-Math.log(point.y)
     ))+Math.log1p(0.001);
-    return dailyComexGoldPoints.map(point=>({
+    const curve=dailyComexGoldPoints.map(point=>({
       x:point.x,
       y:Math.exp(logPriceAt(point.x)-clearance)
     }));
+    const chartEnd=labels.length-1;
+    if(curve.length&&chartEnd>curve.at(-1).x){
+      curve.push({
+        x:chartEnd,
+        y:Math.exp(logPriceAt(chartEnd)-clearance)
+      });
+    }
+    return curve;
   })();
   const dailyComexGoldCurveByDate=new Map(
     dailyPoints.filter(point=>point.comexClose!=null).map((point,index)=>[
@@ -386,6 +349,59 @@ function render(rows,predictions,dailyRows){
   dailyPoints.forEach(point=>{
     point.comexCurve=dailyComexGoldCurveByDate.get(point.date)??null;
   });
+  const forecastCurveLabels=[
+    'Monthly Forecast Low',
+    'Monthly Forecast High',
+    'Three-Month Forecast Low',
+    'Three-Month Forecast High'
+  ];
+  const shiftMonth=(month,offset)=>{
+    const [year,monthNumber]=month.split('-').map(Number);
+    const shifted=new Date(Date.UTC(year,monthNumber-1+offset,1));
+    return `${shifted.getUTCFullYear()}-${String(shifted.getUTCMonth()+1).padStart(2,'0')}`;
+  };
+  const forecastCurveData=(forecast,durationMonths,bound)=>{
+    const price=forecast?.[`predicted_${bound}_price`];
+    if(!Number.isFinite(price)) return [];
+    const endMonth=forecast.month;
+    const startMonth=shiftMonth(endMonth,1-durationMonths);
+    const endDate=new Date(Date.UTC(
+      Number(endMonth.slice(0,4)),
+      Number(endMonth.slice(5,7)),
+      0
+    )).getUTCDate();
+    const startX=dateToX(`${startMonth}-01`);
+    const endX=dateToX(`${endMonth}-${String(endDate).padStart(2,'0')}`);
+    if(startX==null||endX==null) return [];
+    return [{x:startX,y:price},{x:endX,y:price}];
+  };
+  const forecastCurveSeries=[
+    {
+      label:forecastCurveLabels[0],
+      data:forecastCurveData(predictions.forecasts?.next_month,1,'low'),
+      borderColor:'#34d399',
+      borderDash:[7,4]
+    },
+    {
+      label:forecastCurveLabels[1],
+      data:forecastCurveData(predictions.forecasts?.next_month,1,'high'),
+      borderColor:'#fb7185',
+      borderDash:[7,4]
+    },
+    {
+      label:forecastCurveLabels[2],
+      data:forecastCurveData(predictions.forecasts?.three_months,3,'low'),
+      borderColor:'#60a5fa',
+      borderDash:[3,4]
+    },
+    {
+      label:forecastCurveLabels[3],
+      data:forecastCurveData(predictions.forecasts?.three_months,3,'high'),
+      borderColor:'#c084fc',
+      borderDash:[3,4]
+    }
+  ];
+  const forecastCurveByLabel=new Map(forecastCurveSeries.map(series=>[series.label,series]));
   const gprices=[...new Array(preLabels.length).fill(null),...goldMonths.map(m=>num(M[m].au9999_close)),...new Array(extMonths.length).fill(null),...new Array(labels.length-preLabels.length-goldMonths.length-extMonths.length).fill(null)];
   const col=key=>labels.map(m=>{const r=M[m];return r&&r[key]!==''?num(r[key]):null});
   const usdOnLabels=col('usd_index');
@@ -436,83 +452,6 @@ function render(rows,predictions,dailyRows){
   const usGdpGrowthOnLabels=col('us_gdp_growth_pct');
   const japanGdpGrowthOnLabels=col('japan_gdp_growth_pct');
   const euGdpGrowthOnLabels=col('eu_gdp_growth_pct');
-  const monthlyForecast=predictions.forecasts?.next_month||null;
-
-  const monthlyEquation=document.getElementById('monthlyForecastEquation');
-  const quarterlyEquation=document.getElementById('quarterlyForecastEquation');
-  const updateInputBreakdown=(id,lines)=>{
-    const list=document.getElementById(id);
-    list.replaceChildren(...lines.map(line=>{
-      const item=document.createElement('li');
-      item.textContent=line;
-      return item;
-    }));
-  };
-  const quarterlyForecast=predictions.forecasts?.three_months||null;
-  updateInputBreakdown('monthlyInputBreakdown',monthlyForecast?.breakdown||[]);
-  updateInputBreakdown('quarterlyInputBreakdown',quarterlyForecast?.breakdown||[]);
-  monthlyEquation.textContent=monthlyForecast?.equation||'Upcoming monthly forecast inputs are unavailable.';
-  quarterlyEquation.textContent=quarterlyForecast?.equation||'Upcoming quarterly forecast inputs are unavailable.';
-  const monthlyModelEquation=document.getElementById('monthlyModelEquation');
-  const quarterlyModelEquation=document.getElementById('quarterlyModelEquation');
-  if(monthlyModelEquation) monthlyModelEquation.textContent=predictions.models?.monthly?.equation||'';
-  if(quarterlyModelEquation) quarterlyModelEquation.textContent=predictions.models?.quarterly?.equation||'';
-  const modelStats=(model)=>{
-    if(!model) return '';
-    const describe=(bound,label)=>{
-      const result=model[bound];
-      if(!result||result.r2==null||!Number.isFinite(result.r2)) return '';
-      return `${label} R\u00b2 = ${result.r2.toFixed(4)}${result.n!=null?` \u00b7 n = ${result.n}`:''}`;
-    };
-    return [describe('low','Low'),describe('high','High')].filter(Boolean).join(' \u00b7 ');
-  };
-  const monthlyModelStats=document.getElementById('monthlyModelStats');
-  const quarterlyModelStats=document.getElementById('quarterlyModelStats');
-  if(monthlyModelStats) monthlyModelStats.textContent=modelStats(predictions.models?.monthly);
-  if(quarterlyModelStats) quarterlyModelStats.textContent=modelStats(predictions.models?.quarterly);
-
-  const forecastNote=document.getElementById('nextMonthForecast');
-  if(forecastNote){
-    let html='';
-    const addForecastLine=forecast=>{
-      if(!forecast||forecast.predicted_low_price==null||forecast.predicted_high_price==null) return;
-      html+=`<div style="margin:2px 0"><span class="forecast-label">${forecast.label} (${forecast.month}) forecast range:</span> XAU/USD $${forecast.predicted_low_price.toFixed(0)}–$${forecast.predicted_high_price.toFixed(0)} per oz</div>`;
-      const interval=forecast.prediction_interval;
-      if(interval){
-        const coverage=(interval.coverage*100).toFixed(0);
-        html+=`<div style="margin:2px 0"><span class="forecast-label">${coverage}% prediction interval for the full-period range:</span> $${interval.lower.toFixed(0)}–$${interval.upper.toFixed(0)} per oz <span class="forecast-label">(calibrated from ${interval.calibration_samples} prior periods)</span></div>`;
-      }else{
-        html+=`<div style="margin:2px 0" class="forecast-label">Prediction interval unavailable: fewer than ${predictions.prediction_interval_calibration?.minimum_calibration_samples||20} prior periods for calibration.</div>`;
-      }
-    };
-    addForecastLine(predictions.forecasts?.next_month);
-    addForecastLine(predictions.forecasts?.three_months);
-    const calibration=predictions.prediction_interval_calibration;
-    if(calibration){
-      const backtestLine=(label,result)=>{
-        if(!result||result.backtest_coverage==null) return '';
-        return `<div style="margin:2px 0" class="forecast-label">${label} historical backtest: ${(result.backtest_coverage*100).toFixed(1)}% range coverage across ${result.backtest_months} periods (nominal ${(result.coverage*100).toFixed(0)}%).</div>`;
-      };
-      html+=backtestLine('Monthly',calibration.monthly);
-      html+=backtestLine('Quarterly',calibration.quarterly);
-      const baseline=calibration.historical_range_baseline;
-      const baselineLine=(label,result,modelResult)=>{
-        if(!result||result.backtest_coverage==null) return '';
-        const lowError=(result.boundary_mae_low_log_return*100).toFixed(2);
-        const highError=(result.boundary_mae_high_log_return*100).toFixed(2);
-        const modelLowError=(modelResult?.boundary_mae_low_log_return*100).toFixed(2);
-        const modelHighError=(modelResult?.boundary_mae_high_log_return*100).toFixed(2);
-        const modelCoverage=modelResult?.backtest_coverage;
-        const comparison=modelCoverage==null?'':`; regression low/high MAE ${modelLowError}%/${modelHighError}%, coverage ${(modelCoverage*100).toFixed(1)}%`;
-        return `<div style="margin:2px 0" class="forecast-label">${label} historical baseline (${result.lookback_periods}-period mean): low/high MAE ${lowError}%/${highError}%, coverage ${(result.backtest_coverage*100).toFixed(1)}%${comparison}.</div>`;
-      };
-      html+=baselineLine('Monthly',baseline?.monthly,calibration.monthly);
-      html+=baselineLine('Quarterly',baseline?.quarterly,calibration.quarterly);
-      html+='<div style="margin:2px 0" class="forecast-label">Coverage is measured by past-only walk-forward backtests; a nominal 90% interval is not a guarantee.</div>';
-    }
-    forecastNote.innerHTML=html;
-  }
-
   const auxXagOnLabels=labels.map((m,i)=>auxOnLabels[i]!=null&&xagOnLabels[i]!=null?auxOnLabels[i]/xagOnLabels[i]:null);
   const btcXauOnLabels=labels.map((m,i)=>btcOnLabels[i]!=null&&auxOnLabels[i]!=null?btcOnLabels[i]/auxOnLabels[i]:null);
 
@@ -526,7 +465,7 @@ function render(rows,predictions,dailyRows){
   Chart.Interaction.modes.monthlyIndex = function(chart,event,_options,useFinalPosition){
     const dailyIndices=new Set(chart.data.datasets
       .map((dataset,index)=>[dataset.label,index])
-      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel||label===dailyComexGoldCurveLabel)
+      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel||label===dailyComexGoldCurveLabel||forecastCurveLabels.includes(label))
       .map(([,index])=>index));
     const metas=chart.getSortedVisibleDatasetMetas().filter(meta=>!dailyIndices.has(meta.index));
     if(!metas.length) return [];
@@ -580,7 +519,7 @@ function render(rows,predictions,dailyRows){
         const meta=chart.getDatasetMeta(datasetIndex);
         return !dataset.hidden&&!meta.hidden;
       })
-      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel)
+      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&!forecastCurveLabels.includes(dataset.label))
       .map(dataset=>hoverValue(dataset,dataset.data[index]))
       .filter(Boolean);
     hoverValues.innerHTML=`<span class="hover-month">${esc(labels[index]||'')}</span>${values.join('')}`;
@@ -601,12 +540,21 @@ function render(rows,predictions,dailyRows){
       const value=hoverValue(dataset,point[key]);
       if(value) values.push(value);
     }
+    const dateX=dateToX(date);
+    for(const label of forecastCurveLabels){
+      const forecast=forecastCurveByLabel.get(label);
+      if(!forecast||forecast.data.length!==2||dateX==null) continue;
+      if(dateX<forecast.data[0].x||dateX>forecast.data[1].x||!isCurveVisible(chart,label)) continue;
+      const dataset=chart.data.datasets.find(ds=>ds.label===label);
+      const value=hoverValue(dataset,forecast.data[0].y);
+      if(value) values.push(value);
+    }
     const monthIndex=monthIndexByMonth[date.slice(0,7)];
     if(monthIndex!=null){
       const monthlyValues=chart.data.datasets
         .filter((dataset,index)=>{
           const meta=chart.getDatasetMeta(index);
-          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel;
+          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&!forecastCurveLabels.includes(dataset.label);
         })
         .map(dataset=>hoverValue(dataset,dataset.data[monthIndex]))
         .filter(Boolean);
@@ -788,12 +736,17 @@ function render(rows,predictions,dailyRows){
     dailyCloseLabel,
     dailyComexGoldLabel,
     dailyComexGoldCurveLabel,
+    ...forecastCurveLabels,
     ...Object.keys(signalMap).sort((a,b)=>a.localeCompare(b))
   ];
   const curveMeaning={
     [dailyCloseLabel]:'Daily spot gold close in USD per troy ounce (XAU/USD).',
     [dailyComexGoldLabel]:'Daily COMEX gold futures close in USD per troy ounce (GC).',
     [dailyComexGoldCurveLabel]:'5th-percentile trend of monthly COMEX lows in log-price space, shifted at least 0.1% below every daily close.',
+    [forecastCurveLabels[0]]:'Predicted monthly low-price bound, shown across the forecast month.',
+    [forecastCurveLabels[1]]:'Predicted monthly high-price bound, shown across the forecast month.',
+    [forecastCurveLabels[2]]:'Predicted three-month low-price bound, shown across the forecast quarter.',
+    [forecastCurveLabels[3]]:'Predicted three-month high-price bound, shown across the forecast quarter.',
     'Au99.99 (¥/g)':'China Au99.99 spot gold price in yuan per gram (SGE).',
     'USD Index':'US Dollar Index (DXY), strength of USD against a basket of currencies.',
     'US CPI YoY (%)':'US Consumer Price Index year-over-year inflation rate.',
@@ -874,7 +827,7 @@ function render(rows,predictions,dailyRows){
         <div class="corr-dd" id="corrDD">
           <button class="corr-dd-btn" id="corrDDToggle" type="button">Select curves <span class="caret">&#9662;</span></button>
           <div class="corr-dd-panel" id="corrDDPanel">
-            <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel||s===dailyComexGoldCurveLabel?' checked':''}>${s}</label>`).join('')}</div>
+            <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel?' checked':''}>${s}</label>`).join('')}</div>
             <div class="corr-dd-actions"><button type="button" id="corrAll">All</button><button type="button" id="corrNone">None</button></div>
             <div class="corr-dd-info" id="curveInfo" aria-live="polite"></div>
           </div>
@@ -1701,7 +1654,21 @@ function render(rows,predictions,dailyRows){
         pointHoverRadius:0,
         pointHitRadius:0,
         yAxisID:'y5'
-      }]
+      },...forecastCurveSeries.map(series=>({
+        label:series.label,
+        data:series.data,
+        parsing:false,
+        borderColor:series.borderColor,
+        backgroundColor:series.borderColor,
+        borderDash:series.borderDash,
+        borderWidth:2,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        fill:false,
+        tension:0,
+        yAxisID:'y5'
+      }))]
     },
     plugins:[{
       id:'eventDots',
@@ -2207,10 +2174,6 @@ function render(rows,predictions,dailyRows){
 
 document.addEventListener('DOMContentLoaded',async ()=>{
   try{
-    if(!window.MathJax?.startup?.promise){
-      throw new Error('Mathematical equation renderer failed to load');
-    }
-    await window.MathJax.startup.promise;
     const [res,predRes,dailyRes]=await Promise.all([
       fetch('monthly_series.csv'),
       fetch('predictions.json'),
@@ -2221,14 +2184,8 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     const predictions=await predRes.json();
     const dailyRows=parseCSV(await dailyRes.text());
     render(parseCSV(await res.text()),predictions,dailyRows);
-    await window.MathJax.typesetPromise([document.getElementById('formulaCard')]);
   }catch(e){
-    const equationStatus=document.getElementById('equationStatus');
-    if(e.message==='Mathematical equation renderer failed to load'){
-      equationStatus.textContent=e.message;
-      return;
-    }
-    document.getElementById('app').innerHTML='<div class="error">Failed to load data or render forecast equations: '+e.message+'</div>';
+    document.getElementById('app').innerHTML='<div class="error">Failed to load dashboard data: '+e.message+'</div>';
   }
 });
 </script>

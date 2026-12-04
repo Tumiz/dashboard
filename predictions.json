@@ -1,25 +1,27 @@
 {
-  "generated_at": "2026-12-04T16:10:02+08:00",
+  "generated_at": "2026-12-04T17:40:25+08:00",
   "current_month": "2026-12",
   "target_month": "2026-12",
   "last_actual_month": "2026-12",
   "models": {
     "monthly": {
       "low": {
-        "alpha": -0.03485765703158619,
-        "beta_dxy_return": -0.9041338446870779,
-        "beta_real_yield_change": -0.03878280716042948,
-        "r2": 0.18052620654888152,
+        "alpha": -0.019797204937301773,
+        "beta_dxy_return": -1.0112504315937887,
+        "beta_real_yield_change": -0.039821293811206845,
+        "beta_support_gap": -0.06652371938317314,
+        "r2": 0.27705046676015044,
         "n": 241
       },
       "high": {
-        "alpha": 0.043750040253332366,
-        "beta_dxy_return": -0.06720726922512994,
-        "beta_real_yield_change": -0.04615127035207899,
-        "r2": 0.06654793094133737,
+        "alpha": 0.03346268526399622,
+        "beta_dxy_return": 0.005960942981036679,
+        "beta_real_yield_change": -0.045441910449643706,
+        "beta_support_gap": 0.04544040990412247,
+        "r2": 0.1208987971752693,
         "n": 241
       },
-      "equation": "\\[\\ln\\left(\\frac{X_{low,t}}{X_{t-1}}\\right)=-0.0349-0.9041\\ln\\left(\\frac{\\mathrm{TWEXB}_t}{\\mathrm{TWEXB}_{t-1}}\\right)-0.0388\\,\\Delta y_t\\] \\[\\ln\\left(\\frac{X_{high,t}}{X_{t-1}}\\right)=0.0438-0.0672\\ln\\left(\\frac{\\mathrm{TWEXB}_t}{\\mathrm{TWEXB}_{t-1}}\\right)-0.0462\\,\\Delta y_t\\]"
+      "equation": "\\[\\ln\\left(\\frac{X_{low,t}}{X_{t-1}}\\right)=-0.0198-1.0113\\ln\\left(\\frac{\\mathrm{TWEXB}_t}{\\mathrm{TWEXB}_{t-1}}\\right)-0.0398\\,\\Delta y_t-0.0665\\,\\ln\\left(\\frac{X_{t-1}}{S_{t-1}}\\right)\\] \\[\\ln\\left(\\frac{X_{high,t}}{X_{t-1}}\\right)=0.0335+0.0060\\ln\\left(\\frac{\\mathrm{TWEXB}_t}{\\mathrm{TWEXB}_{t-1}}\\right)-0.0454\\,\\Delta y_t+0.0454\\,\\ln\\left(\\frac{X_{t-1}}{S_{t-1}}\\right)\\]"
     },
     "quarterly": {
       "low": {
@@ -51,10 +53,10 @@
       "minimum_calibration_samples": 20,
       "maximum_calibration_samples": 120,
       "backtest_months": 202,
-      "backtest_coverage": 0.900990099009901,
-      "boundary_mae_low_log_return": 0.03168141743051625,
-      "boundary_mae_high_log_return": 0.02785871042373259,
-      "mean_interval_width_log_return": 0.22738563757085423
+      "backtest_coverage": 0.9108910891089109,
+      "boundary_mae_low_log_return": 0.030508053962925868,
+      "boundary_mae_high_log_return": 0.027228379929690433,
+      "mean_interval_width_log_return": 0.22911030875226854
     },
     "quarterly": {
       "coverage": 0.9,
@@ -348,3031 +350,3031 @@
       }
     },
     "2009-05": {
-      "predicted_low_price": 884.5529608805431,
-      "predicted_high_price": 921.9471667746025,
-      "predicted_low_return": -0.004114554419217033,
-      "predicted_high_return": 0.03729097620921831,
+      "predicted_low_price": 893.2488212120853,
+      "predicted_high_price": 923.8892677100263,
+      "predicted_low_return": 0.005668234382833329,
+      "predicted_high_return": 0.03939528146161454,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 807.6145195811529,
-        "upper": 1009.7776555191764,
+        "lower": 815.5540137376274,
+        "upper": 1011.9047732109793,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 29
       }
     },
     "2009-06": {
-      "predicted_low_price": 981.2769979669047,
-      "predicted_high_price": 1018.7924892827498,
-      "predicted_low_return": 0.002118870811679969,
-      "predicted_high_return": 0.03963745919869757,
+      "predicted_low_price": 977.5241678464041,
+      "predicted_high_price": 1017.3610937465501,
+      "predicted_low_return": -0.0017128960646335678,
+      "predicted_high_return": 0.038231479036959184,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 895.9254972140691,
-        "upper": 1115.8490728785875,
+        "lower": 892.4990883625056,
+        "upper": 1114.2813135961105,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 30
       }
     },
     "2009-07": {
-      "predicted_low_price": 897.851604002741,
-      "predicted_high_price": 964.2145294038845,
-      "predicted_low_return": -0.03151717000323591,
-      "predicted_high_return": 0.03979183774484896,
+      "predicted_low_price": 902.9865036044374,
+      "predicted_high_price": 966.3110844673564,
+      "predicted_low_return": -0.025814365851745763,
+      "predicted_high_return": 0.041963842998376355,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 819.7564463523024,
-        "upper": 1056.0716730929728,
+        "lower": 824.4447122428978,
+        "upper": 1058.367959185012,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 31
       }
     },
     "2009-08": {
-      "predicted_low_price": 911.8896631696695,
-      "predicted_high_price": 1007.8843108594525,
-      "predicted_low_return": -0.04514467205962347,
-      "predicted_high_return": 0.05494499962357007,
+      "predicted_low_price": 913.8586695374393,
+      "predicted_high_price": 1008.6453492380866,
+      "predicted_low_return": -0.042987740465194484,
+      "predicted_high_return": 0.05569979974362269,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 832.5734747399127,
-        "upper": 1103.9017127356014,
+        "lower": 834.371216878694,
+        "upper": 1104.7352524192534,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 32
       }
     },
     "2009-09": {
-      "predicted_low_price": 922.1980632151049,
-      "predicted_high_price": 995.5020117723539,
-      "predicted_low_return": -0.030964325784978583,
-      "predicted_high_return": 0.045522798991888984,
+      "predicted_low_price": 926.3665188096049,
+      "predicted_high_price": 997.0008497847,
+      "predicted_low_return": -0.026454380392291407,
+      "predicted_high_return": 0.04702727692662813,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 841.9852498608249,
-        "upper": 1090.33979791802,
+        "lower": 845.7911330710243,
+        "upper": 1091.9814246713238,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 33
       }
     },
     "2009-10": {
-      "predicted_low_price": 971.4111338880114,
-      "predicted_high_price": 1065.2816733219638,
-      "predicted_low_return": -0.036378241773175966,
-      "predicted_high_return": 0.055866491855233076,
+      "predicted_low_price": 968.5012485982394,
+      "predicted_high_price": 1064.2356207048472,
+      "predicted_low_return": -0.039378261257029715,
+      "predicted_high_return": 0.05488406010491513,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 886.917766268941,
-        "upper": 1166.7671091369427,
+        "lower": 884.2609828831321,
+        "upper": 1165.6214029649102,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 34
       }
     },
     "2009-11": {
-      "predicted_low_price": 1018.3597727037633,
-      "predicted_high_price": 1097.325621186932,
-      "predicted_low_return": -0.0258236184231503,
-      "predicted_high_return": 0.04885908062528972,
+      "predicted_low_price": 1011.9347187745486,
+      "predicted_high_price": 1095.0915704056097,
+      "predicted_low_return": -0.03215282377194965,
+      "predicted_high_return": 0.046821100296431814,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 929.7828111662279,
-        "upper": 1201.8637651219783,
+        "lower": 923.9166086076381,
+        "upper": 1199.416884604772,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 35
       }
     },
     "2009-12": {
-      "predicted_low_price": 1134.1647662594671,
-      "predicted_high_price": 1252.9730387786767,
-      "predicted_low_return": -0.03893975117678917,
-      "predicted_high_return": 0.060682915894041296,
+      "predicted_low_price": 1113.9859532434398,
+      "predicted_high_price": 1247.80610370902,
+      "predicted_low_return": -0.05689171032407332,
+      "predicted_high_return": 0.056550649806040326,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1035.5150831406347,
-        "upper": 1372.3391351730158,
+        "lower": 1017.091423845623,
+        "upper": 1366.6799653540868,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 36
       }
     },
     "2010-01": {
-      "predicted_low_price": 1030.7241414929667,
-      "predicted_high_price": 1156.5635401482689,
-      "predicted_low_return": -0.06195287877696812,
-      "predicted_high_return": 0.05323865895474858,
+      "predicted_low_price": 1024.817889768813,
+      "predicted_high_price": 1154.8710022163436,
+      "predicted_low_return": -0.06769955570059147,
+      "predicted_high_return": 0.051774167355780124,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 941.0717268120208,
-        "upper": 1266.7450610164942,
+        "lower": 935.6792010281723,
+        "upper": 1264.8912812703554,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 37
       }
     },
     "2010-02": {
-      "predicted_low_price": 1024.4367027183973,
-      "predicted_high_price": 1143.3953687501973,
-      "predicted_low_return": -0.054021117765020804,
-      "predicted_high_return": 0.05583820845054858,
+      "predicted_low_price": 1022.5098681959652,
+      "predicted_high_price": 1142.8303045403668,
+      "predicted_low_return": -0.055903761033706985,
+      "predicted_high_return": 0.05534388785224686,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 935.3311696380727,
-        "upper": 1252.3224067462522,
+        "lower": 933.5719312363411,
+        "upper": 1251.7035109639519,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 38
       }
     },
     "2010-03": {
-      "predicted_low_price": 1037.5585550912438,
-      "predicted_high_price": 1188.667817854721,
-      "predicted_low_return": -0.07359704285369219,
-      "predicted_high_return": 0.06236574621643919,
+      "predicted_low_price": 1032.4158650196814,
+      "predicted_high_price": 1187.042574119453,
+      "predicted_low_return": -0.0785658971568855,
+      "predicted_high_return": 0.06099752895031213,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 950.1548235034057,
-        "upper": 1298.0121061000805,
+        "lower": 945.4453526467481,
+        "upper": 1296.237357922286,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 39
       }
     },
     "2010-04": {
-      "predicted_low_price": 1069.4918851962425,
-      "predicted_high_price": 1164.1873095330786,
-      "predicted_low_return": -0.039695699589851786,
-      "predicted_high_return": 0.04514389357895301,
+      "predicted_low_price": 1067.3081790843537,
+      "predicted_high_price": 1163.4802817798638,
+      "predicted_low_return": -0.041739603377204455,
+      "predicted_high_return": 0.04453639465806069,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 979.3980960694759,
-        "upper": 1271.27966185647,
+        "lower": 977.3983449372205,
+        "upper": 1270.5075953722626,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 40
       }
     },
     "2010-05": {
-      "predicted_low_price": 1131.8043116741787,
-      "predicted_high_price": 1239.7749241784284,
-      "predicted_low_return": -0.04008987597838595,
-      "predicted_high_return": 0.051026879112242414,
+      "predicted_low_price": 1122.3925799620267,
+      "predicted_high_price": 1236.6871492173339,
+      "predicted_low_return": -0.04844033235343375,
+      "predicted_high_return": 0.048533179253571854,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1036.4613358179117,
-        "upper": 1353.8205007747515,
+        "lower": 1027.842446561069,
+        "upper": 1350.4486846792786,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 41
       }
     },
     "2010-06": {
-      "predicted_low_price": 1122.5073876567446,
-      "predicted_high_price": 1311.6856574882397,
-      "predicted_low_return": -0.08000186149996213,
-      "predicted_high_return": 0.07574628794248815,
+      "predicted_low_price": 1112.2552022218288,
+      "predicted_high_price": 1307.0075194038475,
+      "predicted_low_return": -0.08917711564538902,
+      "predicted_high_return": 0.07217340425971422,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1027.9475828778352,
-        "upper": 1432.3462259543303,
+        "lower": 1018.5590395569428,
+        "upper": 1427.237750923427,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 42
       }
     },
     "2010-07": {
-      "predicted_low_price": 1177.5188849899193,
-      "predicted_high_price": 1313.3028055608759,
-      "predicted_low_return": -0.05339391058018646,
-      "predicted_high_return": 0.055741694306769125,
+      "predicted_low_price": 1167.123659250091,
+      "predicted_high_price": 1307.61423967453,
+      "predicted_low_return": -0.06226118450962592,
+      "predicted_high_return": 0.0514007901721894,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1078.3249223376445,
-        "upper": 1434.1121337580985,
+        "lower": 1068.805388399402,
+        "upper": 1427.9002827464753,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 43
       }
     },
     "2010-08": {
-      "predicted_low_price": 1154.6339822255497,
-      "predicted_high_price": 1238.6923084796128,
-      "predicted_low_return": -0.022916780646200743,
-      "predicted_high_return": 0.047356057318918246,
+      "predicted_low_price": 1151.1121332182584,
+      "predicted_high_price": 1236.5763069134066,
+      "predicted_low_return": -0.02597162846535511,
+      "predicted_high_return": 0.04564634220477476,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1057.3678393467378,
-        "upper": 1352.6382964093195,
+        "lower": 1054.1426702172382,
+        "upper": 1350.3276461097096,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 44
       }
     },
     "2010-09": {
-      "predicted_low_price": 1211.523653376511,
-      "predicted_high_price": 1318.9313875826845,
-      "predicted_low_return": -0.02910243002398159,
-      "predicted_high_return": 0.055840638720650836,
+      "predicted_low_price": 1208.6858131610834,
+      "predicted_high_price": 1317.1646274163652,
+      "predicted_low_return": -0.03144755060568668,
+      "predicted_high_return": 0.054500201634289036,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1109.4651356259392,
-        "upper": 1440.2584830532874,
+        "lower": 1106.866354520247,
+        "upper": 1438.3292004984721,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 45
       }
     },
     "2010-10": {
-      "predicted_low_price": 1269.0402811800602,
-      "predicted_high_price": 1376.6480752781629,
-      "predicted_low_return": -0.030314772024898597,
-      "predicted_high_return": 0.05107591086103928,
+      "predicted_low_price": 1259.836677071193,
+      "predicted_high_price": 1370.8579984284206,
+      "predicted_low_return": -0.03759361152230267,
+      "predicted_high_return": 0.0468611173240001,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1162.1365738508268,
-        "upper": 1503.2844674598787,
+        "lower": 1153.7082795683064,
+        "upper": 1496.961767599308,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 46
       }
     },
     "2010-11": {
-      "predicted_low_price": 1362.336190332058,
-      "predicted_high_price": 1433.8940475960567,
-      "predicted_low_return": 0.00296709520185205,
-      "predicted_high_return": 0.05415993568514345,
+      "predicted_low_price": 1349.5370250289254,
+      "predicted_high_price": 1426.3060057222838,
+      "predicted_low_return": -0.006472328637874836,
+      "predicted_high_return": 0.04885397139267912,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1247.5732536978846,
-        "upper": 1565.796435881975,
+        "lower": 1235.8522875992344,
+        "upper": 1557.510378107207,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 47
       }
     },
     "2010-12": {
-      "predicted_low_price": 1309.9274752232236,
-      "predicted_high_price": 1451.3658380154086,
-      "predicted_low_return": -0.056594417246263,
-      "predicted_high_return": 0.04593887981940706,
+      "predicted_low_price": 1297.9976195153583,
+      "predicted_high_price": 1443.1354151578435,
+      "predicted_low_return": -0.06574340618504503,
+      "predicted_high_return": 0.040251927685254985,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1199.5794385922918,
-        "upper": 1584.8754377182424,
+        "lower": 1188.6545516170881,
+        "upper": 1575.8879070162477,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 48
       }
     },
     "2011-01": {
-      "predicted_low_price": 1331.5170159445531,
-      "predicted_high_price": 1480.5127845203815,
-      "predicted_low_return": -0.06264639514821797,
-      "predicted_high_return": 0.04342320292567107,
+      "predicted_low_price": 1321.2770933391776,
+      "predicted_high_price": 1471.3899200140513,
+      "predicted_low_return": -0.0703665370380658,
+      "predicted_high_return": 0.037242177014973,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1220.1148962192642,
-        "upper": 1615.6904329426993,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1210.7099046822523,
+        "upper": 1605.7635187142196,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 49
       }
     },
     "2011-02": {
-      "predicted_low_price": 1287.0810114853437,
-      "predicted_high_price": 1387.1816194471594,
-      "predicted_low_return": -0.03475504852626764,
-      "predicted_high_return": 0.040142155699877946,
+      "predicted_low_price": 1284.2600909450189,
+      "predicted_high_price": 1384.7527123752625,
+      "predicted_low_return": -0.03694917335036098,
+      "predicted_high_return": 0.038389655530113954,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1179.3966550553037,
-        "upper": 1513.837701861386,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1176.7905612938098,
+        "upper": 1511.2142320177963,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 50
       }
     },
     "2011-03": {
-      "predicted_low_price": 1358.1946070371378,
-      "predicted_high_price": 1473.236775609351,
-      "predicted_low_return": -0.0382840832498857,
-      "predicted_high_return": 0.04302146208673972,
+      "predicted_low_price": 1350.019945580633,
+      "predicted_high_price": 1466.0899038232217,
+      "predicted_low_return": -0.04432103942502108,
+      "predicted_high_return": 0.03815852125042471,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1244.5604916547975,
-        "upper": 1607.7500908460481,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1237.0474958453613,
+        "upper": 1599.9794824556677,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 51
       }
     },
     "2011-04": {
-      "predicted_low_price": 1395.1784827434356,
-      "predicted_high_price": 1511.3322201682297,
-      "predicted_low_return": -0.026049716830389393,
-      "predicted_high_return": 0.05391945833344051,
+      "predicted_low_price": 1386.1092863569893,
+      "predicted_high_price": 1502.4350272571176,
+      "predicted_low_return": -0.03257132069383695,
+      "predicted_high_return": 0.048015074863657414,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1278.4500906075868,
-        "upper": 1649.3238252683539,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1270.11680625092,
+        "upper": 1639.6437974679372,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 52
       }
     },
     "2011-05": {
-      "predicted_low_price": 1532.4492368773642,
-      "predicted_high_price": 1637.9532969226007,
-      "predicted_low_return": -0.019483836687613748,
-      "predicted_high_return": 0.04709637218662413,
+      "predicted_low_price": 1516.071358977874,
+      "predicted_high_price": 1624.1490077500473,
+      "predicted_low_return": -0.03022874390223126,
+      "predicted_high_return": 0.03863289049055012,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1404.2360099225173,
-        "upper": 1787.5059905694222,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1389.2033849469058,
+        "upper": 1772.4732174161004,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 53
       }
     },
     "2011-06": {
-      "predicted_low_price": 1471.3867055058627,
-      "predicted_high_price": 1622.578058920175,
-      "predicted_low_return": -0.04265076769207643,
-      "predicted_high_return": 0.05516021781448174,
+      "predicted_low_price": 1457.7366488346036,
+      "predicted_high_price": 1608.5918738432538,
+      "predicted_low_return": -0.051971068568895946,
+      "predicted_high_return": 0.046503122881226565,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1348.2823095679078,
-        "upper": 1770.7269223948886,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1335.7502435027168,
+        "upper": 1755.4953397349473,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 54
       }
     },
     "2011-07": {
-      "predicted_low_price": 1433.816194349217,
-      "predicted_high_price": 1576.9534028047408,
-      "predicted_low_return": -0.04479216212824794,
-      "predicted_high_return": 0.0503630403378936,
+      "predicted_low_price": 1426.1217231475382,
+      "predicted_high_price": 1567.3876592884028,
+      "predicted_low_return": -0.050173041006758734,
+      "predicted_high_return": 0.04427860303415434,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1313.855156349534,
-        "upper": 1720.936524660574,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1306.7809199156488,
+        "upper": 1710.528180690646,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 55
       }
     },
     "2011-08": {
-      "predicted_low_price": 1578.286737863747,
-      "predicted_high_price": 1718.8400955538573,
-      "predicted_low_return": -0.02959857666871813,
-      "predicted_high_return": 0.05571120803219849,
+      "predicted_low_price": 1568.070562718092,
+      "predicted_high_price": 1706.6472950597997,
+      "predicted_low_return": -0.03609256960889559,
+      "predicted_high_return": 0.048592307509949056,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1446.2384906187758,
-        "upper": 1875.7781271333906,
-        "log_return_adjustment": 0.08737387418078783,
+        "lower": 1436.851188213341,
+        "upper": 1862.5055999385663,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 56
       }
     },
     "2011-09": {
-      "predicted_low_price": 1764.2060047212417,
-      "predicted_high_price": 1990.0331567319115,
-      "predicted_low_return": -0.03420796663785337,
-      "predicted_high_return": 0.08624260014625026,
+      "predicted_low_price": 1742.5534503759036,
+      "predicted_high_price": 1968.5307962447937,
+      "predicted_low_return": -0.046557162409351614,
+      "predicted_high_return": 0.07537877567725099,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1615.5896328107935,
-        "upper": 2173.0941901333495,
+        "lower": 1595.7610854469453,
+        "upper": 2149.6138503758725,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 57
       }
     },
     "2011-10": {
-      "predicted_low_price": 1480.5419621185501,
-      "predicted_high_price": 1741.2308008457605,
-      "predicted_low_return": -0.0913750412888633,
-      "predicted_high_return": 0.07080896732132552,
+      "predicted_low_price": 1473.8602387345065,
+      "predicted_high_price": 1736.394054784016,
+      "predicted_low_return": -0.09589828106595291,
+      "predicted_high_return": 0.06802732790865845,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1351.76438080748,
-        "upper": 1907.111404167554,
+        "lower": 1345.6638339104272,
+        "upper": 1901.8138792392472,
         "log_return_adjustment": 0.09099752348272638,
         "calibration_samples": 58
       }
     },
     "2011-11": {
-      "predicted_low_price": 1612.1093468849022,
-      "predicted_high_price": 1806.685623244041,
-      "predicted_low_return": -0.06163634242348933,
-      "predicted_high_return": 0.052314202036382464,
+      "predicted_low_price": 1597.6549374905208,
+      "predicted_high_price": 1796.6415732595947,
+      "predicted_low_return": -0.07064292722144233,
+      "predicted_high_return": 0.046739312246877426,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1476.3055679521733,
-        "upper": 1972.8807120563877,
+        "lower": 1463.0687952037122,
+        "upper": 1961.912720597163,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 59
       }
     },
     "2011-12": {
-      "predicted_low_price": 1663.188901731202,
-      "predicted_high_price": 1867.5303055420159,
-      "predicted_low_return": -0.048590672718795594,
-      "predicted_high_return": 0.06728940834296496,
+      "predicted_low_price": 1649.5990084283753,
+      "predicted_high_price": 1856.904130321347,
+      "predicted_low_return": -0.0567952242352533,
+      "predicted_high_return": 0.061583197514586796,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1523.0821909981375,
-        "upper": 2039.3224319618869,
+        "lower": 1510.6371076732337,
+        "upper": 2027.7187661851337,
         "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 60
       }
     },
     "2012-01": {
-      "predicted_low_price": 1471.8132116190222,
-      "predicted_high_price": 1655.7827665556222,
-      "predicted_low_return": -0.060943321611218966,
-      "predicted_high_return": 0.05683542815651184,
+      "predicted_low_price": 1476.3132237477773,
+      "predicted_high_price": 1659.2361853766795,
+      "predicted_low_return": -0.057890524709689535,
+      "predicted_high_return": 0.05891892759974113,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1347.3127510395789,
-        "upper": 1808.7878627343816,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1351.9488839089727,
+        "upper": 1811.8675572332806,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 61
       }
     },
     "2012-02": {
-      "predicted_low_price": 1679.2389753867858,
-      "predicted_high_price": 1833.8890266646656,
-      "predicted_low_return": -0.033876356183118204,
-      "predicted_high_return": 0.0542218069708513,
+      "predicted_low_price": 1666.8949944131946,
+      "predicted_high_price": 1824.4349469918661,
+      "predicted_low_return": -0.04125444509501703,
+      "predicted_high_return": 0.049053264880489895,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1537.1924003131521,
-        "upper": 2003.3522996093975,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1526.4760831508906,
+        "upper": 1992.2627772168182,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 62
       }
     },
     "2012-03": {
-      "predicted_low_price": 1673.909136730508,
-      "predicted_high_price": 1787.6062833343733,
-      "predicted_low_return": -0.013464556930887002,
-      "predicted_high_return": 0.05225120463494082,
+      "predicted_low_price": 1667.6979533840283,
+      "predicted_high_price": 1782.8432689824594,
+      "predicted_low_return": -0.01718204395556743,
+      "predicted_high_return": 0.049583183643456694,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1532.3134119157808,
-        "upper": 1952.792729790931,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1527.2114010136459,
+        "upper": 1946.8451249860543,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 63
       }
     },
     "2012-04": {
-      "predicted_low_price": 1571.177546121936,
-      "predicted_high_price": 1741.4125096772646,
-      "predicted_low_return": -0.059799936330779804,
-      "predicted_high_return": 0.04307126713973259,
+      "predicted_low_price": 1570.7041762371289,
+      "predicted_high_price": 1741.0200783377063,
+      "predicted_low_return": -0.06010126523506046,
+      "predicted_high_return": 0.04284588942958251,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1438.2718712713322,
-        "upper": 1902.3303510220726,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1438.3883608548795,
+        "upper": 1901.1746635188654,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 64
       }
     },
     "2012-05": {
-      "predicted_low_price": 1587.6113585610697,
-      "predicted_high_price": 1763.6693218501705,
-      "predicted_low_return": -0.047294181583344225,
-      "predicted_high_return": 0.057871702710361364,
+      "predicted_low_price": 1590.6482824349057,
+      "predicted_high_price": 1766.1778554014627,
+      "predicted_low_return": -0.04538312009614548,
+      "predicted_high_return": 0.05929302995068166,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1453.3155499614302,
-        "upper": 1926.6438373891617,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1456.6523794119967,
+        "upper": 1928.6466777358046,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 65
       }
     },
     "2012-06": {
-      "predicted_low_price": 1456.0041049357153,
-      "predicted_high_price": 1661.6824732931989,
-      "predicted_low_return": -0.06911824907757551,
-      "predicted_high_return": 0.06301660904183222,
+      "predicted_low_price": 1477.6881340368257,
+      "predicted_high_price": 1679.403515948684,
+      "predicted_low_return": -0.05433522329863858,
+      "predicted_high_return": 0.07362466216736119,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1332.8409343383723,
-        "upper": 1815.232740743844,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1353.207972021748,
+        "upper": 1833.8900590937487,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 66
       }
     },
     "2012-07": {
-      "predicted_low_price": 1505.4161136004232,
-      "predicted_high_price": 1705.6152794946215,
-      "predicted_low_return": -0.05899490243731258,
-      "predicted_high_return": 0.06586166351247472,
+      "predicted_low_price": 1527.4008204041372,
+      "predicted_high_price": 1719.9019964112024,
+      "predicted_low_return": -0.044496769268066734,
+      "predicted_high_return": 0.0742030605066257,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1378.0731885421562,
-        "upper": 1863.2252239596821,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1398.7328713244763,
+        "upper": 1878.1139516980586,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 67
       }
     },
     "2012-08": {
-      "predicted_low_price": 1558.9252146110152,
-      "predicted_high_price": 1699.7363678283277,
-      "predicted_low_return": -0.0347189510246984,
-      "predicted_high_return": 0.05175759144057368,
+      "predicted_low_price": 1580.6038168080627,
+      "predicted_high_price": 1711.305916033331,
+      "predicted_low_return": -0.02090863327763591,
+      "predicted_high_return": 0.058541202787991575,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1427.055962659893,
-        "upper": 1856.8030626213324,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1447.454057622804,
+        "upper": 1868.7271270293936,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 68
       }
     },
     "2012-09": {
-      "predicted_low_price": 1639.049566774149,
-      "predicted_high_price": 1769.2850881367572,
-      "predicted_low_return": -0.03155828522871796,
-      "predicted_high_return": 0.04490073337046109,
+      "predicted_low_price": 1654.5777877643836,
+      "predicted_high_price": 1777.373381755334,
+      "predicted_low_return": -0.022128963467364055,
+      "predicted_high_return": 0.049461819648888,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1500.9763489393335,
-        "upper": 1932.03974150543,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1516.119310485431,
+        "upper": 1939.6906943124789,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 69
       }
     },
     "2012-10": {
-      "predicted_low_price": 1740.7865724586807,
-      "predicted_high_price": 1856.9594939857873,
-      "predicted_low_return": -0.01771535296351338,
-      "predicted_high_return": 0.04688805234216077,
+      "predicted_low_price": 1751.0478333516987,
+      "predicted_high_price": 1862.269839431653,
+      "predicted_low_return": -0.011838046517600027,
+      "predicted_high_return": 0.04974367030945123,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1594.143048983024,
-        "upper": 2027.7792226941785,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1604.5165439548593,
+        "upper": 2032.3402583406166,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 70
       }
     },
     "2012-11": {
-      "predicted_low_price": 1651.050228310873,
-      "predicted_high_price": 1804.1119559981814,
-      "predicted_low_return": -0.0410871067832644,
-      "predicted_high_return": 0.04756978535989596,
+      "predicted_low_price": 1669.640874554011,
+      "predicted_high_price": 1813.2548562513311,
+      "predicted_low_return": -0.029890136094961307,
+      "predicted_high_return": 0.05262479923979932,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1511.9660770740961,
-        "upper": 1970.0702958980467,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1529.921887146471,
+        "upper": 1978.8490179897244,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 71
       }
     },
     "2012-12": {
-      "predicted_low_price": 1627.962512632865,
-      "predicted_high_price": 1813.660776418714,
-      "predicted_low_return": -0.05179225224389599,
-      "predicted_high_return": 0.056225838208067536,
+      "predicted_low_price": 1650.618558647818,
+      "predicted_high_price": 1822.8215244303397,
+      "predicted_low_return": -0.037971391230828946,
+      "predicted_high_return": 0.061264095860274176,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1490.823266090088,
-        "upper": 1980.4975021525208,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1512.491397816319,
+        "upper": 1989.2893550808938,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 72
       }
     },
     "2013-01": {
-      "predicted_low_price": 1604.9366927803947,
-      "predicted_high_price": 1738.7381408294768,
-      "predicted_low_return": -0.03529833006132958,
-      "predicted_high_return": 0.04477700160236673,
+      "predicted_low_price": 1632.8761338215882,
+      "predicted_high_price": 1747.5348804411435,
+      "predicted_low_return": -0.018039682919169703,
+      "predicted_high_return": 0.049823513006993544,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1469.737136839271,
-        "upper": 1898.6828130064227,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1496.2336956443173,
+        "upper": 1907.1272138837312,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 73
       }
     },
     "2013-02": {
-      "predicted_low_price": 1583.6877658010192,
-      "predicted_high_price": 1725.9535406332077,
-      "predicted_low_return": -0.049227772474464665,
-      "predicted_high_return": 0.03679574605034936,
+      "predicted_low_price": 1613.4040849806947,
+      "predicted_high_price": 1733.344676121484,
+      "predicted_low_return": -0.030637643460884788,
+      "predicted_high_return": 0.0410689519274821,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1450.2782153503051,
-        "upper": 1884.7221710363585,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1478.3911079577733,
+        "upper": 1891.6410996255936,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 74
       }
     },
     "2013-03": {
-      "predicted_low_price": 1494.9105353759062,
-      "predicted_high_price": 1660.575881223609,
-      "predicted_low_return": -0.055041978765912575,
-      "predicted_high_return": 0.050056117346632824,
+      "predicted_low_price": 1537.7044221904794,
+      "predicted_high_price": 1666.556884213777,
+      "predicted_low_return": -0.026817671877271902,
+      "predicted_high_return": 0.05365141086476504,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1368.9795616099616,
-        "upper": 1813.33049027621,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1409.0261488714107,
+        "upper": 1818.7539619049212,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 75
       }
     },
     "2013-04": {
-      "predicted_low_price": 1509.6834528566735,
-      "predicted_high_price": 1679.141277684436,
-      "predicted_low_return": -0.05622687425204604,
-      "predicted_high_return": 0.050155649268090345,
+      "predicted_low_price": 1554.3145707323054,
+      "predicted_high_price": 1679.1639166404254,
+      "predicted_low_return": -0.02709221130422778,
+      "predicted_high_return": 0.050169131637726135,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1382.5080113853426,
-        "upper": 1833.6036978105005,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1424.2463259706817,
+        "upper": 1832.5123222651487,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 76
       }
     },
     "2013-05": {
-      "predicted_low_price": 1422.7871081778053,
-      "predicted_high_price": 1551.3833268312808,
-      "predicted_low_return": -0.03719216832797577,
-      "predicted_high_return": 0.049337133343373585,
+      "predicted_low_price": 1436.467537582617,
+      "predicted_high_price": 1545.5173422521323,
+      "predicted_low_return": -0.027622867587488567,
+      "predicted_high_return": 0.0455488351567151,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1302.4337583938498,
-        "upper": 1694.741235807301,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1315.4597906237261,
+        "upper": 1687.6878386860428,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 77
       }
     },
     "2013-06": {
-      "predicted_low_price": 1303.7214307184174,
-      "predicted_high_price": 1432.7627140667507,
-      "predicted_low_return": -0.0626410481512758,
-      "predicted_high_return": 0.03174068621631981,
+      "predicted_low_price": 1314.7009062513068,
+      "predicted_high_price": 1423.5049142386413,
+      "predicted_low_return": -0.05425467004267732,
+      "predicted_high_return": 0.025258217867822143,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1193.4398288749433,
-        "upper": 1565.1593069622954,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1203.9507567157257,
+        "upper": 1554.4516171973478,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 78
       }
     },
     "2013-07": {
-      "predicted_low_price": 1125.8622644563447,
-      "predicted_high_price": 1251.6685695768635,
-      "predicted_low_return": -0.0920358226942936,
-      "predicted_high_return": 0.013892494781108176,
+      "predicted_low_price": 1126.9802471538037,
+      "predicted_high_price": 1246.3662810485184,
+      "predicted_low_return": -0.0910433140893005,
+      "predicted_high_return": 0.009647320627553016,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1030.6257430232752,
-        "upper": 1367.330885757641,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1032.0436495577635,
+        "upper": 1361.0181895524654,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 79
       }
     },
     "2013-08": {
-      "predicted_low_price": 1242.7410536579732,
-      "predicted_high_price": 1378.3766498876507,
-      "predicted_low_return": -0.06416846114853708,
-      "predicted_high_return": 0.03941853778778484,
+      "predicted_low_price": 1247.0803262069837,
+      "predicted_high_price": 1378.4683783307187,
+      "predicted_low_return": -0.06068284810220911,
+      "predicted_high_return": 0.03948508374315258,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1137.6177728367584,
-        "upper": 1505.7476167478326,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1142.0265212285426,
+        "upper": 1505.2722182540854,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 80
       }
     },
     "2013-09": {
-      "predicted_low_price": 1328.0523697347533,
-      "predicted_high_price": 1454.1787990689515,
-      "predicted_low_return": -0.049109242798121365,
-      "predicted_high_return": 0.041618613908857946,
+      "predicted_low_price": 1332.047882450777,
+      "predicted_high_price": 1456.1445678811976,
+      "predicted_low_return": -0.04610520885809265,
+      "predicted_high_return": 0.04296950785660011,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1215.7126173800932,
-        "upper": 1588.554377500353,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1219.8364270022341,
+        "upper": 1590.093757861519,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 81
       }
     },
     "2013-10": {
-      "predicted_low_price": 1265.775667530119,
-      "predicted_high_price": 1384.0815217783147,
-      "predicted_low_return": -0.04851591043804121,
-      "predicted_high_return": 0.040835737864651375,
+      "predicted_low_price": 1269.5235396390249,
+      "predicted_high_price": 1385.2980386937948,
+      "predicted_low_return": -0.045559356175422915,
+      "predicted_high_return": 0.04171428626667667,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1158.703892148785,
-        "upper": 1511.9796559033994,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1162.5791227108705,
+        "upper": 1512.7301318096352,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 82
       }
     },
     "2013-11": {
-      "predicted_low_price": 1296.0527965963367,
-      "predicted_high_price": 1398.7866001548116,
-      "predicted_low_return": -0.02072971007252393,
-      "predicted_high_return": 0.05555210134489322,
+      "predicted_low_price": 1297.0191976202163,
+      "predicted_high_price": 1397.2564563589983,
+      "predicted_low_return": -0.019984338504917962,
+      "predicted_high_return": 0.05445759463119948,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1186.4198833722319,
-        "upper": 1528.043579157834,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1187.7585517927612,
+        "upper": 1525.7885915963643,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 83
       }
     },
     "2013-12": {
-      "predicted_low_price": 1173.7657213584152,
-      "predicted_high_price": 1308.6243406472627,
-      "predicted_low_return": -0.06404577900291575,
-      "predicted_high_return": 0.04471353922357691,
+      "predicted_low_price": 1173.5871878077298,
+      "predicted_high_price": 1303.579601552703,
+      "predicted_low_return": -0.06419789379599389,
+      "predicted_high_return": 0.04085109549572667,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1074.4770536335654,
-        "upper": 1429.5497404925052,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1074.7244305640659,
+        "upper": 1423.4945025552393,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 84
       }
     },
     "2014-01": {
-      "predicted_low_price": 1137.2462962925874,
-      "predicted_high_price": 1251.2175610173238,
-      "predicted_low_return": -0.058865111294355836,
-      "predicted_high_return": 0.03664220401559841,
+      "predicted_low_price": 1137.0310076784688,
+      "predicted_high_price": 1244.9965782614024,
+      "predicted_low_return": -0.05905443615318979,
+      "predicted_high_return": 0.03165785949372887,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1041.0468013003226,
-        "upper": 1366.8382010740202,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1041.2477359638056,
+        "upper": 1359.5224892628385,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 85
       }
     },
     "2014-02": {
-      "predicted_low_price": 1177.3251254126142,
-      "predicted_high_price": 1312.9261163238464,
-      "predicted_low_return": -0.05492618725843969,
-      "predicted_high_return": 0.05408711316158193,
+      "predicted_low_price": 1179.9977045460164,
+      "predicted_high_price": 1307.125764171539,
+      "predicted_low_return": -0.0526587165119566,
+      "predicted_high_return": 0.049659443868886044,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1077.735368228424,
-        "upper": 1434.249028218634,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1080.594926614765,
+        "upper": 1427.3668729015283,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 86
       }
     },
     "2014-03": {
-      "predicted_low_price": 1262.5075566617259,
-      "predicted_high_price": 1389.5067288843927,
-      "predicted_low_return": -0.0492178423285309,
-      "predicted_high_return": 0.04663110290205531,
+      "predicted_low_price": 1267.336104530353,
+      "predicted_high_price": 1387.2504628418399,
+      "predicted_low_return": -0.04540056792063364,
+      "predicted_high_return": 0.04500599391100738,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1155.712230292486,
-        "upper": 1517.906187429457,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1160.5759567117982,
+        "upper": 1514.862157378375,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 87
       }
     },
     "2014-04": {
-      "predicted_low_price": 1228.6257483184224,
-      "predicted_high_price": 1342.7816463149716,
-      "predicted_low_return": -0.04385026613444082,
-      "predicted_high_return": 0.04499678470217441,
+      "predicted_low_price": 1234.4955474927397,
+      "predicted_high_price": 1340.524554199519,
+      "predicted_low_return": -0.039084110041401963,
+      "predicted_high_return": 0.04331446261209285,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1124.696479075661,
-        "upper": 1466.8634033493677,
-        "log_return_adjustment": 0.08838306409669981,
+        "lower": 1130.501881834084,
+        "upper": 1463.8379820997677,
+        "log_return_adjustment": 0.08800074572949258,
         "calibration_samples": 88
       }
     },
     "2014-05": {
-      "predicted_low_price": 1245.6325025419208,
-      "predicted_high_price": 1355.3923271112658,
-      "predicted_low_return": -0.03585113311731558,
-      "predicted_high_return": 0.0485963845279411,
+      "predicted_low_price": 1253.0941906674054,
+      "predicted_high_price": 1352.2843958916171,
+      "predicted_low_return": -0.02987872298905248,
+      "predicted_high_return": 0.04630073929219958,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1140.7006619484164,
-        "upper": 1480.0734256276523,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1148.2326877450555,
+        "upper": 1475.780770489796,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 89
       }
     },
     "2014-06": {
-      "predicted_low_price": 1203.4585973060075,
-      "predicted_high_price": 1311.5180729446436,
-      "predicted_low_return": -0.037303770683657034,
-      "predicted_high_return": 0.04868195416496546,
+      "predicted_low_price": 1210.8807211115782,
+      "predicted_high_price": 1306.274703038165,
+      "predicted_low_return": -0.03115538289882531,
+      "predicted_high_return": 0.044676001542155966,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1102.0794783156964,
-        "upper": 1432.163225486819,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1109.5517282704002,
+        "upper": 1425.5692763872578,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 90
       }
     },
     "2014-07": {
-      "predicted_low_price": 1264.8676953110353,
-      "predicted_high_price": 1389.9789926510264,
-      "predicted_low_return": -0.04802858243828968,
-      "predicted_high_return": 0.04629252336662799,
+      "predicted_low_price": 1272.8495686408462,
+      "predicted_high_price": 1386.8286287277572,
+      "predicted_low_return": -0.0417379686141135,
+      "predicted_high_return": 0.044023467886744376,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1158.3154858067044,
-        "upper": 1517.8416817425252,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1166.334894998751,
+        "upper": 1513.4797298993549,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 91
       }
     },
     "2014-08": {
-      "predicted_low_price": 1234.9583033212987,
-      "predicted_high_price": 1347.2258606056234,
-      "predicted_low_return": -0.03816387861640017,
-      "predicted_high_return": 0.04884647450590184,
+      "predicted_low_price": 1244.1955711065725,
+      "predicted_high_price": 1341.6840019595559,
+      "predicted_low_return": -0.03071189217248443,
+      "predicted_high_return": 0.0447244572006429,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1130.9256552013337,
-        "upper": 1471.1557345543672,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1140.078722997909,
+        "upper": 1464.2123034039669,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 92
       }
     },
     "2014-09": {
-      "predicted_low_price": 1220.1849319490757,
-      "predicted_high_price": 1357.4845534571784,
-      "predicted_low_return": -0.053156085560380505,
-      "predicted_high_return": 0.053474877709736586,
+      "predicted_low_price": 1231.3492187642607,
+      "predicted_high_price": 1350.7094756353717,
+      "predicted_low_return": -0.044048022357342585,
+      "predicted_high_return": 0.048471475528814235,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1117.3967897702253,
-        "upper": 1482.3581136497423,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1128.307379879738,
+        "upper": 1474.0620218032896,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 93
       }
     },
     "2014-10": {
-      "predicted_low_price": 1116.1398654635725,
-      "predicted_high_price": 1252.686464398461,
-      "predicted_low_return": -0.07900713104648918,
-      "predicted_high_return": 0.03640710203841338,
+      "predicted_low_price": 1125.3950700286557,
+      "predicted_high_price": 1245.8631811842663,
+      "predicted_low_return": -0.07074916726083919,
+      "predicted_high_return": 0.0309452932738248,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1022.1164595201029,
-        "upper": 1367.919759846346,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1031.2196925482483,
+        "upper": 1359.6407168779806,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 94
       }
     },
     "2014-11": {
-      "predicted_low_price": 1108.0897806113583,
-      "predicted_high_price": 1237.2929551488323,
-      "predicted_low_return": -0.05641531537958179,
-      "predicted_high_return": 0.05387296263776023,
+      "predicted_low_price": 1118.8333454255596,
+      "predicted_high_price": 1229.204543974489,
+      "predicted_low_return": -0.04676644331815217,
+      "predicted_high_return": 0.04731431810531488,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1014.7445122556225,
-        "upper": 1351.1102180540538,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1025.2070665753813,
+        "upper": 1341.4607419175024,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 95
       }
     },
     "2014-12": {
-      "predicted_low_price": 1095.6076158221983,
-      "predicted_high_price": 1228.381162376002,
-      "predicted_low_return": -0.06449734147572841,
-      "predicted_high_return": 0.04989072323920137,
+      "predicted_low_price": 1105.7894352877315,
+      "predicted_high_price": 1220.6405668018162,
+      "predicted_low_return": -0.05524695017086823,
+      "predicted_high_return": 0.043569324569535106,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1003.3138426090871,
-        "upper": 1341.3786389430236,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1013.2546977049403,
+        "upper": 1332.1146658489317,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 96
       }
     },
     "2015-01": {
-      "predicted_low_price": 1107.2700174032786,
-      "predicted_high_price": 1251.5689929413782,
-      "predicted_low_return": -0.0747412315150113,
-      "predicted_high_return": 0.047759184910995324,
+      "predicted_low_price": 1117.5425638963004,
+      "predicted_high_price": 1245.2137413543262,
+      "predicted_low_return": -0.06550663838040999,
+      "predicted_high_return": 0.04266842132559532,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1013.9938057413102,
-        "upper": 1366.6994933785172,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1024.024300303164,
+        "upper": 1358.9319674347955,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 97
       }
     },
     "2015-02": {
-      "predicted_low_price": 1213.1581252160154,
-      "predicted_high_price": 1367.3403492059344,
-      "predicted_low_return": -0.0565195528497122,
-      "predicted_high_return": 0.06312096892253209,
+      "predicted_low_price": 1222.5573922005585,
+      "predicted_high_price": 1362.994365695409,
+      "predicted_low_return": -0.048801645258486286,
+      "predicted_high_return": 0.05993748584465667,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1110.9619198744665,
-        "upper": 1493.1205335663708,
-        "log_return_adjustment": 0.08800074572949258,
+        "lower": 1120.2512714717568,
+        "upper": 1487.4688203829853,
+        "log_return_adjustment": 0.08739187817749204,
         "calibration_samples": 98
       }
     },
     "2015-03": {
-      "predicted_low_price": 1144.2375101173623,
-      "predicted_high_price": 1273.704477764704,
-      "predicted_low_return": -0.0581932507581609,
-      "predicted_high_return": 0.0489978302582333,
+      "predicted_low_price": 1155.7398339019717,
+      "predicted_high_price": 1267.2185937845888,
+      "predicted_low_return": -0.04819104816317687,
+      "predicted_high_return": 0.043892679189869756,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1048.504235536687,
-        "upper": 1389.9995735513885,
+        "lower": 1059.0442109351868,
+        "upper": 1382.92149843754,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 99
       }
     },
     "2015-04": {
-      "predicted_low_price": 1108.8428170070338,
-      "predicted_high_price": 1244.7461345744548,
-      "predicted_low_return": -0.06532816164293914,
-      "predicted_high_return": 0.05028647517457743,
+      "predicted_low_price": 1119.1393337401807,
+      "predicted_high_price": 1237.8896231283188,
+      "predicted_low_return": -0.056085188099004105,
+      "predicted_high_return": 0.04476288690146921,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1016.0708593245281,
-        "upper": 1358.3972000119302,
+        "lower": 1025.5059121964375,
+        "upper": 1350.9146574343104,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 100
       }
     },
     "2015-05": {
-      "predicted_low_price": 1156.8334020886625,
-      "predicted_high_price": 1244.729607893438,
-      "predicted_low_return": -0.02338099455206519,
-      "predicted_high_return": 0.04985088279870707,
+      "predicted_low_price": 1170.8319457934542,
+      "predicted_high_price": 1235.5481837481307,
+      "predicted_low_return": -0.011352880211927707,
+      "predicted_high_return": 0.04244730396197777,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1060.046285124728,
-        "upper": 1358.3791643686814,
+        "lower": 1072.873632800399,
+        "upper": 1348.3594338351365,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 101
       }
     },
     "2015-06": {
-      "predicted_low_price": 1138.6171645289378,
-      "predicted_high_price": 1228.791844836659,
-      "predicted_low_return": -0.04439086365284725,
-      "predicted_high_return": 0.03182607050863398,
+      "predicted_low_price": 1151.7705262315294,
+      "predicted_high_price": 1221.0578206829396,
+      "predicted_low_return": -0.03290502973972684,
+      "predicted_high_return": 0.02551217300233168,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1043.354119321708,
-        "upper": 1340.9862100067994,
+        "lower": 1055.406997622559,
+        "upper": 1332.5460337624852,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 102
       }
     },
     "2015-07": {
-      "predicted_low_price": 1102.7656611694636,
-      "predicted_high_price": 1215.3480500529429,
-      "predicted_low_return": -0.06080510145837391,
-      "predicted_high_return": 0.036404133436912636,
+      "predicted_low_price": 1115.637730618048,
+      "predicted_high_price": 1207.5354553804705,
+      "predicted_low_return": -0.04920016616340969,
+      "predicted_high_return": 0.029955105465027256,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1010.5021521467193,
-        "upper": 1326.3149347286655,
+        "lower": 1022.2972726681387,
+        "upper": 1317.7890141147059,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 103
       }
     },
     "2015-08": {
-      "predicted_low_price": 1028.6698307081372,
-      "predicted_high_price": 1149.5339163300293,
-      "predicted_low_return": -0.06303561727202985,
-      "predicted_high_return": 0.0480544116683224,
+      "predicted_low_price": 1039.282061810503,
+      "predicted_high_price": 1141.4762746503611,
+      "predicted_low_return": -0.05277200881985673,
+      "predicted_high_return": 0.04102024400256503,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 942.6055909980286,
-        "upper": 1254.491666925564,
+        "lower": 952.3299438189594,
+        "upper": 1245.6983253819867,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 104
       }
     },
     "2015-09": {
-      "predicted_low_price": 1062.5445665408427,
-      "predicted_high_price": 1185.338660816922,
-      "predicted_low_return": -0.06570173289842145,
-      "predicted_high_return": 0.04366022466110654,
+      "predicted_low_price": 1072.3132704792474,
+      "predicted_high_price": 1179.0856519781282,
+      "predicted_low_return": -0.056550048932373,
+      "predicted_high_return": 0.03837096808992402,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 973.6461780127253,
-        "upper": 1293.565549789852,
+        "lower": 982.5975778441037,
+        "upper": 1286.7416123922303,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 105
       }
     },
     "2015-10": {
-      "predicted_low_price": 1059.123313098631,
-      "predicted_high_price": 1166.1247640232443,
-      "predicted_low_return": -0.05096437103970423,
-      "predicted_high_return": 0.045280210095437694,
+      "predicted_low_price": 1071.4950528756774,
+      "predicted_high_price": 1157.9844433262463,
+      "predicted_low_return": -0.03935095493118406,
+      "predicted_high_return": 0.03827507112890853,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 970.511165663204,
-        "upper": 1272.597335564569,
+        "lower": 981.847816876343,
+        "upper": 1263.7137660278927,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 106
       }
     },
     "2015-11": {
-      "predicted_low_price": 1104.3203954582602,
-      "predicted_high_price": 1189.6451982604992,
-      "predicted_low_return": -0.03337584551943586,
-      "predicted_high_return": 0.04104914539678696,
+      "predicted_low_price": 1117.9469736263002,
+      "predicted_high_price": 1182.0577465051529,
+      "predicted_low_return": -0.021112020612297937,
+      "predicted_high_return": 0.03465080815381945,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1011.9268087171635,
-        "upper": 1298.2652939727102,
+        "lower": 1024.413311561836,
+        "upper": 1289.985072863037,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 107
       }
     },
     "2015-12": {
-      "predicted_low_price": 997.6823556931556,
-      "predicted_high_price": 1110.4442713555566,
-      "predicted_low_return": -0.06473159432275759,
-      "predicted_high_return": 0.042348919590861234,
+      "predicted_low_price": 1008.0229137211736,
+      "predicted_high_price": 1103.6153146536558,
+      "predicted_low_return": -0.054420358864341566,
+      "predicted_high_return": 0.03618018014010068,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 914.2107005015065,
-        "upper": 1211.8329570024055,
+        "lower": 923.6861099285911,
+        "upper": 1204.3804850443096,
         "log_return_adjustment": 0.08737387418078783,
         "calibration_samples": 108
       }
     },
     "2016-01": {
-      "predicted_low_price": 1007.7271692546102,
-      "predicted_high_price": 1111.1692657661897,
-      "predicted_low_return": -0.05264476141549483,
-      "predicted_high_return": 0.04507062447158754,
+      "predicted_low_price": 1019.4242042701426,
+      "predicted_high_price": 1103.5054153077294,
+      "predicted_low_return": -0.041104266720773795,
+      "predicted_high_return": 0.03814962508904688,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 925.2822709306869,
-        "upper": 1210.1771469445641,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 940.8791731028023,
+        "upper": 1195.6265608453025,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 109
       }
     },
     "2016-02": {
-      "predicted_low_price": 1049.576914262392,
-      "predicted_high_price": 1173.0402194534831,
-      "predicted_low_return": -0.06315423056284829,
-      "predicted_high_return": 0.048057482034750534,
+      "predicted_low_price": 1058.6583377093739,
+      "predicted_high_price": 1167.63734063652,
+      "predicted_low_return": -0.05453898745006028,
+      "predicted_high_return": 0.04344096542887842,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 963.708174568189,
-        "upper": 1277.5609529215944,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 977.0903782841997,
+        "upper": 1265.1122491415097,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 110
       }
     },
     "2016-03": {
-      "predicted_low_price": 1209.7877443487273,
-      "predicted_high_price": 1303.2115349943158,
-      "predicted_low_return": -0.023213785775477114,
-      "predicted_high_return": 0.05117291744830394,
+      "predicted_low_price": 1218.5279213060433,
+      "predicted_high_price": 1299.351212574718,
+      "predicted_low_return": -0.016015203792421585,
+      "predicted_high_return": 0.04820636053876984,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1110.8117212549616,
-        "upper": 1419.330848929835,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1124.642261973694,
+        "upper": 1407.8216563963624,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 111
       }
     },
     "2016-04": {
-      "predicted_low_price": 1219.3596085070144,
-      "predicted_high_price": 1293.0763479318541,
-      "predicted_low_return": -0.010799949674703888,
-      "predicted_high_return": 0.04789838562490566,
+      "predicted_low_price": 1230.1305565035634,
+      "predicted_high_price": 1288.198594683732,
+      "predicted_low_return": -0.0020054522956701243,
+      "predicted_high_return": 0.04411904466939035,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1119.6004851938867,
-        "upper": 1408.2925920765533,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1135.3509323826647,
+        "upper": 1395.7380127744573,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 112
       }
     },
     "2016-05": {
-      "predicted_low_price": 1267.8629170861134,
-      "predicted_high_price": 1352.1857309496945,
-      "predicted_low_return": -0.020096288663523094,
-      "predicted_high_return": 0.044293313867728175,
+      "predicted_low_price": 1275.0170678218697,
+      "predicted_high_price": 1348.9706380852047,
+      "predicted_low_return": -0.014469464233012664,
+      "predicted_high_return": 0.041912782018734954,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1164.1356062851605,
-        "upper": 1472.6687647282147,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1176.7790086199504,
+        "upper": 1461.5833346366805,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 113
       }
     },
     "2016-06": {
-      "predicted_low_price": 1153.4992216311018,
-      "predicted_high_price": 1271.5499142945414,
-      "predicted_low_return": -0.05210854845679749,
-      "predicted_high_return": 0.04532788903860851,
+      "predicted_low_price": 1161.252053713194,
+      "predicted_high_price": 1267.8055809570205,
+      "predicted_low_return": -0.04540989261842087,
+      "predicted_high_return": 0.04237884463881095,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1059.128315550993,
-        "upper": 1384.8481009034363,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1071.7794098717195,
+        "upper": 1373.642580772848,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 114
       }
     },
     "2016-07": {
-      "predicted_low_price": 1263.093062535981,
-      "predicted_high_price": 1382.0241381820572,
-      "predicted_low_return": -0.04543091968225664,
-      "predicted_high_return": 0.04455474726178348,
+      "predicted_low_price": 1267.1080374715007,
+      "predicted_high_price": 1380.417293092352,
+      "predicted_low_return": -0.04225727604941331,
+      "predicted_high_return": 0.04339139570418131,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1159.7559864983682,
-        "upper": 1505.165846537737,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1169.4793566154858,
+        "upper": 1495.6551710361418,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 115
       }
     },
     "2016-08": {
-      "predicted_low_price": 1299.4181338447906,
-      "predicted_high_price": 1426.9812551522123,
-      "predicted_low_return": -0.03900250056445896,
-      "predicted_high_return": 0.05464212708176857,
+      "predicted_low_price": 1302.9103750105148,
+      "predicted_high_price": 1425.5722143842227,
+      "predicted_low_return": -0.03631856327505889,
+      "predicted_high_return": 0.05365421158946553,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1193.1092050061075,
-        "upper": 1554.1287518537692,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1202.5231803718311,
+        "upper": 1544.579646168313,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 116
       }
     },
     "2016-09": {
-      "predicted_low_price": 1260.5847955941088,
-      "predicted_high_price": 1357.5127642542468,
-      "predicted_low_return": -0.037611353036753704,
-      "predicted_high_return": 0.03646708573177031,
+      "predicted_low_price": 1267.5130626236987,
+      "predicted_high_price": 1354.7100251085033,
+      "predicted_low_return": -0.0321303275679263,
+      "predicted_high_return": 0.03440033800412694,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1157.4529276914964,
-        "upper": 1478.4704496422914,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1169.853175216898,
+        "upper": 1467.8018483592555,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 117
       }
     },
     "2016-10": {
-      "predicted_low_price": 1253.8640785113803,
-      "predicted_high_price": 1377.054832821466,
-      "predicted_low_return": -0.048670692092778654,
-      "predicted_high_return": 0.04504630136154681,
+      "predicted_low_price": 1259.4655226499185,
+      "predicted_high_price": 1374.7552620405072,
+      "predicted_low_return": -0.044213295490080004,
+      "predicted_high_return": 0.043374985945898094,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1151.2820507375789,
-        "upper": 1499.753763996532,
-        "log_return_adjustment": 0.08535389784863413,
+        "lower": 1162.425685537601,
+        "upper": 1489.5204709975121,
+        "log_return_adjustment": 0.08017851258024211,
         "calibration_samples": 118
       }
     },
     "2016-11": {
-      "predicted_low_price": 1211.0400435433355,
-      "predicted_high_price": 1333.147751863022,
-      "predicted_low_return": -0.05099594907965829,
-      "predicted_high_return": 0.045067397048061134,
+      "predicted_low_price": 1218.9265749377237,
+      "predicted_high_price": 1329.7228430713917,
+      "predicted_low_return": -0.0445048647779817,
+      "predicted_high_return": 0.04249505223589846,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1119.3494304959077,
-        "upper": 1442.3514833528084,
+        "lower": 1126.6388545508446,
+        "upper": 1438.6460258976595,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 119
       }
     },
     "2016-12": {
-      "predicted_low_price": 1092.3049895015056,
-      "predicted_high_price": 1222.7313807238172,
-      "predicted_low_return": -0.07416879495511611,
-      "predicted_high_return": 0.03862826524590699,
+      "predicted_low_price": 1102.555155168737,
+      "predicted_high_price": 1218.2462374252912,
+      "predicted_low_return": -0.06482857324623212,
+      "predicted_high_return": 0.03495338653113926,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1009.6040791095419,
-        "upper": 1322.890443511945,
+        "lower": 1019.078181277571,
+        "upper": 1318.037903288524,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-01": {
-      "predicted_low_price": 1077.6769555302144,
-      "predicted_high_price": 1194.3756426882692,
-      "predicted_low_return": -0.07119553673772902,
-      "predicted_high_return": 0.031620279988294725,
+      "predicted_low_price": 1087.8028699964066,
+      "predicted_high_price": 1189.8464741183193,
+      "predicted_low_return": -0.06184334776726517,
+      "predicted_high_return": 0.027820991334707272,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 996.0835670650914,
-        "upper": 1292.2119678816318,
+        "lower": 1005.4428253748491,
+        "upper": 1287.3117960919012,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-02": {
-      "predicted_low_price": 1176.7933511369897,
-      "predicted_high_price": 1277.1218970823452,
-      "predicted_low_return": -0.02956115215677179,
-      "predicted_high_return": 0.05225463582061667,
+      "predicted_low_price": 1189.6295707116415,
+      "predicted_high_price": 1271.6770823907727,
+      "predicted_low_return": -0.018712418946427285,
+      "predicted_high_return": 0.04798217414917202,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1087.6956335419675,
-        "upper": 1381.7363155020648,
+        "lower": 1099.5599935581463,
+        "upper": 1375.845493171235,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-03": {
-      "predicted_low_price": 1223.6027239381096,
-      "predicted_high_price": 1307.8563179369105,
-      "predicted_low_return": -0.026769248500003236,
-      "predicted_high_return": 0.039820590369838677,
+      "predicted_low_price": 1235.4887263237956,
+      "predicted_high_price": 1303.0056816736244,
+      "predicted_low_return": -0.01710218634288799,
+      "predicted_high_return": 0.03610485062950977,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1130.960961609486,
-        "upper": 1414.988321851416,
+        "lower": 1141.9470475545577,
+        "upper": 1409.7403495994442,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-04": {
-      "predicted_low_price": 1195.4634627885173,
-      "predicted_high_price": 1293.5204064194534,
-      "predicted_low_return": -0.042126525856000796,
-      "predicted_high_return": 0.03670702762546652,
+      "predicted_low_price": 1206.2120593749592,
+      "predicted_high_price": 1288.721019870535,
+      "predicted_low_return": -0.03317555121192199,
+      "predicted_high_return": 0.03298979806941808,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1104.9521883155708,
-        "upper": 1399.4780956116585,
+        "lower": 1114.886984057305,
+        "upper": 1394.2855711534041,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-05": {
-      "predicted_low_price": 1232.172376653453,
-      "predicted_high_price": 1326.065048871286,
-      "predicted_low_return": -0.02779420018707349,
-      "predicted_high_return": 0.045642975398587936,
+      "predicted_low_price": 1244.2414525744614,
+      "predicted_high_price": 1320.7502486567428,
+      "predicted_low_return": -0.018046902433255803,
+      "predicted_high_return": 0.04162697370574894,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1138.8817863069098,
-        "upper": 1434.6886064121234,
+        "lower": 1150.0370848709983,
+        "upper": 1428.9384485901883,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-06": {
-      "predicted_low_price": 1215.9455165896575,
-      "predicted_high_price": 1313.9812545725642,
-      "predicted_low_return": -0.0414455808032348,
-      "predicted_high_return": 0.036094096126868556,
+      "predicted_low_price": 1226.7436074929005,
+      "predicted_high_price": 1308.8986617625026,
+      "predicted_low_return": -0.03260437286193901,
+      "predicted_high_return": 0.03221850949387741,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1123.8834989521808,
-        "upper": 1421.6149777712353,
+        "lower": 1133.8640416827282,
+        "upper": 1416.1160484375391,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-07": {
-      "predicted_low_price": 1209.0865226445142,
-      "predicted_high_price": 1291.9899654661697,
-      "predicted_low_return": -0.027582224234567927,
-      "predicted_high_return": 0.038736279893869345,
+      "predicted_low_price": 1222.9434181056708,
+      "predicted_high_price": 1285.3299815678859,
+      "predicted_low_return": -0.016186767970463305,
+      "predicted_high_return": 0.03356812160612693,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1117.5438151347842,
-        "upper": 1397.8222898121385,
+        "lower": 1130.3515733303802,
+        "upper": 1390.6167586612426,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-08": {
-      "predicted_low_price": 1236.3526499204781,
-      "predicted_high_price": 1317.6358128163163,
-      "predicted_low_return": -0.02574829640723645,
-      "predicted_high_return": 0.03792514963450741,
+      "predicted_low_price": 1249.2661041655708,
+      "predicted_high_price": 1311.1558636638733,
+      "predicted_low_return": -0.015357667991474543,
+      "predicted_high_return": 0.0329951566381663,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1142.7455615187278,
-        "upper": 1425.5688962296424,
+        "lower": 1154.681308591704,
+        "upper": 1418.5581472267538,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-09": {
-      "predicted_low_price": 1285.0900228518392,
-      "predicted_high_price": 1377.3758370966045,
-      "predicted_low_return": -0.025059019981703755,
-      "predicted_high_return": 0.044292329004334274,
+      "predicted_low_price": 1296.3870778012235,
+      "predicted_high_price": 1371.7395380356113,
+      "predicted_low_return": -0.016306568089414015,
+      "predicted_high_return": 0.040191877630608774,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1187.7929164145808,
-        "upper": 1490.2024768029828,
+        "lower": 1198.2346454815038,
+        "upper": 1484.1044848138106,
         "log_return_adjustment": 0.0787318796234909,
         "calibration_samples": 120
       }
     },
     "2017-10": {
-      "predicted_low_price": 1244.9900553083341,
-      "predicted_high_price": 1335.6004108426644,
-      "predicted_low_return": -0.031008414197191213,
-      "predicted_high_return": 0.03924498031856696,
+      "predicted_low_price": 1257.4314610619203,
+      "predicted_high_price": 1329.2831865213268,
+      "predicted_low_return": -0.02106483899716702,
+      "predicted_high_return": 0.034503883063289,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1156.1299934264505,
-        "upper": 1438.2545551272608,
-        "log_return_adjustment": 0.07404932719163736,
+        "lower": 1162.3051988814398,
+        "upper": 1438.075387601407,
+        "log_return_adjustment": 0.07866584379750947,
         "calibration_samples": 120
       }
     },
     "2017-11": {
-      "predicted_low_price": 1191.8068414801523,
-      "predicted_high_price": 1322.881757580552,
-      "predicted_low_return": -0.06315261238839452,
-      "predicted_high_return": 0.041189384509383864,
+      "predicted_low_price": 1202.49220434936,
+      "predicted_high_price": 1317.2368931404926,
+      "predicted_low_return": -0.05422688205538589,
+      "predicted_high_return": 0.036913157726620294,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1106.7426843540534,
-        "upper": 1424.5583471590585,
-        "log_return_adjustment": 0.07404932719163736,
+        "lower": 1111.522165629064,
+        "upper": 1425.0431923562858,
+        "log_return_adjustment": 0.07866584379750947,
         "calibration_samples": 120
       }
     },
     "2017-12": {
-      "predicted_low_price": 1225.7234709536528,
-      "predicted_high_price": 1333.6102564239013,
-      "predicted_low_return": -0.0422344711489786,
-      "predicted_high_return": 0.04212401385415413,
+      "predicted_low_price": 1239.0344120702287,
+      "predicted_high_price": 1326.7247723984792,
+      "predicted_low_return": -0.031433353021195015,
+      "predicted_high_return": 0.03694759860894133,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1138.2385444559513,
-        "upper": 1436.1114375937866,
-        "log_return_adjustment": 0.07404932719163736,
+        "lower": 1145.2999096475744,
+        "upper": 1435.3075858126952,
+        "log_return_adjustment": 0.07866584379750947,
         "calibration_samples": 120
       }
     },
     "2018-01": {
-      "predicted_low_price": 1254.7772485106852,
-      "predicted_high_price": 1356.8577530687235,
-      "predicted_low_return": -0.03748096811761169,
-      "predicted_high_return": 0.04073251707439877,
+      "predicted_low_price": 1267.7700674307957,
+      "predicted_high_price": 1349.9483067518913,
+      "predicted_low_return": -0.027179528983253345,
+      "predicted_high_return": 0.03562726670093118,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1165.218634387438,
-        "upper": 1461.1457350328126,
-        "log_return_adjustment": 0.07404932719163736,
+        "lower": 1171.8616767522767,
+        "upper": 1460.431798249442,
+        "log_return_adjustment": 0.07866584379750947,
         "calibration_samples": 120
       }
     },
     "2018-02": {
-      "predicted_low_price": 1318.8768469087913,
-      "predicted_high_price": 1391.4044462342238,
-      "predicted_low_return": -0.01760405966549341,
-      "predicted_high_return": 0.03592906950200205,
+      "predicted_low_price": 1332.1345443796401,
+      "predicted_high_price": 1384.771566014379,
+      "predicted_low_return": -0.007601984200327035,
+      "predicted_high_return": 0.03115063123904637,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1225.353842353304,
-        "upper": 1497.6009748334864,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1232.4284278018959,
+        "upper": 1496.8025708824107,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-03": {
-      "predicted_low_price": 1256.4844355454754,
-      "predicted_high_price": 1350.6455358090602,
-      "predicted_low_return": -0.048101189398719185,
-      "predicted_high_return": 0.02416377266156867,
+      "predicted_low_price": 1267.4453229875348,
+      "predicted_high_price": 1345.057034492715,
+      "predicted_low_return": -0.03941556230274384,
+      "predicted_high_return": 0.020017536808970504,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1167.3857453494643,
-        "upper": 1453.7312113358353,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1172.580992907001,
+        "upper": 1453.8750481473003,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-04": {
-      "predicted_low_price": 1270.7671387119722,
-      "predicted_high_price": 1382.224077322544,
-      "predicted_low_return": -0.04209353633408098,
-      "predicted_high_return": 0.041979551416304654,
+      "predicted_low_price": 1284.0702111690807,
+      "predicted_high_price": 1375.3851345610135,
+      "predicted_low_return": -0.03167941530334676,
+      "predicted_high_return": 0.03701948908901767,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1180.655646360524,
-        "upper": 1487.7199302036,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1187.9615600504694,
+        "upper": 1486.656756889966,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-05": {
-      "predicted_low_price": 1271.116285619089,
-      "predicted_high_price": 1377.5473823497778,
-      "predicted_low_return": -0.03409326585845353,
-      "predicted_high_return": 0.04631591348368968,
+      "predicted_low_price": 1286.7252504217247,
+      "predicted_high_price": 1369.471325109396,
+      "predicted_low_return": -0.0218883201318238,
+      "predicted_high_return": 0.04043602596324089,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1180.980034877302,
-        "upper": 1482.6862946067258,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1190.4178778944092,
+        "upper": 1480.2645075052048,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-06": {
-      "predicted_low_price": 1212.6484559428397,
-      "predicted_high_price": 1356.665284424524,
-      "predicted_low_return": -0.07040328630169684,
-      "predicted_high_return": 0.04181963140687957,
+      "predicted_low_price": 1225.2497034354644,
+      "predicted_high_price": 1349.8023310836118,
+      "predicted_low_return": -0.06006539776390437,
+      "predicted_high_return": 0.03674809978283551,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1126.658223166246,
-        "upper": 1460.2104068128729,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1133.5435838974608,
+        "upper": 1459.0042494619233,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-07": {
-      "predicted_low_price": 1187.1985341396078,
-      "predicted_high_price": 1308.5898301045243,
-      "predicted_low_return": -0.053625032399639436,
-      "predicted_high_return": 0.04372870072962795,
+      "predicted_low_price": 1201.3299278105944,
+      "predicted_high_price": 1300.571434311434,
+      "predicted_low_return": -0.04179217482106522,
+      "predicted_high_return": 0.03758234163293502,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1103.012983246936,
-        "upper": 1408.4656769106127,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1111.414128887749,
+        "upper": 1405.790467012929,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-08": {
-      "predicted_low_price": 1175.1068855070978,
-      "predicted_high_price": 1274.846318419235,
-      "predicted_low_return": -0.040601662198352304,
-      "predicted_high_return": 0.04086486472606208,
+      "predicted_low_price": 1190.2223129482556,
+      "predicted_high_price": 1265.9973908888585,
+      "predicted_low_return": -0.027820664767524303,
+      "predicted_high_return": 0.03389949076428317,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1091.7787666883853,
-        "upper": 1372.1467502815053,
-        "log_return_adjustment": 0.07355084765800307,
+        "lower": 1101.1378843603643,
+        "upper": 1368.4193089455675,
+        "log_return_adjustment": 0.07779602181155824,
         "calibration_samples": 120
       }
     },
     "2018-09": {
-      "predicted_low_price": 1147.3251781984052,
-      "predicted_high_price": 1251.0796694673722,
-      "predicted_low_return": -0.04513822435695753,
-      "predicted_high_return": 0.041435388534029234,
+      "predicted_low_price": 1160.2393575791866,
+      "predicted_high_price": 1242.8786328545011,
+      "predicted_low_return": -0.03394519897594582,
+      "predicted_high_return": 0.03485864170905078,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1067.7284343784452,
-        "upper": 1344.3448338506025,
-        "log_return_adjustment": 0.07189986791410112,
+        "lower": 1080.7875874378524,
+        "upper": 1334.2461768556573,
+        "log_return_adjustment": 0.07093630358129666,
         "calibration_samples": 120
       }
     },
     "2018-10": {
-      "predicted_low_price": 1139.2509130480355,
-      "predicted_high_price": 1235.3568815664028,
-      "predicted_low_return": -0.045680991172228645,
-      "predicted_high_return": 0.03530795748320789,
+      "predicted_low_price": 1152.4512913790802,
+      "predicted_high_price": 1226.9321159899077,
+      "predicted_low_return": -0.034160712230300774,
+      "predicted_high_return": 0.02846489522632114,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1066.2552633933517,
-        "upper": 1319.9291985539317,
-        "log_return_adjustment": 0.06621819643702981,
+        "lower": 1075.4336662678666,
+        "upper": 1314.7993649985347,
+        "log_return_adjustment": 0.06916724083682738,
         "calibration_samples": 120
       }
     },
     "2018-11": {
-      "predicted_low_price": 1158.1369286268407,
-      "predicted_high_price": 1261.4897398737994,
-      "predicted_low_return": -0.04932965785920046,
-      "predicted_high_return": 0.03615107997980187,
+      "predicted_low_price": 1170.3869536332677,
+      "predicted_high_price": 1253.9529631067155,
+      "predicted_low_return": -0.038807852079496996,
+      "predicted_high_return": 0.030158656211686227,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1088.9760939159162,
-        "upper": 1341.606910375869,
-        "log_return_adjustment": 0.061574726569180685,
+        "lower": 1093.3718072797947,
+        "upper": 1342.2791576647223,
+        "log_return_adjustment": 0.06806810103778758,
         "calibration_samples": 120
       }
     },
     "2018-12": {
-      "predicted_low_price": 1154.8410584609296,
-      "predicted_high_price": 1264.1208137603817,
-      "predicted_low_return": -0.05357579981655888,
-      "predicted_high_return": 0.036838349064956095,
+      "predicted_low_price": 1167.156307134137,
+      "predicted_high_price": 1256.5154270413086,
+      "predicted_low_return": -0.04296823898827832,
+      "predicted_high_return": 0.030803833115869598,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1086.1026301437748,
-        "upper": 1344.125847842095,
-        "log_return_adjustment": 0.061367002840809454,
+        "lower": 1098.3938084238323,
+        "upper": 1335.1767776140955,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-01": {
-      "predicted_low_price": 1238.5190641659767,
-      "predicted_high_price": 1339.6117996814262,
-      "predicted_low_return": -0.03325616633686189,
-      "predicted_high_return": 0.04520734114731727,
+      "predicted_low_price": 1251.269721798823,
+      "predicted_high_price": 1332.1238114036262,
+      "predicted_low_return": -0.023013715913110692,
+      "predicted_high_return": 0.03960199018912675,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1164.7999551267974,
-        "upper": 1424.3945882591745,
-        "log_return_adjustment": 0.061367002840809454,
+        "lower": 1177.5517183870086,
+        "upper": 1415.518456530998,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-02": {
-      "predicted_low_price": 1297.9874811001723,
-      "predicted_high_price": 1379.68350240953,
-      "predicted_low_return": -0.018708911275968368,
-      "predicted_high_return": 0.04233024203491106,
+      "predicted_low_price": 1310.7037831055056,
+      "predicted_high_price": 1372.3570932866153,
+      "predicted_low_return": -0.008959652786632483,
+      "predicted_high_return": 0.03700588276326813,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1220.7286940381025,
-        "upper": 1467.0023918943884,
-        "log_return_adjustment": 0.061367002840809454,
+        "lower": 1233.4842482030347,
+        "upper": 1458.2704534434904,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-03": {
-      "predicted_low_price": 1273.6108467367553,
-      "predicted_high_price": 1375.9081701417394,
-      "predicted_low_return": -0.03243678266497882,
-      "predicted_high_return": 0.04482116513579055,
+      "predicted_low_price": 1285.6436332977955,
+      "predicted_high_price": 1368.7405750115074,
+      "predicted_low_return": -0.023033360441260878,
+      "predicted_high_return": 0.03959819338985998,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1197.8030052585186,
-        "upper": 1462.9881223482412,
-        "log_return_adjustment": 0.061367002840809454,
+        "lower": 1209.9005060609472,
+        "upper": 1454.427531094251,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-04": {
-      "predicted_low_price": 1250.3355973688103,
-      "predicted_high_price": 1355.3821297755032,
-      "predicted_low_return": -0.03556191513951974,
-      "predicted_high_return": 0.04510952085245361,
+      "predicted_low_price": 1263.5950782329692,
+      "predicted_high_price": 1347.2109968199702,
+      "predicted_low_return": -0.025013013412466756,
+      "predicted_high_return": 0.03906261888023521,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1175.9131448568914,
-        "upper": 1441.1630079210545,
-        "log_return_adjustment": 0.061367002840809454,
+        "lower": 1189.1509318866338,
+        "upper": 1431.5501415974468,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-05": {
-      "predicted_low_price": 1241.54383471848,
-      "predicted_high_price": 1342.159751788344,
-      "predicted_low_return": -0.033468796684476346,
-      "predicted_high_return": 0.044455641649974405,
+      "predicted_low_price": 1256.161069282488,
+      "predicted_high_price": 1332.9078925381903,
+      "predicted_low_return": -0.02176413019697126,
+      "predicted_high_return": 0.03753851104283804,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1167.6446853419088,
-        "upper": 1427.1037978922193,
-        "log_return_adjustment": 0.061367002840809454,
+        "lower": 1182.15489429247,
+        "upper": 1416.351623319169,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-06": {
-      "predicted_low_price": 1243.8043544334794,
-      "predicted_high_price": 1355.9264475359232,
-      "predicted_low_return": -0.045650025328387085,
-      "predicted_high_return": 0.04066020989568132,
+      "predicted_low_price": 1256.3003421973751,
+      "predicted_high_price": 1347.907164157983,
+      "predicted_low_return": -0.03565357050793702,
+      "predicted_high_return": 0.03472840487829688,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1174.2723846448484,
-        "upper": 1436.2146651747873,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1182.285962005045,
+        "upper": 1432.289890941581,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-07": {
-      "predicted_low_price": 1379.8534553886477,
-      "predicted_high_price": 1482.5077045718724,
-      "predicted_low_return": -0.022746511035964114,
-      "predicted_high_return": 0.049011236070328604,
+      "predicted_low_price": 1390.1016313702578,
+      "predicted_high_price": 1476.5453506299132,
+      "predicted_low_return": -0.015346952255518118,
+      "predicted_high_return": 0.04498132386539275,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1302.7159792005043,
-        "upper": 1570.291154369068,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1308.2044072795138,
+        "upper": 1568.9811846538594,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-08": {
-      "predicted_low_price": 1386.9765030295532,
-      "predicted_high_price": 1492.3613534233023,
-      "predicted_low_return": -0.02921868914584278,
-      "predicted_high_return": 0.044014776964037286,
+      "predicted_low_price": 1395.7619054098263,
+      "predicted_high_price": 1487.199453818946,
+      "predicted_low_return": -0.022904454546725714,
+      "predicted_high_return": 0.04054990069367073,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1309.4408295432536,
-        "upper": 1580.728265476108,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1313.5312087722032,
+        "upper": 1580.302264250786,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-09": {
-      "predicted_low_price": 1465.523695044154,
-      "predicted_high_price": 1612.2082673746445,
-      "predicted_low_return": -0.03662925553841466,
-      "predicted_high_return": 0.05876292871250338,
+      "predicted_low_price": 1468.078011642108,
+      "predicted_high_price": 1610.7017575514374,
+      "predicted_low_return": -0.034887834923858094,
+      "predicted_high_return": 0.057828053136530895,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1383.597024724089,
-        "upper": 1707.6716521956873,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1381.5868435225277,
+        "upper": 1711.536154720198,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-10": {
-      "predicted_low_price": 1409.0928633537042,
-      "predicted_high_price": 1524.0107770078328,
-      "predicted_low_return": -0.04394758450068334,
-      "predicted_high_return": 0.03445180624417154,
+      "predicted_low_price": 1414.2113017520232,
+      "predicted_high_price": 1521.045101379537,
+      "predicted_low_return": -0.04032173074452368,
+      "predicted_high_return": 0.0325039427668311,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1330.320826533885,
-        "upper": 1614.251740424941,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1330.8936670715416,
+        "upper": 1616.2667432167311,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-11": {
-      "predicted_low_price": 1463.8785174973941,
-      "predicted_high_price": 1571.5071851316764,
-      "predicted_low_return": -0.032476111897437855,
-      "predicted_high_return": 0.03846960525169695,
+      "predicted_low_price": 1468.9448054282943,
+      "predicted_high_price": 1568.6015167735486,
+      "predicted_low_return": -0.02902122054364914,
+      "predicted_high_return": 0.03661892461398819,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1382.0438169755296,
-        "upper": 1664.5605444272203,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1382.4025705353604,
+        "upper": 1666.8003221081317,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2019-12": {
-      "predicted_low_price": 1405.545382291538,
-      "predicted_high_price": 1513.6416438394324,
-      "predicted_low_return": -0.04067870727946137,
-      "predicted_high_return": 0.03341432484921644,
+      "predicted_low_price": 1413.035678362677,
+      "predicted_high_price": 1509.2992880240722,
+      "predicted_low_return": -0.035363753731873566,
+      "predicted_high_return": 0.03054138826198744,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1330.202091632804,
-        "upper": 1599.375039571033,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1330.4399851989212,
+        "upper": 1602.9988327406818,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-01": {
-      "predicted_low_price": 1477.6224111266024,
-      "predicted_high_price": 1584.6491737451827,
-      "predicted_low_return": -0.026432213796087158,
-      "predicted_high_return": 0.0434965105113059,
+      "predicted_low_price": 1484.7725930303689,
+      "predicted_high_price": 1580.5438957944873,
+      "predicted_low_return": -0.021604906310944957,
+      "predicted_high_return": 0.040902494814627884,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1398.415481056607,
-        "upper": 1674.404470358085,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1397.9836864303659,
+        "upper": 1678.6664117299733,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-02": {
-      "predicted_low_price": 1547.6927820389558,
-      "predicted_high_price": 1659.9172956431805,
-      "predicted_low_return": -0.02633959329822127,
-      "predicted_high_return": 0.04366289167102231,
+      "predicted_low_price": 1550.9348370079651,
+      "predicted_high_price": 1658.080385461911,
+      "predicted_low_return": -0.02424701777728673,
+      "predicted_high_return": 0.042555651374021265,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1464.7297780714337,
-        "upper": 1753.9358151311403,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1460.278571298579,
+        "upper": 1761.0164820029195,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-03": {
-      "predicted_low_price": 1520.0760546514246,
-      "predicted_high_price": 1662.3831696234415,
-      "predicted_low_return": -0.04213944543495198,
-      "predicted_high_return": 0.047352402171568345,
+      "predicted_low_price": 1521.850706890806,
+      "predicted_high_price": 1661.358364585906,
+      "predicted_low_return": -0.04097265045280235,
+      "predicted_high_return": 0.04673574467310607,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1438.593426305221,
-        "upper": 1756.5413574078138,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1432.8944859317937,
+        "upper": 1764.4979629465643,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-04": {
-      "predicted_low_price": 1469.8270693199108,
-      "predicted_high_price": 1653.6654063058993,
-      "predicted_low_return": -0.06987213298531314,
-      "predicted_high_return": 0.04797739555178087,
+      "predicted_low_price": 1469.0357929843979,
+      "predicted_high_price": 1654.137161187121,
+      "predicted_low_return": -0.07041062449832869,
+      "predicted_high_return": 0.048262633182984155,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1391.0380031701598,
-        "upper": 1747.329815754138,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1383.1667441968193,
+        "upper": 1756.8284565000395,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-05": {
-      "predicted_low_price": 1626.4078987404985,
-      "predicted_high_price": 1794.6071952657664,
-      "predicted_low_return": -0.03622223946544566,
-      "predicted_high_return": 0.06219008590694092,
+      "predicted_low_price": 1623.808797899925,
+      "predicted_high_price": 1796.1053559009383,
+      "predicted_low_return": -0.037821579840059974,
+      "predicted_high_return": 0.06302455020936452,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1539.2254252406503,
-        "upper": 1896.2546158958105,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1528.8928553786734,
+        "upper": 1907.610247903708,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-06": {
-      "predicted_low_price": 1676.4490549582918,
-      "predicted_high_price": 1797.4630317596534,
-      "predicted_low_return": -0.031501311582284496,
-      "predicted_high_return": 0.03819703361837884,
+      "predicted_low_price": 1672.4896243463536,
+      "predicted_high_price": 1799.6868864806204,
+      "predicted_low_return": -0.033865900985646215,
+      "predicted_high_return": 0.03943348750817239,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1586.5841597982694,
-        "upper": 1899.2722083517322,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1574.7281580597105,
+        "upper": 1911.414125228908,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-07": {
-      "predicted_low_price": 1763.53445742506,
-      "predicted_high_price": 1851.2973869825842,
-      "predicted_low_return": -0.009742691810056813,
-      "predicted_high_return": 0.03882398202283782,
+      "predicted_low_price": 1760.70312873945,
+      "predicted_high_price": 1852.853151874317,
+      "predicted_low_return": -0.011349467304347209,
+      "predicted_high_return": 0.03966399377014358,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1669.0014093381724,
-        "upper": 1956.1557675253257,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1657.7853485300088,
+        "upper": 1967.8810314571963,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2020-08": {
-      "predicted_low_price": 1950.9940817092886,
-      "predicted_high_price": 2089.510215101738,
-      "predicted_low_return": -0.012583737766103623,
-      "predicted_high_return": 0.056006925734712054,
+      "predicted_low_price": 1934.1499579317676,
+      "predicted_high_price": 2099.1040333159162,
+      "predicted_low_return": -0.02125483420168807,
+      "predicted_high_return": 0.0605878369488609,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1841.9283262601562,
-        "upper": 2213.2359903556894,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1820.2003667974125,
+        "upper": 2230.5137674902244,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2020-09": {
-      "predicted_low_price": 1941.437145001926,
-      "predicted_high_price": 2064.329110234504,
-      "predicted_low_return": -0.013233549086312475,
-      "predicted_high_return": 0.04814324324100955,
+      "predicted_low_price": 1926.2985463448088,
+      "predicted_high_price": 2072.7080655127497,
+      "predicted_low_return": -0.02106173445032193,
+      "predicted_high_return": 0.05219395218042059,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1832.9056477197148,
-        "upper": 2186.563841463433,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1812.811517658878,
+        "upper": 2202.4653388955794,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2020-10": {
-      "predicted_low_price": 1825.4508479322228,
-      "predicted_high_price": 1959.3319245054035,
-      "predicted_low_return": -0.032525137561470185,
-      "predicted_high_return": 0.03825142624458811,
+      "predicted_low_price": 1813.8608164353468,
+      "predicted_high_price": 1965.5373634756247,
+      "predicted_low_return": -0.03889451273385175,
+      "predicted_high_return": 0.04141354130400684,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1723.4032929798477,
-        "upper": 2075.3494771295454,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1706.9980069826336,
+        "upper": 2088.5854536819893,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2020-11": {
-      "predicted_low_price": 1808.80074535058,
-      "predicted_high_price": 1940.3300258507122,
-      "predicted_low_return": -0.03807566638069469,
-      "predicted_high_return": 0.03211835459364442,
+      "predicted_low_price": 1797.87757305212,
+      "predicted_high_price": 1946.1925219514208,
+      "predicted_low_return": -0.04413287732746876,
+      "predicted_high_return": 0.035135190582610554,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1707.6839753930938,
-        "upper": 2055.2224226247617,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1691.9564093291242,
+        "upper": 2068.0295714270774,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2020-12": {
-      "predicted_low_price": 1723.53433271443,
-      "predicted_high_price": 1830.2900646198705,
-      "predicted_low_return": -0.030380683938450725,
-      "predicted_high_return": 0.02971674848973509,
+      "predicted_low_price": 1722.7352541264613,
+      "predicted_high_price": 1830.712643669535,
+      "predicted_low_return": -0.03084441933822333,
+      "predicted_high_return": 0.02994760275847671,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1627.1841818849996,
-        "upper": 1938.6666858720769,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1621.2410669589037,
+        "upper": 1945.3203324910028,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-01": {
-      "predicted_low_price": 1879.9749258044608,
-      "predicted_high_price": 1989.831621731076,
-      "predicted_low_return": -0.00954226077287417,
-      "predicted_high_return": 0.04724932277341209,
+      "predicted_low_price": 1875.1384504853468,
+      "predicted_high_price": 1992.3726853082658,
+      "predicted_low_return": -0.012118203232568105,
+      "predicted_high_return": 0.04852553249353407,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1774.8793299589563,
-        "upper": 2107.6551471889393,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1764.665496267465,
+        "upper": 2117.100741086865,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-02": {
-      "predicted_low_price": 1785.2352966545595,
-      "predicted_high_price": 1920.2846644608007,
-      "predicted_low_return": -0.03401247581874728,
-      "predicted_high_return": 0.038910736572754,
+      "predicted_low_price": 1780.2812259046054,
+      "predicted_high_price": 1922.9085060903194,
+      "predicted_low_return": -0.03679135731130459,
+      "predicted_high_return": 0.04027618552145242,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1685.435897922658,
-        "upper": 2033.990119022131,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1675.3967432076568,
+        "upper": 2043.2879115968085,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-03": {
-      "predicted_low_price": 1654.086346456317,
-      "predicted_high_price": 1794.6418572617276,
-      "predicted_low_return": -0.04683599785025185,
-      "predicted_high_return": 0.034720681898024464,
+      "predicted_low_price": 1655.6437940455098,
+      "predicted_high_price": 1793.8245002955127,
+      "predicted_low_return": -0.04589486510647265,
+      "predicted_high_return": 0.03426513521099546,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1561.6185226706602,
-        "upper": 1900.907647918361,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1558.1022706378021,
+        "upper": 1906.1228890355987,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-04": {
-      "predicted_low_price": 1611.0332474379213,
-      "predicted_high_price": 1759.2057788494278,
-      "predicted_low_return": -0.05792028265861563,
-      "predicted_high_return": 0.030066420778774014,
+      "predicted_low_price": 1613.1627958530023,
+      "predicted_high_price": 1758.0814061501055,
+      "predicted_low_return": -0.05659930298110386,
+      "predicted_high_return": 0.029427079901283407,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1520.9722063344311,
-        "upper": 1863.3732996618487,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1518.124021704815,
+        "upper": 1868.1421780662195,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-05": {
-      "predicted_low_price": 1713.7494077839765,
-      "predicted_high_price": 1837.5582977632364,
-      "predicted_low_return": -0.03161774423410894,
-      "predicted_high_return": 0.038136327714345164,
+      "predicted_low_price": 1717.546770809807,
+      "predicted_high_price": 1835.6156552079085,
+      "predicted_low_return": -0.029404373904962602,
+      "predicted_high_return": 0.037078581600861936,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1617.9462602691938,
-        "upper": 1946.3652915371424,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1616.3582608469128,
+        "upper": 1950.5302861497687,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-06": {
-      "predicted_low_price": 1867.8733655450194,
-      "predicted_high_price": 1990.726647997423,
-      "predicted_low_return": -0.020521005032757403,
-      "predicted_high_return": 0.04317817075556455,
+      "predicted_low_price": 1864.9952626734944,
+      "predicted_high_price": 1992.1712586058773,
+      "predicted_low_return": -0.022063038106238553,
+      "predicted_high_return": 0.04390357758530394,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1763.45427908731,
-        "upper": 2108.6031704772076,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1755.1198898888517,
+        "upper": 2116.886704514267,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-07": {
-      "predicted_low_price": 1700.7126130529557,
-      "predicted_high_price": 1843.0419529382525,
-      "predicted_low_return": -0.039875700436733746,
-      "predicted_high_return": 0.04049439400972083,
+      "predicted_low_price": 1704.56613738109,
+      "predicted_high_price": 1841.1241707170893,
+      "predicted_low_return": -0.0376124343398979,
+      "predicted_high_return": 0.03945329959105731,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1602.3076790553303,
-        "upper": 1956.2314633577937,
-        "log_return_adjustment": 0.05960245783729067,
+        "lower": 1600.1026900385841,
+        "upper": 1961.3228173764996,
+        "log_return_adjustment": 0.06324280501435246,
         "calibration_samples": 120
       }
     },
     "2021-08": {
-      "predicted_low_price": 1748.9236330658537,
-      "predicted_high_price": 1916.2844590859668,
-      "predicted_low_return": -0.03647869149706966,
-      "predicted_high_return": 0.054908910223216326,
+      "predicted_low_price": 1750.689555241761,
+      "predicted_high_price": 1915.394238238232,
+      "predicted_low_return": -0.035469481489694824,
+      "predicted_high_return": 0.05444424659451821,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1647.7291611969174,
-        "upper": 2033.9721218126447,
-        "log_return_adjustment": 0.05960245783729067,
+        "lower": 1643.3994582742969,
+        "upper": 2040.441640753076,
+        "log_return_adjustment": 0.06324280501435246,
         "calibration_samples": 120
       }
     },
     "2021-09": {
-      "predicted_low_price": 1752.908495246987,
-      "predicted_high_price": 1899.2522834582337,
-      "predicted_low_return": -0.03398227411051996,
-      "predicted_high_return": 0.04620159395436418,
+      "predicted_low_price": 1756.5850668570658,
+      "predicted_high_price": 1897.4050161125385,
+      "predicted_low_return": -0.0318870584390799,
+      "predicted_high_return": 0.04522849190921884,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1654.916250647343,
-        "upper": 2011.7123516002148,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1653.0966329121015,
+        "upper": 2016.1878324146312,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2021-10": {
-      "predicted_low_price": 1682.729872316217,
-      "predicted_high_price": 1816.1494756871173,
-      "predicted_low_return": -0.043076573680760614,
-      "predicted_high_return": 0.03322461485910702,
+      "predicted_low_price": 1690.1241402902128,
+      "predicted_high_price": 1812.4415083041447,
+      "predicted_low_return": -0.03869199030281158,
+      "predicted_high_return": 0.031180863612417602,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1592.5282982742929,
-        "upper": 1919.0170615126958,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1591.3318896502137,
+        "upper": 1924.960572946329,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2021-11": {
-      "predicted_low_price": 1710.7545946684952,
-      "predicted_high_price": 1856.8128134535436,
-      "predicted_low_return": -0.041474946479984384,
-      "predicted_high_return": 0.0404519736906642,
+      "predicted_low_price": 1717.311323212364,
+      "predicted_high_price": 1853.5168731502217,
+      "predicted_low_return": -0.03764961949013851,
+      "predicted_high_return": 0.0386753438767866,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1619.0507747166055,
-        "upper": 1961.9835904226043,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1616.9299094301948,
+        "upper": 1968.585957537121,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2021-12": {
-      "predicted_low_price": 1708.5535657729733,
-      "predicted_high_price": 1860.2257924010623,
-      "predicted_low_return": -0.03781519301659453,
-      "predicted_high_return": 0.04723553650752964,
+      "predicted_low_price": 1717.0637248331896,
+      "predicted_high_price": 1855.9657428106807,
+      "predicted_low_return": -0.03284664233189718,
+      "predicted_high_return": 0.044942839042351905,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1616.967730456737,
-        "upper": 1965.5898821505439,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1616.6967838347352,
+        "upper": 1971.1868566685246,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-01": {
-      "predicted_low_price": 1743.2809855769042,
-      "predicted_high_price": 1893.4389907087127,
-      "predicted_low_return": -0.048000407844583245,
-      "predicted_high_return": 0.03462537805096807,
+      "predicted_low_price": 1747.3301955648792,
+      "predicted_high_price": 1891.4240559193388,
+      "predicted_low_return": -0.04568034892415764,
+      "predicted_high_return": 0.03356064468814669,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1651.7851863704366,
-        "upper": 1998.3204941469744,
-        "log_return_adjustment": 0.05391232738372885,
+        "lower": 1648.4206488354764,
+        "upper": 2004.9144421118638,
+        "log_return_adjustment": 0.05827137348776068,
         "calibration_samples": 120
       }
     },
     "2022-02": {
-      "predicted_low_price": 1713.6942153578814,
-      "predicted_high_price": 1831.6694070047558,
-      "predicted_low_return": -0.047467207650327164,
-      "predicted_high_return": 0.019109187474882376,
+      "predicted_low_price": 1721.4878558407738,
+      "predicted_high_price": 1827.8632098774406,
+      "predicted_low_return": -0.04292965843545472,
+      "predicted_high_return": 0.017029031947795474,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1629.3203247995516,
-        "upper": 1926.5218873509227,
-        "log_return_adjustment": 0.05048845094277759,
+        "lower": 1624.041143162443,
+        "upper": 1937.5397792046024,
+        "log_return_adjustment": 0.05827137348776068,
         "calibration_samples": 120
       }
     },
     "2022-03": {
-      "predicted_low_price": 1821.9307954816118,
-      "predicted_high_price": 1962.3357275095939,
-      "predicted_low_return": -0.04652556665870339,
-      "predicted_high_return": 0.02771307938960135,
+      "predicted_low_price": 1822.6520889654282,
+      "predicted_high_price": 1961.9933308434527,
+      "predicted_low_return": -0.04612974989936373,
+      "predicted_high_return": 0.02753857992132603,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1724.26745197557,
-        "upper": 2073.4833734332974,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1716.1132272865032,
+        "upper": 2083.7967950707034,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-04": {
-      "predicted_low_price": 1871.3199148054541,
-      "predicted_high_price": 2045.12522818112,
-      "predicted_low_return": -0.03449636574963803,
-      "predicted_high_return": 0.054318639469428505,
+      "predicted_low_price": 1872.994114973899,
+      "predicted_high_price": 2044.3237774752658,
+      "predicted_low_return": -0.03360210299993162,
+      "predicted_high_return": 0.0539266792249034,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1771.009101627157,
-        "upper": 2160.962111516058,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1763.5126279974618,
+        "upper": 2171.2384382868704,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-05": {
-      "predicted_low_price": 1764.868630215076,
-      "predicted_high_price": 1909.907994859797,
-      "predicted_low_return": -0.07209199862692839,
-      "predicted_high_return": 0.006886814898784399,
+      "predicted_low_price": 1763.2325304560056,
+      "predicted_high_price": 1910.6956360183462,
+      "predicted_low_return": -0.07301946629400607,
+      "predicted_high_return": 0.007299127321534347,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1670.2640647161052,
-        "upper": 2018.086108616578,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1660.166899989655,
+        "upper": 2029.3144630511965,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-06": {
-      "predicted_low_price": 1715.3149989661636,
-      "predicted_high_price": 1886.509952986779,
-      "predicted_low_return": -0.06848263155120639,
-      "predicted_high_return": 0.026649168139186403,
+      "predicted_low_price": 1719.0215977772586,
+      "predicted_high_price": 1884.7030421422444,
+      "predicted_low_return": -0.06632407769611465,
+      "predicted_high_return": 0.0256909029947156,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1623.3667216877093,
-        "upper": 1993.3627903206966,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1618.5402138985444,
+        "upper": 2001.7082102861523,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-07": {
-      "predicted_low_price": 1715.2559321038243,
-      "predicted_high_price": 1848.922323385063,
-      "predicted_low_return": -0.05221638514025356,
-      "predicted_high_return": 0.022824255283313645,
+      "predicted_low_price": 1725.4266992245623,
+      "predicted_high_price": 1844.1064260117803,
+      "predicted_low_return": -0.04630430440792484,
+      "predicted_high_return": 0.020216152054243756,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1623.3108210637806,
-        "upper": 1953.646179175448,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1624.5709201328148,
+        "upper": 1958.5912958433237,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-08": {
-      "predicted_low_price": 1671.4837404330929,
-      "predicted_high_price": 1844.3502764446878,
-      "predicted_low_return": -0.054778876659992384,
-      "predicted_high_return": 0.043636485822913774,
+      "predicted_low_price": 1683.919447001648,
+      "predicted_high_price": 1838.1659433979737,
+      "predicted_low_return": -0.04736649560641393,
+      "predicted_high_return": 0.04027772866262935,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1581.8850075330713,
-        "upper": 1948.8151692822248,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1585.4898771848473,
+        "upper": 1952.2820192330403,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-09": {
-      "predicted_low_price": 1664.089659440267,
-      "predicted_high_price": 1789.3970988623842,
-      "predicted_low_return": -0.027916655963457635,
-      "predicted_high_return": 0.04468386805326449,
+      "predicted_low_price": 1686.845115187489,
+      "predicted_high_price": 1778.1364218885242,
+      "predicted_low_return": -0.01433489023289454,
+      "predicted_high_return": 0.038370983083562654,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1574.887281151356,
-        "upper": 1890.749417109001,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1588.2445322848357,
+        "upper": 1888.5257757409977,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-10": {
-      "predicted_low_price": 1520.8336837747263,
-      "predicted_high_price": 1669.8636481823326,
-      "predicted_low_return": -0.08882320242723636,
-      "predicted_high_return": 0.004660112205363373,
+      "predicted_low_price": 1530.1978672277996,
+      "predicted_high_price": 1665.173587246258,
+      "predicted_low_return": -0.0826848110668482,
+      "predicted_high_return": 0.0018475115074969308,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1439.3104432419884,
-        "upper": 1764.4455338949174,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1440.753732549028,
+        "upper": 1768.5500403043934,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-11": {
-      "predicted_low_price": 1525.1713353561368,
-      "predicted_high_price": 1658.0280618171,
-      "predicted_low_return": -0.06855697714036585,
-      "predicted_high_return": 0.014965249728621052,
+      "predicted_low_price": 1540.2995056494692,
+      "predicted_high_price": 1650.8241511703504,
+      "predicted_low_return": -0.05868685023813149,
+      "predicted_high_return": 0.010610916826850522,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1443.415578002532,
-        "upper": 1751.9395741862347,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1450.2649033411085,
+        "upper": 1753.3097698936915,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2022-12": {
-      "predicted_low_price": 1744.6460081405455,
-      "predicted_high_price": 1844.6786872066323,
-      "predicted_low_return": -0.013410405578628118,
-      "predicted_high_return": 0.042343029060942915,
+      "predicted_low_price": 1764.87750431801,
+      "predicted_high_price": 1836.142134666123,
+      "predicted_low_return": -0.0018807946654679072,
+      "predicted_high_return": 0.037704624607806395,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1647.1156585341262,
-        "upper": 1953.9072992610454,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1660.9005250799023,
+        "upper": 1951.089724682214,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2023-01": {
-      "predicted_low_price": 1799.8597821005642,
-      "predicted_high_price": 1901.7324609057714,
-      "predicted_low_return": -0.012884435914509955,
-      "predicted_high_return": 0.04217209329568898,
+      "predicted_low_price": 1817.2189979463785,
+      "predicted_high_price": 1894.3892346813352,
+      "predicted_low_return": -0.0032858895849275883,
+      "predicted_high_return": 0.038303284035844605,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1699.242835756306,
-        "upper": 2014.3393873283417,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1710.1583427120763,
+        "upper": 2012.9832547018184,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2023-02": {
-      "predicted_low_price": 1902.1057846968256,
-      "predicted_high_price": 2012.573253341518,
-      "predicted_low_return": -0.013677205555455837,
-      "predicted_high_return": 0.04277534308063483,
+      "predicted_low_price": 1912.9274653180073,
+      "predicted_high_price": 2008.1198526426047,
+      "predicted_low_return": -0.008004012722403139,
+      "predicted_high_return": 0.04056010187584644,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1795.7730150092973,
-        "upper": 2131.7433747534023,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1800.2281879694433,
+        "upper": 2133.8337247697796,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2023-03": {
-      "predicted_low_price": 1750.0024246287264,
-      "predicted_high_price": 1892.0892618266578,
-      "predicted_low_return": -0.04294862889211456,
-      "predicted_high_return": 0.03511584574342264,
+      "predicted_low_price": 1761.9126346812855,
+      "predicted_high_price": 1887.0493384068677,
+      "predicted_low_return": -0.03616585908526687,
+      "predicted_high_return": 0.032448610195420245,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1652.1726371017821,
-        "upper": 2004.1251873163933,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1658.1103294292798,
+        "upper": 2005.183860563983,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2023-04": {
-      "predicted_low_price": 1895.698263700242,
-      "predicted_high_price": 2051.5950593008324,
-      "predicted_low_return": -0.03819245587869858,
-      "predicted_high_return": 0.040837864883682476,
+      "predicted_low_price": 1900.2029162556871,
+      "predicted_high_price": 2049.787776064994,
+      "predicted_low_return": -0.03581902492962323,
+      "predicted_high_return": 0.03995656049179298,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1786.0112647992541,
-        "upper": 2177.592755648003,
-        "log_return_adjustment": 0.05960245783729067,
+        "lower": 1784.2347892516768,
+        "upper": 2183.015785393111,
+        "log_return_adjustment": 0.06297104467606757,
         "calibration_samples": 120
       }
     },
     "2023-05": {
-      "predicted_low_price": 1958.1579369541757,
-      "predicted_high_price": 2090.2182494990993,
-      "predicted_low_return": -0.015879147642343567,
-      "predicted_high_return": 0.04938513523755538,
+      "predicted_low_price": 1967.7613574985664,
+      "predicted_high_price": 2086.4061722967795,
+      "predicted_low_return": -0.010986821041201867,
+      "predicted_high_return": 0.047559700208740896,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1848.6917029533465,
-        "upper": 2213.9859494606144,
-        "log_return_adjustment": 0.05752600192015471,
+        "lower": 1851.8315655931265,
+        "upper": 2217.020985154838,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2023-06": {
-      "predicted_low_price": 1874.4010185814457,
-      "predicted_high_price": 2022.0605138860021,
-      "predicted_low_return": -0.045930019045794024,
-      "predicted_high_return": 0.029897877213911773,
+      "predicted_low_price": 1878.982208601448,
+      "predicted_high_price": 2020.2234388159006,
+      "predicted_low_return": -0.043488918834254,
+      "predicted_high_return": 0.028988947896688107,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1773.9250449606122,
-        "upper": 2136.591000633513,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 1769.150701628014,
+        "upper": 2145.6419147569386,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2023-07": {
-      "predicted_low_price": 1849.9198458790418,
-      "predicted_high_price": 1985.9393521794077,
-      "predicted_low_return": -0.03666190542582089,
-      "predicted_high_return": 0.03428781045711953,
+      "predicted_low_price": 1860.7721953658338,
+      "predicted_high_price": 1981.5751937060566,
+      "predicted_low_return": -0.03081265665618735,
+      "predicted_high_return": 0.03208786377362103,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1753.5328985593108,
-        "upper": 2095.1010518977114,
-        "log_return_adjustment": 0.05350975952420178,
+        "lower": 1755.3982388971315,
+        "upper": 2100.5262177951713,
+        "log_return_adjustment": 0.05829581244275589,
         "calibration_samples": 120
       }
     },
     "2023-08": {
-      "predicted_low_price": 1907.8413919443756,
-      "predicted_high_price": 2031.5058644697554,
-      "predicted_low_return": -0.029672463764777682,
-      "predicted_high_return": 0.033132417785951704,
+      "predicted_low_price": 1917.8287131109398,
+      "predicted_high_price": 2027.5499908230158,
+      "predicted_low_return": -0.024451237897853396,
+      "predicted_high_return": 0.031183257665861608,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1810.0415884343563,
-        "upper": 2141.2717812553733,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 1809.2679103502956,
+        "upper": 2149.208288846147,
+        "log_return_adjustment": 0.05827137348776068,
         "calibration_samples": 120
       }
     },
     "2023-09": {
-      "predicted_low_price": 1834.1348908934096,
-      "predicted_high_price": 2001.2308844924364,
-      "predicted_low_return": -0.05606350411986871,
-      "predicted_high_return": 0.031126008144328556,
+      "predicted_low_price": 1841.2140087235223,
+      "predicted_high_price": 1998.3350503276356,
+      "predicted_low_return": -0.052211283948270105,
+      "predicted_high_return": 0.029677933669237416,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1740.113431511279,
-        "upper": 2109.360989641476,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 1736.9900655346985,
+        "upper": 2118.240375573966,
+        "log_return_adjustment": 0.05827137348776068,
         "calibration_samples": 120
       }
     },
     "2023-10": {
-      "predicted_low_price": 1748.9235138252332,
-      "predicted_high_price": 1906.7690447288278,
-      "predicted_low_return": -0.0556444886997054,
-      "predicted_high_return": 0.030765257664942293,
+      "predicted_low_price": 1763.0531283676785,
+      "predicted_high_price": 1900.9539104451771,
+      "predicted_low_return": -0.04759791423759422,
+      "predicted_high_return": 0.027710865907432516,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1659.2701617549963,
-        "upper": 2009.7952067269994,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 1663.2535677412288,
+        "upper": 2015.0161128135146,
+        "log_return_adjustment": 0.05827137348776068,
         "calibration_samples": 120
       }
     },
     "2023-11": {
-      "predicted_low_price": 1863.0080656276598,
-      "predicted_high_price": 2026.370798693156,
-      "predicted_low_return": -0.06282177634358438,
-      "predicted_high_return": 0.021232211836069766,
+      "predicted_low_price": 1866.0242977146813,
+      "predicted_high_price": 2025.1984267170599,
+      "predicted_low_return": -0.0612040737060571,
+      "predicted_high_return": 0.020653486930438406,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1767.5065089860593,
-        "upper": 2135.859258636251,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 1760.3959408411572,
+        "upper": 2146.7156247485177,
+        "log_return_adjustment": 0.05827137348776068,
         "calibration_samples": 120
       }
     },
     "2023-12": {
-      "predicted_low_price": 2013.6855434845247,
-      "predicted_high_price": 2136.007825300469,
-      "predicted_low_return": -0.011020451892855988,
-      "predicted_high_return": 0.04795148593314355,
+      "predicted_low_price": 2028.66187680169,
+      "predicted_high_price": 2130.2322109790953,
+      "predicted_low_return": -0.0036106969745896157,
+      "predicted_high_return": 0.045243894329903965,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1912.3584321816104,
-        "upper": 2249.1850932309417,
-        "log_return_adjustment": 0.05162938520535911,
+        "lower": 1920.7056119519993,
+        "upper": 2249.965246239029,
+        "log_return_adjustment": 0.054683776962868885,
         "calibration_samples": 120
       }
     },
     "2024-01": {
-      "predicted_low_price": 2041.8364998079494,
-      "predicted_high_price": 2188.6369811192044,
-      "predicted_low_return": -0.01006919134417631,
-      "predicted_high_return": 0.05936012779038822,
+      "predicted_low_price": 2057.2972033361875,
+      "predicted_high_price": 2182.522791029026,
+      "predicted_low_return": -0.002525755115086398,
+      "predicted_high_return": 0.056562612075380714,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1939.0928539850865,
-        "upper": 2304.6028268809464,
-        "log_return_adjustment": 0.05162938520535911,
+        "lower": 1947.817095143865,
+        "upper": 2305.194900176122,
+        "log_return_adjustment": 0.054683776962868885,
         "calibration_samples": 120
       }
     },
     "2024-02": {
-      "predicted_low_price": 1963.9292249065174,
-      "predicted_high_price": 2123.2133915124796,
-      "predicted_low_return": -0.03751231850767433,
-      "predicted_high_return": 0.040471200214418634,
+      "predicted_low_price": 1973.7871725222808,
+      "predicted_high_price": 2119.2245120135394,
+      "predicted_low_return": -0.032505371731776644,
+      "predicted_high_return": 0.038590733951817405,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1865.1058133728593,
-        "upper": 2235.7127410178928,
-        "log_return_adjustment": 0.05162938520535911,
+        "lower": 1868.751092734714,
+        "upper": 2238.3388423259184,
+        "log_return_adjustment": 0.054683776962868885,
         "calibration_samples": 120
       }
     },
     "2024-03": {
-      "predicted_low_price": 1955.6261567626805,
-      "predicted_high_price": 2118.132349077411,
-      "predicted_low_return": -0.04419824539525786,
-      "predicted_high_return": 0.03562606064629529,
+      "predicted_low_price": 1964.203235731932,
+      "predicted_high_price": 2114.627025164609,
+      "predicted_low_return": -0.03982198724768277,
+      "predicted_high_return": 0.03396977716584425,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 1857.2205492464811,
-        "upper": 2230.3624774244427,
-        "log_return_adjustment": 0.05162938520535911,
+        "lower": 1859.6771699739443,
+        "upper": 2233.482946533516,
+        "log_return_adjustment": 0.054683776962868885,
         "calibration_samples": 120
       }
     },
     "2024-04": {
-      "predicted_low_price": 2163.5132271200537,
-      "predicted_high_price": 2323.123081899101,
-      "predicted_low_return": -0.031523008815726256,
-      "predicted_high_return": 0.03965603317357824,
+      "predicted_low_price": 2163.001815574991,
+      "predicted_high_price": 2323.3223470621674,
+      "predicted_low_return": -0.03175941689123186,
+      "predicted_high_return": 0.03974180418552054,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2052.6071688926318,
-        "upper": 2448.6456015975828,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2045.5912766972235,
+        "upper": 2456.6737803923675,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-05": {
-      "predicted_low_price": 2170.8737785373005,
-      "predicted_high_price": 2360.1380483618336,
-      "predicted_low_return": -0.05167381594679387,
-      "predicted_high_return": 0.03191654702270359,
+      "predicted_low_price": 2162.165039309652,
+      "predicted_high_price": 2363.6678778316646,
+      "predicted_low_return": -0.055693512663133105,
+      "predicted_high_return": 0.03341103269039109,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2059.590403576228,
-        "upper": 2487.660553292763,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2044.799921730899,
+        "upper": 2499.3350183918074,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-06": {
-      "predicted_low_price": 2253.858726024034,
-      "predicted_high_price": 2422.826789074043,
-      "predicted_low_return": -0.032108028046511486,
-      "predicted_high_return": 0.04018318844368729,
+      "predicted_low_price": 2248.758999101666,
+      "predicted_high_price": 2424.8821157006373,
+      "predicted_low_return": -0.03437325659326486,
+      "predicted_high_return": 0.04103114643379016,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2138.3213750287055,
-        "upper": 2553.7364794503897,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2126.6934492766104,
+        "upper": 2564.0627619826037,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-07": {
-      "predicted_low_price": 2228.3874713368978,
-      "predicted_high_price": 2439.393653803001,
-      "predicted_low_return": -0.04300080568363261,
-      "predicted_high_return": 0.04747048331962333,
+      "predicted_low_price": 2223.093758310715,
+      "predicted_high_price": 2441.5569092601318,
+      "predicted_low_return": -0.045379211993149995,
+      "predicted_high_return": 0.04835689082194184,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2114.1558283076897,
-        "upper": 2571.198481686476,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2102.421350983273,
+        "upper": 2581.694636519025,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-08": {
-      "predicted_low_price": 2371.0502072886725,
-      "predicted_high_price": 2547.4708288328775,
-      "predicted_low_return": -0.031570667558291625,
-      "predicted_high_return": 0.04019738515691963,
+      "predicted_low_price": 2359.5402163868953,
+      "predicted_high_price": 2552.127065339973,
+      "predicted_low_return": -0.0364368735004394,
+      "predicted_high_return": 0.04202350474425052,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2249.505384241882,
-        "upper": 2685.115260927315,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2231.4613186647944,
+        "upper": 2698.611173597369,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-09": {
-      "predicted_low_price": 2450.1432816781044,
-      "predicted_high_price": 2630.7778314225166,
-      "predicted_low_return": -0.02146335627584784,
-      "predicted_high_return": 0.049669694415798646,
+      "predicted_low_price": 2439.5127870081915,
+      "predicted_high_price": 2635.040466389389,
+      "predicted_low_return": -0.025811519528799013,
+      "predicted_high_return": 0.051288677698876545,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2324.5439878734446,
-        "upper": 2772.923490746392,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2307.0928746163495,
+        "upper": 2786.2835444411417,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-10": {
-      "predicted_low_price": 2578.0543020389523,
-      "predicted_high_price": 2769.200371267552,
-      "predicted_low_return": -0.021620484154541982,
-      "predicted_high_return": 0.04990315181203463,
+      "predicted_low_price": 2558.5567276890206,
+      "predicted_high_price": 2777.1354285930597,
+      "predicted_low_return": -0.029212130817735195,
+      "predicted_high_return": 0.05276452300405428,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2445.8980309557423,
-        "upper": 2918.825249458388,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2419.674956076892,
+        "upper": 2936.534312877563,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-11": {
-      "predicted_low_price": 2603.775986555801,
-      "predicted_high_price": 2834.583155857497,
-      "predicted_low_return": -0.05238112693239005,
-      "predicted_high_return": 0.032551070488186194,
+      "predicted_low_price": 2567.6943335571764,
+      "predicted_high_price": 2850.3933835365538,
+      "predicted_low_return": -0.06633547115536359,
+      "predicted_high_return": 0.038113193156534296,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2470.301169967542,
-        "upper": 2987.7407835313797,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2428.3165608685313,
+        "upper": 3013.9970452196417,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2024-12": {
-      "predicted_low_price": 2498.2044549266566,
-      "predicted_high_price": 2739.6313232198036,
-      "predicted_low_return": -0.05910058533512209,
-      "predicted_high_return": 0.033150516639610536,
+      "predicted_low_price": 2470.1718486944665,
+      "predicted_high_price": 2751.2724251227105,
+      "predicted_low_return": -0.07038511854787902,
+      "predicted_high_return": 0.0373906635726349,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2370.1414482997384,
-        "upper": 2887.6585325462743,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2336.0877227415667,
+        "upper": 2909.186853930187,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2025-01": {
-      "predicted_low_price": 2507.380163717608,
-      "predicted_high_price": 2722.3873947714355,
-      "predicted_low_return": -0.04557574524266028,
-      "predicted_high_return": 0.0366950201890508,
+      "predicted_low_price": 2486.4147342087686,
+      "predicted_high_price": 2730.9789995029,
+      "predicted_low_return": -0.053972386720894494,
+      "predicted_high_return": 0.03984595897390955,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2378.8467917235216,
-        "upper": 2869.4828836198976,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2351.448923401316,
+        "upper": 2887.7286491754435,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2025-02": {
-      "predicted_low_price": 2676.886594697693,
-      "predicted_high_price": 2905.7859409923176,
-      "predicted_low_return": -0.04514357185925421,
-      "predicted_high_return": 0.03690592871847782,
+      "predicted_low_price": 2644.3207040450325,
+      "predicted_high_price": 2919.8694807051306,
+      "predicted_low_return": -0.057383763009360655,
+      "predicted_high_return": 0.04174094422478365,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2539.6639806557437,
-        "upper": 3062.790783249582,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2500.7835527620446,
+        "upper": 3087.4608529834927,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2025-03": {
-      "predicted_low_price": 2801.9286558239382,
-      "predicted_high_price": 3005.0109948434206,
-      "predicted_low_return": -0.020163927625343584,
-      "predicted_high_return": 0.04980931349002656,
+      "predicted_low_price": 2773.825329988215,
+      "predicted_high_price": 3017.113449965129,
+      "predicted_low_return": -0.030244560269173423,
+      "predicted_high_return": 0.05382864969790958,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2658.296133148981,
-        "upper": 3167.3771452783067,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2623.258499945984,
+        "upper": 3190.2863218145417,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2025-04": {
-      "predicted_low_price": 3065.0619733564313,
-      "predicted_high_price": 3266.0163572565216,
-      "predicted_low_return": -0.01898242056557838,
-      "predicted_high_return": 0.044520793439782866,
+      "predicted_low_price": 3017.2863585668833,
+      "predicted_high_price": 3287.9370711591846,
+      "predicted_low_return": -0.03469233876476614,
+      "predicted_high_return": 0.051210128627442814,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 2907.9407053065815,
-        "upper": 3442.4850970032603,
-        "log_return_adjustment": 0.05262261960970319,
+        "lower": 2853.5041486968007,
+        "upper": 3476.654371491184,
+        "log_return_adjustment": 0.05581010578555047,
         "calibration_samples": 120
       }
     },
     "2025-05": {
-      "predicted_low_price": 3212.147698041282,
-      "predicted_high_price": 3406.803408768667,
-      "predicted_low_return": -0.023370112128535167,
-      "predicted_high_return": 0.03546454450539962,
+      "predicted_low_price": 3149.6501482858725,
+      "predicted_high_price": 3439.001885696495,
+      "predicted_low_return": -0.04301850772350865,
+      "predicted_high_return": 0.04487138942020917,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3044.7841705652136,
-        "upper": 3594.0661518625966,
-        "log_return_adjustment": 0.05350975952420178,
+        "lower": 2971.288122862408,
+        "upper": 3645.4400756008217,
+        "log_return_adjustment": 0.05829581244275589,
         "calibration_samples": 120
       }
     },
     "2025-06": {
-      "predicted_low_price": 3207.3276043895107,
-      "predicted_high_price": 3410.083110856113,
-      "predicted_low_return": -0.02557106952808632,
-      "predicted_high_return": 0.03572752574941602,
+      "predicted_low_price": 3146.410682573347,
+      "predicted_high_price": 3441.232989488826,
+      "predicted_low_return": -0.04474680063105406,
+      "predicted_high_return": 0.044820696408538294,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3040.215219747509,
-        "upper": 3597.52613027824,
-        "log_return_adjustment": 0.05350975952420178,
+        "lower": 2968.2321053547853,
+        "upper": 3647.8051092494566,
+        "log_return_adjustment": 0.05829581244275589,
         "calibration_samples": 120
       }
     },
     "2025-07": {
-      "predicted_low_price": 3231.1327523306695,
-      "predicted_high_price": 3439.66739809666,
-      "predicted_low_return": -0.021937820490504863,
-      "predicted_high_return": 0.040604186549911644,
+      "predicted_low_price": 3174.1787388364305,
+      "predicted_high_price": 3469.413777114122,
+      "predicted_low_return": -0.039721659609433045,
+      "predicted_high_return": 0.04921504581267594,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3062.780040684417,
-        "upper": 3628.736585546824,
-        "log_return_adjustment": 0.05350975952420178,
+        "lower": 2994.4276800646867,
+        "upper": 3677.677547819068,
+        "log_return_adjustment": 0.05829581244275589,
         "calibration_samples": 120
       }
     },
     "2025-08": {
-      "predicted_low_price": 3203.5569162215133,
-      "predicted_high_price": 3444.527884647932,
-      "predicted_low_return": -0.02659544035276034,
-      "predicted_high_return": 0.045929682252161735,
+      "predicted_low_price": 3150.046533293156,
+      "predicted_high_price": 3472.8505837357493,
+      "predicted_low_return": -0.04343994397611342,
+      "predicted_high_return": 0.05411858141077185,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3036.640996914276,
-        "upper": 3633.8642398607026,
-        "log_return_adjustment": 0.05350975952420178,
+        "lower": 2971.662060921802,
+        "upper": 3681.32066085215,
+        "log_return_adjustment": 0.05829581244275589,
         "calibration_samples": 120
       }
     },
     "2025-09": {
-      "predicted_low_price": 3336.7720257069454,
-      "predicted_high_price": 3611.7148351282267,
-      "predicted_low_return": -0.03279047250499516,
-      "predicted_high_return": 0.04638833033658435,
+      "predicted_low_price": 3273.099703038866,
+      "predicted_high_price": 3646.7912255171195,
+      "predicted_low_return": -0.05205689546746085,
+      "predicted_high_return": 0.0560533118469193,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3162.9151582452414,
-        "upper": 3810.2410035470857,
-        "log_return_adjustment": 0.05350975952420178,
+        "lower": 3087.746833684576,
+        "upper": 3865.7027017468768,
+        "log_return_adjustment": 0.05829581244275589,
         "calibration_samples": 120
       }
     },
     "2025-10": {
-      "predicted_low_price": 3774.168722133842,
-      "predicted_high_price": 4061.2955530548825,
-      "predicted_low_return": -0.022046519563199814,
-      "predicted_high_return": 0.05127535249115209,
+      "predicted_low_price": 3685.6748616964924,
+      "predicted_high_price": 4117.13588469519,
+      "predicted_low_return": -0.045773025581898774,
+      "predicted_high_return": 0.06493107604052636,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3575.2186320339206,
-        "upper": 4287.294351831285,
-        "log_return_adjustment": 0.05415382230509943,
+        "lower": 3471.662037850964,
+        "upper": 4370.939356125494,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2025-11": {
-      "predicted_low_price": 3839.0314835195345,
-      "predicted_high_price": 4156.333376528647,
-      "predicted_low_return": -0.041798981480433636,
-      "predicted_high_return": 0.0376141873046407,
+      "predicted_low_price": 3742.29702080961,
+      "predicted_high_price": 4236.146737572964,
+      "predicted_low_return": -0.06731949885015748,
+      "predicted_high_return": 0.05663496930280219,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3633.2428490470784,
-        "upper": 4391.750111799304,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 3523.5498078470982,
+        "upper": 4499.1330278421265,
+        "log_return_adjustment": 0.06023064999818239,
         "calibration_samples": 120
       }
     },
     "2025-12": {
-      "predicted_low_price": 4064.091694470014,
-      "predicted_high_price": 4402.33857172537,
-      "predicted_low_return": -0.0374552639795833,
-      "predicted_high_return": 0.04249035668859471,
+      "predicted_low_price": 3961.5109467084653,
+      "predicted_high_price": 4492.907756919103,
+      "predicted_low_return": -0.06302003192391845,
+      "predicted_high_return": 0.06285456286178914,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3846.2388626383,
-        "upper": 4651.689160387066,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 3731.4813927695136,
+        "upper": 4769.875925436725,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2026-01": {
-      "predicted_low_price": 4197.30712133615,
-      "predicted_high_price": 4481.906364926836,
-      "predicted_low_return": -0.02853442782014695,
-      "predicted_high_return": 0.03707089791018517,
+      "predicted_low_price": 4098.857929684037,
+      "predicted_high_price": 4577.69640104705,
+      "predicted_low_return": -0.05226920471948486,
+      "predicted_high_return": 0.05821831650010502,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3972.313368440586,
-        "upper": 4735.763711928458,
-        "log_return_adjustment": 0.055094520629030634,
+        "lower": 3860.8531699072764,
+        "upper": 4859.891419690638,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2026-02": {
-      "predicted_low_price": 4733.8184477478835,
-      "predicted_high_price": 5075.777165450592,
-      "predicted_low_return": -0.026388579404028445,
-      "predicted_high_return": 0.043358910200781316,
+      "predicted_low_price": 4610.863618147225,
+      "predicted_high_price": 5261.113188842716,
+      "predicted_low_return": -0.05270556376523369,
+      "predicted_high_return": 0.07922189816605614,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 4459.91497438494,
-        "upper": 5387.503510822225,
-        "log_return_adjustment": 0.05960245783729067,
+        "lower": 4339.2166230890025,
+        "upper": 5590.473465719814,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2026-03": {
-      "predicted_low_price": 5171.473405160136,
-      "predicted_high_price": 5540.953952492085,
-      "predicted_low_return": -0.020768458473234264,
-      "predicted_high_return": 0.04824058180803671,
+      "predicted_low_price": 5006.582505022968,
+      "predicted_high_price": 5764.003207685433,
+      "predicted_low_return": -0.0531725501070984,
+      "predicted_high_return": 0.0877061369223223,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 4872.246777921961,
-        "upper": 5881.248900276603,
-        "log_return_adjustment": 0.05960245783729067,
+        "lower": 4715.869704810745,
+        "upper": 6119.328867177062,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2026-04": {
-      "predicted_low_price": 4428.517479592391,
-      "predicted_high_price": 4850.07633685496,
-      "predicted_low_return": -0.05245159363957164,
-      "predicted_high_return": 0.038477977415571483,
+      "predicted_low_price": 4257.4175287554945,
+      "predicted_high_price": 5004.078529786934,
+      "predicted_low_return": -0.0918537044155051,
+      "predicted_high_return": 0.06973681891651079,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 4169.353818454704,
-        "upper": 5151.553159160837,
-        "log_return_adjustment": 0.060303809128065176,
+        "lower": 4006.5936540603348,
+        "upper": 5317.347724143104,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2026-05": {
-      "predicted_low_price": 4495.257684155339,
-      "predicted_high_price": 4827.475152870535,
-      "predicted_low_return": -0.027717972362333677,
-      "predicted_high_return": 0.043582622825067883,
+      "predicted_low_price": 4345.678463568191,
+      "predicted_high_price": 4958.384557740572,
+      "predicted_low_return": -0.06155907084045188,
+      "predicted_high_return": 0.07033902819818934,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 4232.188283492106,
-        "upper": 5127.547103860016,
-        "log_return_adjustment": 0.060303809128065176,
+        "lower": 4089.654734852509,
+        "upper": 5268.793182718244,
+        "log_return_adjustment": 0.06072134505954106,
         "calibration_samples": 120
       }
     },
     "2026-06": {
-      "predicted_low_price": 4379.029606495478,
-      "predicted_high_price": 4719.547817931411,
-      "predicted_low_return": -0.036055809405594136,
-      "predicted_high_return": 0.03883003550304517,
+      "predicted_low_price": 4239.470413662187,
+      "predicted_high_price": 4837.732794771331,
+      "predicted_low_return": -0.06844459921472078,
+      "predicted_high_return": 0.06356322192870939,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 4122.762051883918,
-        "upper": 5012.911093073847,
-        "log_return_adjustment": 0.060303809128065176,
+        "lower": 3993.3008330877924,
+        "upper": 5135.957923004155,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2026-07": {
-      "predicted_low_price": 3804.438286343261,
-      "predicted_high_price": 4144.430820847484,
-      "predicted_low_return": -0.051949342554513375,
-      "predicted_high_return": 0.033647764282418925,
+      "predicted_low_price": 3703.8326242664,
+      "predicted_high_price": 4218.038132512346,
+      "predicted_low_return": -0.0787495699008649,
+      "predicted_high_return": 0.051252424609894875,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3581.7967004390184,
-        "upper": 4402.045288611891,
-        "log_return_adjustment": 0.060303809128065176,
+        "lower": 3488.765449674231,
+        "upper": 4478.061787460594,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2026-08": {
-      "predicted_low_price": 3864.868065810621,
-      "predicted_high_price": 4186.0340723128575,
-      "predicted_low_return": -0.04590005110148966,
-      "predicted_high_return": 0.03392616664451843,
+      "predicted_low_price": 3770.1024182333576,
+      "predicted_high_price": 4257.83022305024,
+      "predicted_low_return": -0.07072542920250274,
+      "predicted_high_return": 0.050932096279254706,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3638.690036173081,
-        "upper": 4446.234564539202,
-        "log_return_adjustment": 0.060303809128065176,
+        "lower": 3551.18721410122,
+        "upper": 4520.306886836871,
+        "log_return_adjustment": 0.059820193644430565,
         "calibration_samples": 120
       }
     },
     "2026-09": {
-      "predicted_low_price": 4354.583323861219,
-      "predicted_high_price": 4652.961799988507,
-      "predicted_low_return": -0.021450423740643786,
-      "predicted_high_return": 0.04482461124529033,
+      "predicted_low_price": 4237.939589417624,
+      "predicted_high_price": 4750.777553838189,
+      "predicted_low_return": -0.04860214658207794,
+      "predicted_high_return": 0.06562894837087327,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 4081.416420250409,
-        "upper": 4964.381914146879,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3982.4191816953185,
+        "upper": 5055.597454047173,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2026-10": {
-      "predicted_low_price": 3973.613605905436,
-      "predicted_high_price": 4302.102560446987,
-      "predicted_low_return": -0.045069638613746146,
-      "predicted_high_return": 0.03435832324550839,
+      "predicted_low_price": 3877.170929357563,
+      "predicted_high_price": 4379.157439462299,
+      "predicted_low_return": -0.06963980173036977,
+      "predicted_high_return": 0.0521107929700447,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3724.345273175844,
-        "upper": 4590.039863198696,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3643.4025436183374,
+        "upper": 4660.133409936416,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2026-11": {
-      "predicted_low_price": 3654.541055378928,
-      "predicted_high_price": 4007.078014806428,
-      "predicted_low_return": -0.05901375720392975,
-      "predicted_high_return": 0.03307802481645619,
+      "predicted_low_price": 3579.1355559346093,
+      "predicted_high_price": 4066.11688533637,
+      "predicted_low_return": -0.07986296984522546,
+      "predicted_high_return": 0.04770418552364508,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3425.288428900019,
-        "upper": 4275.269490785364,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3363.336779843162,
+        "upper": 4327.0075141188,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2026-12": {
-      "predicted_low_price": 3470.606910983794,
-      "predicted_high_price": 3786.221478798199,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3417.5528817217914,
+      "predicted_high_price": 3826.2723911455387,
+      "predicted_low_return": -0.05937080693852726,
+      "predicted_high_return": 0.053595493004420396,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3252.8926377653224,
-        "upper": 4039.6311511404756,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3211.4964981124876,
+        "upper": 4071.7740917038177,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-01": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3423.180867167841,
+      "predicted_high_price": 3829.959498951275,
+      "predicted_low_return": -0.05896543573626955,
+      "predicted_high_return": 0.05331859577491015,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3216.785152356313,
+        "upper": 4075.6977721170197,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-02": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3424.85042612105,
+      "predicted_high_price": 3828.684077834596,
+      "predicted_low_return": -0.05847783312033992,
+      "predicted_high_return": 0.05298552866826595,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3218.354047679133,
+        "upper": 4074.3405172935204,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-03": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3426.5179120617945,
+      "predicted_high_price": 3827.411284416497,
+      "predicted_low_return": -0.05799107313565907,
+      "predicted_high_return": 0.05265303713841897,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3219.920994978762,
+        "upper": 4072.98605876728,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-04": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3428.191987264067,
+      "predicted_high_price": 3826.1345096500536,
+      "predicted_low_return": -0.05750262788848072,
+      "predicted_high_return": 0.05231939445497757,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3221.494134249973,
+        "upper": 4071.6273634409945,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-05": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3429.863091102958,
+      "predicted_high_price": 3824.8610472108026,
+      "predicted_low_return": -0.05701528742449517,
+      "predicted_high_return": 0.05198650641667028,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3223.064481311838,
+        "upper": 4070.272192967794,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-06": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3431.5368087044653,
+      "predicted_high_price": 3823.586639254568,
+      "predicted_low_return": -0.05652742265662152,
+      "predicted_high_return": 0.05165326024168919,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3224.6372845433007,
+        "upper": 4068.9160163112488,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-07": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3433.209543007452,
+      "predicted_high_price": 3822.3140248297404,
+      "predicted_low_return": -0.05604008219263597,
+      "predicted_high_return": 0.05132037220338191,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3226.209163762799,
+        "upper": 4067.5617482628645,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-08": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3434.884893623253,
+      "predicted_high_price": 3821.04046551756,
+      "predicted_low_return": -0.05555221742476227,
+      "predicted_high_return": 0.050987126028400775,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3227.783501548334,
+        "upper": 4066.206474701164,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-09": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3436.560160881958,
+      "predicted_high_price": 3819.768014542885,
+      "predicted_low_return": -0.05506461480883269,
+      "predicted_high_return": 0.0506540589217566,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3229.3577610026664,
+        "upper": 4064.852380590239,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-10": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3438.235343864347,
+      "predicted_high_price": 3818.4966710809904,
+      "predicted_low_return": -0.054577274344847146,
+      "predicted_high_return": 0.050321170883449326,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3230.9319412620016,
+        "upper": 4063.499465052449,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-11": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3439.9131469895146,
+      "predicted_high_price": 3817.224383675405,
+      "predicted_low_return": -0.0540894095769735,
+      "predicted_high_return": 0.04998792470846823,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3232.5085836864146,
+        "upper": 4062.145545005551,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2027-12": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3441.5899644159426,
+      "predicted_high_price": 3815.9538868168797,
+      "predicted_low_return": -0.05360206911298795,
+      "predicted_high_return": 0.04965503667016095,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3234.084299843361,
+        "upper": 4060.793530390987,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-01": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3443.269404541572,
+      "predicted_high_price": 3814.6824466432486,
+      "predicted_low_return": -0.053114204345114296,
+      "predicted_high_return": 0.04932179049517986,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3235.662480567672,
+        "upper": 4059.4405119362295,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-02": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3444.9487611066306,
+      "predicted_high_price": 3813.412112962904,
+      "predicted_low_return": -0.05262660172918467,
+      "predicted_high_return": 0.048988723388535646,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3237.240582769576,
+        "upper": 4058.088670969702,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-03": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3446.6270673364334,
+      "predicted_high_price": 3812.143614664863,
+      "predicted_low_return": -0.052139541496587616,
+      "predicted_high_return": 0.048656026768105765,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3238.8176979646614,
+        "upper": 4056.7387831474753,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-04": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3448.3099318111967,
+      "predicted_high_price": 3810.872714569068,
+      "predicted_low_return": -0.051651396497325475,
+      "predicted_high_return": 0.048322589175247274,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3240.3990965719536,
+        "upper": 4055.386339423087,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-05": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3449.9908423279194,
+      "predicted_high_price": 3809.6043317533226,
+      "predicted_low_return": -0.05116405603333992,
+      "predicted_high_return": 0.04798970113693998,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3241.978659032264,
+        "upper": 4054.036574492742,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-06": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3451.6743819458184,
+      "predicted_high_price": 3808.3350071920986,
+      "predicted_low_return": -0.050676191265466214,
+      "predicted_high_return": 0.047656454961958854,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3243.560692075918,
+        "upper": 4052.6858073925446,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-07": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3453.3569324948253,
+      "predicted_high_price": 3807.0674690081923,
+      "predicted_low_return": -0.05018885080148067,
+      "predicted_high_return": 0.04732356692365157,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3245.1417956851496,
+        "upper": 4051.3369412873976,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-08": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3455.042114710172,
+      "predicted_high_price": 3805.7989897059274,
+      "predicted_low_return": -0.04970098603360708,
+      "predicted_high_return": 0.04699032074867052,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3246.7253722882256,
+        "upper": 4049.9870736797548,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },
     "2028-09": {
-      "predicted_low_price": 3474.913349824423,
-      "predicted_high_price": 3790.9195421783875,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
+      "predicted_low_price": 3456.727213079251,
+      "predicted_high_price": 3804.531614320199,
+      "predicted_low_return": -0.04921338341767745,
+      "predicted_high_return": 0.04665725364202631,
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3256.928929848801,
-        "upper": 4044.6436532581984,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3248.308870100422,
+        "upper": 4048.6383808182604,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     }
@@ -7118,25 +7120,28 @@
       "prior_macro_month": "2026-10",
       "dxy_return": 0.010074207810908425,
       "real_yield_change": 0.0,
-      "predicted_low_return": -0.04396608927183942,
-      "predicted_high_return": 0.04307298025675474,
-      "predicted_low_price": 3470.606910983794,
-      "predicted_high_price": 3786.221478798199,
+      "support_gap": 0.44173800378202976,
+      "support_price": 2331.606620043171,
+      "predicted_low_return": -0.05937080693852726,
+      "predicted_high_return": 0.053595493004420396,
+      "predicted_low_price": 3417.5528817217914,
+      "predicted_high_price": 3826.2723911455387,
       "actual_price": 3631.1,
       "breakdown": [
         "Forecast target month: 2026-12; predictor inputs from 2026-11.",
         "X_{t-1} = last XAU/USD value before the forecast month, from 2026-11 = 3626.60 USD/oz.",
         "The current 2026-12 XAU/USD reading (3631.10 USD/oz) is not used as the forecast starting price; it may be month-to-date, not the final monthly close.",
+        "Past-only COMEX support through 2026-11 = 2331.61 USD/oz; log distance from the XAU/USD anchor to support = 0.44173800.",
         "DXYReturn_t = ln(TWEXB_2026-11 / TWEXB_2026-10) = ln(122.7100 / 121.4800) = 0.01007421.",
         "Δy_t = real yield in 2026-11 − real yield in 2026-10 = 2.8000% − 2.8000% = 0.00000000 percentage points.",
-        "Predicted low/high log returns = -0.04396609 / 0.04307298."
+        "Predicted low/high log returns = -0.05937081 / 0.05359549."
       ],
-      "equation": "\\[\\widehat{X}_{low,t+1}=3626.60\\exp\\left(-0.0349-0.9041\\left(0.01007421\\right)-0.0388\\left(0.00000000\\right)\\right)\\approx 3470.61\\] \\[\\widehat{X}_{high,t+1}=3626.60\\exp\\left(0.0438-0.0672\\left(0.01007421\\right)-0.0462\\left(0.00000000\\right)\\right)\\approx 3786.22\\]",
+      "equation": "\\[\\widehat{X}_{low,t+1}=3626.60\\exp\\left(-0.0198-1.0113\\left(0.01007421\\right)-0.0398\\left(0.00000000\\right)-0.0665\\left(0.44173800\\right)\\right)\\approx 3417.55\\] \\[\\widehat{X}_{high,t+1}=3626.60\\exp\\left(0.0335+0.0060\\left(0.01007421\\right)-0.0454\\left(0.00000000\\right)+0.0454\\left(0.44173800\\right)\\right)\\approx 3826.27\\]",
       "prediction_interval": {
         "coverage": 0.9,
-        "lower": 3252.8926377653224,
-        "upper": 4039.6311511404756,
-        "log_return_adjustment": 0.06478483808783361,
+        "lower": 3211.4964981124876,
+        "upper": 4071.7740917038177,
+        "log_return_adjustment": 0.06218773600529193,
         "calibration_samples": 120
       }
     },

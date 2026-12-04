@@ -1,5 +1,6 @@
 from argparse import ArgumentParser
 from datetime import date, datetime
+from functools import lru_cache
 import json
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 DATA_PATH = Path(__file__).resolve().parent / "monthly_series.csv"
+DAILY_DATA_PATH = Path(__file__).resolve().parent / "daily_series.csv"
 PREDICTIONS_PATH = Path(__file__).resolve().parent / "predictions.json"
 d = pd.read_csv(DATA_PATH, index_col="month")
 
@@ -15,6 +17,7 @@ PREDICTION_INTERVAL_COVERAGE = 0.90
 MIN_CALIBRATION_SAMPLES = 20
 MAX_CALIBRATION_SAMPLES = 120
 HISTORICAL_BASELINE_LOOKBACK = 20
+MIN_SUPPORT_TRAINING_SAMPLES = 30
 
 
 def normalize_month(month):
@@ -37,6 +40,128 @@ def add_months(month, k):
 
 def ln_return(series):
     return np.log(series / series.shift(1))
+
+
+@lru_cache(maxsize=1)
+def _comex_daily_points():
+    daily = pd.read_csv(DAILY_DATA_PATH, usecols=["date", "comex_gc_close"])
+    dates = pd.to_datetime(daily["date"], errors="coerce")
+    closes = pd.to_numeric(daily["comex_gc_close"], errors="coerce")
+    valid = dates.notna() & closes.gt(0)
+    if not valid.any():
+        raise ValueError(f"{DAILY_DATA_PATH} contains no valid COMEX Gold closes")
+
+    dates = dates.loc[valid]
+    periods = dates.dt.to_period("M")
+    days_in_month = periods.dt.days_in_month
+    points = pd.DataFrame({
+        "month": periods.astype(str),
+        "x": (
+            periods.map(lambda period: period.ordinal).to_numpy()
+            + (dates.dt.day.to_numpy() - (days_in_month.to_numpy() + 1) / 2)
+            / days_in_month.to_numpy()
+        ),
+        "close": closes.loc[valid].to_numpy(dtype=float),
+    })
+    return points
+
+
+@lru_cache(maxsize=1)
+def _comex_monthly_lows():
+    points = _comex_daily_points()
+    return points.groupby("month")["close"].min().sort_index()
+
+
+def _support_gap_for_month(data, month, monthly_lows=None, daily_points=None):
+    month = normalize_month(month)
+    previous_month = add_months(month, -1)
+    lows = _comex_monthly_lows() if monthly_lows is None else monthly_lows
+    points = _comex_daily_points() if daily_points is None else daily_points
+    history = lows.loc[lows.index <= previous_month]
+    if len(history) < 2:
+        return float("nan")
+
+    x = np.array(
+        [pd.Period(value, freq="M").ordinal for value in history.index],
+        dtype=float,
+    )
+    y = np.log(history.to_numpy(dtype=float))
+    mean_x = float(x.mean())
+    centered_x = x - mean_x
+    coverage = 0.05
+
+    def intercept_for_slope(slope):
+        residuals = np.sort(y - slope * centered_x)
+        rank = (len(residuals) - 1) * coverage
+        lower = int(np.floor(rank))
+        fraction = rank - lower
+        return float(
+            residuals[lower]
+            + (residuals[int(np.ceil(rank))] - residuals[lower]) * fraction
+        )
+
+    def loss_for_slope(slope):
+        intercept = intercept_for_slope(slope)
+        errors = y - intercept - slope * centered_x
+        return float(
+            np.sum(
+                np.where(
+                    errors >= 0,
+                    coverage * errors,
+                    (coverage - 1) * errors,
+                )
+            )
+        )
+
+    lower_slope, upper_slope = -0.1, 0.1
+    for _ in range(100):
+        left = lower_slope + (upper_slope - lower_slope) / 3
+        right = upper_slope - (upper_slope - lower_slope) / 3
+        if loss_for_slope(left) <= loss_for_slope(right):
+            upper_slope = right
+        else:
+            lower_slope = left
+
+    slope = (lower_slope + upper_slope) / 2
+    intercept = intercept_for_slope(slope)
+    historical_points = points.loc[points["month"] <= previous_month]
+    daily_log_prices = np.log(historical_points["close"].to_numpy(dtype=float))
+    daily_fitted = intercept + slope * (
+        historical_points["x"].to_numpy(dtype=float) - mean_x
+    )
+    clearance = max(
+        0.0, float(np.max(daily_fitted - daily_log_prices))
+    ) + np.log1p(0.001)
+    previous_period = pd.Period(previous_month, freq="M")
+    previous_month_end_x = (
+        previous_period.ordinal
+        + (previous_period.days_in_month - 1) / (2 * previous_period.days_in_month)
+    )
+    support_log_price = (
+        intercept + slope * (previous_month_end_x - mean_x)
+        - clearance
+    )
+
+    prior_gold = data.loc[data.index < month, "xau_usd"].dropna()
+    if prior_gold.empty:
+        return float("nan")
+    base_price = float(prior_gold.iloc[-1])
+    if not np.isfinite(base_price) or base_price <= 0:
+        return float("nan")
+    return float(np.log(base_price) - support_log_price)
+
+
+def _support_gap_features(data):
+    lows = _comex_monthly_lows()
+    daily_points = _comex_daily_points()
+    return pd.Series(
+        {
+            month: _support_gap_for_month(data, month, lows, daily_points)
+            for month in data.index
+        },
+        dtype=float,
+        name="support_gap",
+    )
 
 
 def _quarterly_windows(f):
@@ -92,7 +217,7 @@ def _fit_linear_model(reg, target, predictors):
     }
 
 
-def gold_dxy_linear_regression(data, verbose=True):
+def gold_dxy_linear_regression(data, verbose=True, support_gaps=None):
     df = data[
         ["xau_usd", "xau_usd_low", "xau_usd_high", "twexb", "real_yield_pct"]
     ].dropna()
@@ -103,12 +228,25 @@ def gold_dxy_linear_regression(data, verbose=True):
         "dxy_return": ln_return(df["twexb"]),
         "real_yield_change": real_yield_change,
     }).dropna()
-
+    if support_gaps is None:
+        support_gaps = _support_gap_features(data)
+    support_reg = reg.join(
+        support_gaps.rename("support_gap"), how="left"
+    ).dropna()
     monthly_predictors = ["dxy_return", "real_yield_change"]
+    monthly_reg = reg
+    if len(support_reg) >= MIN_SUPPORT_TRAINING_SAMPLES:
+        monthly_predictors.append("support_gap")
+        monthly_reg = support_reg
     monthly = {
-        bound: _fit_linear_model(reg, f"gold_{bound}_return", monthly_predictors)
+        bound: _fit_linear_model(
+            monthly_reg, f"gold_{bound}_return", monthly_predictors
+        )
         for bound in ("low", "high")
     }
+    if "support_gap" not in monthly_predictors:
+        for params in monthly.values():
+            params["beta_support_gap"] = 0.0
 
     if verbose:
         for bound, params in monthly.items():
@@ -116,7 +254,8 @@ def gold_dxy_linear_regression(data, verbose=True):
                 f"Monthly {bound} model: Gold_{bound.title()}_Return_t = "
                 f"{_alpha_txt(params['alpha'])} "
                 f"{_term_txt(params['beta_dxy_return'])} * DXY_Return_t "
-                f"{_term_txt(params['beta_real_yield_change'])} * RealYield_Change_t"
+                f"{_term_txt(params['beta_real_yield_change'])} * RealYield_Change_t "
+                f"{_term_txt(params['beta_support_gap'])} * Log_Distance_To_Support_t"
             )
             print(f"Monthly {bound} R-squared = {params['r2']:.4f}, n = {params['n']}")
 
@@ -232,7 +371,12 @@ def _model_equation(params, kind):
             + _latex_op(coefficients["beta_real_yield_change"], digits)
             + ry
         )
-        if kind == "quarterly":
+        if kind == "monthly":
+            equation += (
+                _latex_op(coefficients["beta_support_gap"], digits)
+                + "\\,\\ln\\left(\\frac{X_{t-1}}{S_{t-1}}\\right)"
+            )
+        else:
             equation += (
                 _latex_op(coefficients["beta_gpr"], 6)
                 + "\\,\\mathrm{GPR}_q"
@@ -253,7 +397,14 @@ def _forecast_equation(xau, params, predictors, kind):
             _latex_op(coefficients["beta_real_yield_change"])
             + "\\left(" + _tex_number(predictors["ryc"]) + "\\right)",
         ]
-        if kind == "quarterly":
+        if kind == "monthly":
+            terms.append(
+                _latex_op(coefficients["beta_support_gap"])
+                + "\\left("
+                + _tex_number(predictors["support_gap"])
+                + "\\right)"
+            )
+        else:
             terms.append(
                 _latex_op(coefficients["beta_gpr"], 6)
                 + "\\left(" + _tex_number(predictors["gpr"]) + "\\right)"
@@ -516,15 +667,21 @@ def _actual_returns(f):
     }
 
 
-def _monthly_series(f):
+def _monthly_series(f, support_gaps=None):
     """Walk-forward monthly predictions: refit on data before each month, like the headline forecast."""
+    if support_gaps is None:
+        support_gaps = _support_gap_features(d)
     series = {}
     for month in f.index:
         before = data_before(month)
         if len(before) < 2 or before["xau_usd"].dropna().empty:
             continue
-        params = gold_dxy_linear_regression(before, verbose=False)["monthly"]
-        forecast = _monthly_forecast(f, params, month, "Target month")
+        params = gold_dxy_linear_regression(
+            before, verbose=False, support_gaps=support_gaps
+        )["monthly"]
+        forecast = _monthly_forecast(
+            f, params, month, "Target month", support_gap=support_gaps.get(month)
+        )
         low_price = forecast["predicted_low_price"]
         high_price = forecast["predicted_high_price"]
         if (
@@ -542,8 +699,15 @@ def _monthly_series(f):
     return series
 
 
-def _monthly_forecast(f, params, target, label):
+def _monthly_forecast(f, params, target, label, support_gap=None):
     """Forecast `target` month; predictors come from the latest usable inputs."""
+    if support_gap is None:
+        support_gap = _support_gap_for_month(d, target)
+    if support_gap is not None and np.isfinite(support_gap):
+        support_gap = float(support_gap)
+    else:
+        support_gap = None
+
     gold = f["gold"]
     has_macro = f["twexb"].notna() & f["ry"].notna()
 
@@ -577,6 +741,19 @@ def _monthly_forecast(f, params, target, label):
     else:
         breakdown.append(f"X_{{t-1}} is unavailable: no XAU/USD value before {target}.")
 
+    support_price = None
+    if support_gap is not None and base_price is not None and base_price > 0:
+        support_price = float(base_price * np.exp(-support_gap))
+        breakdown.append(
+            f"Past-only COMEX support through {add_months(target, -1)} = "
+            f"{support_price:.2f} USD/oz; log distance from the XAU/USD anchor "
+            f"to support = {support_gap:.8f}."
+        )
+    else:
+        breakdown.append(
+            f"Log distance to past-only COMEX support is unavailable for {target}."
+        )
+
     dxy = ryc = None
     predicted_low_return = predicted_high_return = None
     predicted_low_price = predicted_high_price = None
@@ -607,14 +784,20 @@ def _monthly_forecast(f, params, target, label):
             and np.isfinite(base_price)
             and dxy is not None
             and np.isfinite(ryc)
+            and support_gap is not None
         ):
-            predictors = {"dxy": dxy, "ryc": ryc}
+            predictors = {
+                "dxy": dxy,
+                "ryc": ryc,
+                "support_gap": support_gap,
+            }
             for bound in ("low", "high"):
                 coefficients = params[bound]
                 predicted_return = (
                     coefficients["alpha"]
                     + coefficients["beta_dxy_return"] * dxy
                     + coefficients["beta_real_yield_change"] * ryc
+                    + coefficients["beta_support_gap"] * support_gap
                 )
                 predictors[bound + "_return"] = float(predicted_return)
                 predictors[bound + "_price"] = float(base_price * np.exp(predicted_return))
@@ -642,6 +825,8 @@ def _monthly_forecast(f, params, target, label):
         "prior_macro_month": prior_month,
         "dxy_return": dxy,
         "real_yield_change": ryc,
+        "support_gap": support_gap,
+        "support_price": support_price,
         "predicted_low_return": predicted_low_return,
         "predicted_high_return": predicted_high_return,
         "predicted_low_price": predicted_low_price,
@@ -813,8 +998,10 @@ def _quarterly_forecast(f, params, target_month, cutoff_month, label="Quarterly"
     )
 
 
-def _quarterly_series(f):
+def _quarterly_series(f, support_gaps=None):
     """Walk-forward quarterly predictions: apply rule 5 with T = month - 2 for every month."""
+    if support_gaps is None:
+        support_gaps = _support_gap_features(d)
     complete_windows = _quarterly_windows(f).dropna()
     first_window = complete_windows.index[0] if len(complete_windows) else None
     series = {}
@@ -822,7 +1009,9 @@ def _quarterly_series(f):
         cutoff = add_months(month, -2)
         if first_window is None or cutoff <= first_window:
             continue
-        params = gold_dxy_linear_regression(data_before(cutoff), verbose=False)["quarterly"]
+        params = gold_dxy_linear_regression(
+            data_before(cutoff), verbose=False, support_gaps=support_gaps
+        )["quarterly"]
         forecast = _quarterly_forecast(f, params, month, cutoff)
         low_price = forecast["predicted_low_price"]
         high_price = forecast["predicted_high_price"]
@@ -851,7 +1040,8 @@ def build_dashboard_predictions(target=None):
             "the month before a future target may still be month-to-date."
         )
 
-    model = gold_dxy_linear_regression(d)
+    support_gaps = _support_gap_features(d)
+    model = gold_dxy_linear_regression(d, support_gaps=support_gaps)
     model["monthly"]["equation"] = _model_equation(model["monthly"], "monthly")
     model["quarterly"]["equation"] = _model_equation(model["quarterly"], "quarterly")
     f = _features(d)
@@ -860,27 +1050,31 @@ def build_dashboard_predictions(target=None):
     quarterly_baseline = _historical_range_baseline(f, "quarterly")
     monthly_series, monthly_calibration = _calibrated_series(
         f,
-        _monthly_series(f),
+        _monthly_series(f, support_gaps),
         "monthly",
         monthly_baseline["backtest_start_month"],
     )
     quarterly_series, quarterly_calibration = _calibrated_series(
         f,
-        _quarterly_series(f),
+        _quarterly_series(f, support_gaps),
         "quarterly",
         quarterly_baseline["backtest_start_month"],
     )
 
     monthly_label = "Current month" if target == current_month else "Target month"
-    monthly_params = gold_dxy_linear_regression(data_before(target), verbose=False)["monthly"]
-    forecast_next = _monthly_forecast(f, monthly_params, target, monthly_label)
+    monthly_params = gold_dxy_linear_regression(
+        data_before(target), verbose=False, support_gaps=support_gaps
+    )["monthly"]
+    forecast_next = _monthly_forecast(
+        f, monthly_params, target, monthly_label, support_gap=support_gaps.get(target)
+    )
     forecast_next["prediction_interval"] = _prediction_interval(
         f, forecast_next, monthly_series, "monthly", target, target
     )
 
     quarterly_target = add_months(target, 2)
     quarterly_params = gold_dxy_linear_regression(
-        data_before(target), verbose=False
+        data_before(target), verbose=False, support_gaps=support_gaps
     )["quarterly"]
     forecast_three = _quarterly_forecast(f, quarterly_params, quarterly_target, target)
     forecast_three["prediction_interval"] = _prediction_interval(
