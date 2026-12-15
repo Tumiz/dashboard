@@ -33,7 +33,7 @@ def http_get(url: str, timeout: int = 30) -> bytes:
 def update_dashboard(
     month_df: pd.DataFrame, output: str = "monthly_series.csv", replace: bool = False
 ):
-    """Merge a monthly series (month + value columns) into the wide dashboard CSV."""
+    """Merge a period series (month + value columns) into a wide dashboard CSV."""
     if os.path.exists(output):
         merged = pd.read_csv(output).set_index("month")
     else:
@@ -49,6 +49,15 @@ def update_dashboard(
     merged = merged[["month"] + [c for c in merged.columns if c != "month"]]
     merged.to_csv(output, index=False)
     print(f"Updated {len(merged)} rows in {output}")
+
+
+def update_quarterly_dashboard(
+    quarter_df: pd.DataFrame, output: str = "quarterly_series.csv", replace: bool = False
+):
+    """Merge quarterly series (quarter-end month + value columns) into quarterly_series.csv."""
+    df = quarter_df.copy()
+    df["month"] = df["month"].astype(str)
+    update_dashboard(df, output=output, replace=replace)
 
 
 def last_trading_day_close(df: pd.DataFrame) -> pd.DataFrame:
@@ -592,8 +601,8 @@ def fetch_fed_rate_cleveland():
     if not rows:
         raise ValueError("No Cleveland Fed rate projections found")
     forecasts = pd.DataFrame(rows).round(2)
-    combined = historical_rates.merge(forecasts, on="month", how="outer")
-    update_dashboard(combined.sort_values("month"))
+    update_dashboard(historical_rates.sort_values("month"))
+    update_quarterly_dashboard(forecasts.sort_values("month"))
 
 
 def fetch_nasdaq():
@@ -700,10 +709,10 @@ def fetch_gdp_growth():
         _fred_quarterly_gdp_yoy("JPNRGDPEXP", "japan_gdp_growth_pct"),
         _fred_quarterly_gdp_yoy("CLVMNACSCAB1GQEU272020", "eu_gdp_growth_pct"),
     ]
-    monthly = frames[0]
+    quarterly = frames[0]
     for frame in frames[1:]:
-        monthly = monthly.merge(frame, on="month", how="outer")
-    update_dashboard(monthly.sort_values("month"), replace=True)
+        quarterly = quarterly.merge(frame, on="month", how="outer")
+    update_quarterly_dashboard(quarterly.sort_values("month"), replace=True)
 
 
 def fetch_global_index(symbol: str, column: str):
@@ -799,11 +808,9 @@ def fetch_cb_demand():
         year = int(parts[1]) + 2000
         q = int(parts[0][1])
         end_month = q * 3
-        start_month = end_month - 2
-        for m in range(start_month, end_month + 1):
-            month_str = f"{year}-{m:02d}"
-            rows.append({"month": month_str, "cb_demand": round(val, 1)})
-    update_dashboard(pd.DataFrame(rows))
+        month_str = f"{year}-{end_month:02d}"
+        rows.append({"month": month_str, "cb_demand": round(val, 1)})
+    update_quarterly_dashboard(pd.DataFrame(rows))
 
 
 def fetch_central_bank_reserves():
@@ -834,26 +841,27 @@ def fetch_central_bank_reserves():
     for period in series_data["central_bank_usd_reserves"]:
         year, quarter = period.split("-Q")
         end_month = int(quarter) * 3
-        for month in range(end_month - 2, end_month + 1):
-            reserves = series_data["central_bank_usd_reserves"][period]
-            share = series_data["central_bank_usd_share_pct"].get(period)
-            if reserves is not None or share is not None:
-                rows.append({
-                    "month": f"{int(year)}-{month:02d}",
-                    "central_bank_usd_reserves": (
-                        None if reserves is None else round(reserves / 1_000_000_000, 2)
-                    ),
-                    "central_bank_usd_share_pct": (
-                        None if share is None else round(float(share), 2)
-                    ),
-                })
+        reserves = series_data["central_bank_usd_reserves"][period]
+        share = series_data["central_bank_usd_share_pct"].get(period)
+        if reserves is not None or share is not None:
+            rows.append({
+                "month": f"{int(year)}-{end_month:02d}",
+                "central_bank_usd_reserves": (
+                    None if reserves is None else round(reserves / 1_000_000_000, 2)
+                ),
+                "central_bank_usd_share_pct": (
+                    None if share is None else round(float(share), 2)
+                ),
+            })
     if not rows:
         raise ValueError("IMF COFER reserves response contained no observations")
-    update_dashboard(pd.DataFrame(rows))
-    merged = pd.read_csv("monthly_series.csv")
-    if "central_bank_reserves_usd" in merged.columns:
-        merged = merged.drop(columns=["central_bank_reserves_usd"])
-        merged.to_csv("monthly_series.csv", index=False)
+    update_quarterly_dashboard(pd.DataFrame(rows))
+    if os.path.exists("monthly_series.csv"):
+        merged = pd.read_csv("monthly_series.csv")
+        drop_cols = [c for c in ["central_bank_reserves_usd", "central_bank_usd_reserves", "central_bank_usd_share_pct"] if c in merged.columns]
+        if drop_cols:
+            merged = merged.drop(columns=drop_cols)
+            merged.to_csv("monthly_series.csv", index=False)
 
 
 def update_all(timeout: int = TASK_TIMEOUT):

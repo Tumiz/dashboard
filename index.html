@@ -212,7 +212,7 @@ function renderXauEvents(month,force,date){
   list.append(section);
 }
 
-function render(rows,predictions,dailyRows){
+function render(rows,predictions,dailyRows,quarterlyRows){
   const num=v=>v===''||v==null?null:+v;
   const daily=(dailyRows||[])
     .map(r=>({
@@ -222,6 +222,7 @@ function render(rows,predictions,dailyRows){
     }))
     .filter(r=>r.date&&(r.close!=null||r.comexClose!=null));
   const M={}; rows.forEach(r=>M[r.month]=r);
+  const Q={}; (quarterlyRows||[]).forEach(r=>Q[r.month]=r);
   const months=rows.map(r=>r.month);
   const goldMonths=months.filter(m=>M[m].au9999_close!=='');
   const actualMonths=months.filter(m=>num(M[m].xau_usd)!=null);
@@ -404,6 +405,7 @@ function render(rows,predictions,dailyRows){
   const forecastCurveByLabel=new Map(forecastCurveSeries.map(series=>[series.label,series]));
   const gprices=[...new Array(preLabels.length).fill(null),...goldMonths.map(m=>num(M[m].au9999_close)),...new Array(extMonths.length).fill(null),...new Array(labels.length-preLabels.length-goldMonths.length-extMonths.length).fill(null)];
   const col=key=>labels.map(m=>{const r=M[m];return r&&r[key]!==''?num(r[key]):null});
+  const qcol=key=>labels.map(m=>{const r=Q[m];return r&&r[key]!==''?num(r[key]):null});
   const usdOnLabels=col('usd_index');
   const cpiOnLabels=col('cpi_yoy_pct');
   const pceOnLabels=col('pce_yoy_pct');
@@ -417,14 +419,14 @@ function render(rows,predictions,dailyRows){
   const btcOnLabels=col('btc_usd');
   const auxOnLabels=col('xau_usd');
   const xagOnLabels=col('xag_usd');
-  const cbOnLabels=col('cb_demand');
+  const cbOnLabels=qcol('cb_demand');
   const goldProdOnLabels=col('gold_mine_production_t');
   const fedOnLabels=col('fed_rate_pct');
   const iorbOnLabels=col('iorb_pct');
   const walclOnLabels=col('walcl');
   const fomcMonths=new Set((window.XAU_EVENTS||[]).filter(event=>event.fomc&&event.date).map(event=>event.date.slice(0,7)));
   const fedMarket3mOnLabels=col('fed_rate_market_implied_3m_pct');
-  const fedClevelandOnLabels=col('fed_rate_cleveland_pct');
+  const fedClevelandOnLabels=qcol('fed_rate_cleveland_pct');
   const nasdaqOnLabels=col('nasdaq_close');
   const usdCnyOnLabels=col('usd_cny');
   const twexbOnLabels=col('twexb');
@@ -445,13 +447,13 @@ function render(rows,predictions,dailyRows){
   const shanghaiOnLabels=col('shanghai_close');
   const kospiOnLabels=col('kospi_close');
   const hsiOnLabels=col('hsi_close');
-  const centralBankUsdReservesOnLabels=col('central_bank_usd_reserves');
-  const centralBankUsdShareOnLabels=col('central_bank_usd_share_pct');
+  const centralBankUsdReservesOnLabels=qcol('central_bank_usd_reserves');
+  const centralBankUsdShareOnLabels=qcol('central_bank_usd_share_pct');
   const chinaLprOnLabels=col('china_lpr_1y_pct');
-  const chinaGdpGrowthOnLabels=col('china_gdp_growth_pct');
-  const usGdpGrowthOnLabels=col('us_gdp_growth_pct');
-  const japanGdpGrowthOnLabels=col('japan_gdp_growth_pct');
-  const euGdpGrowthOnLabels=col('eu_gdp_growth_pct');
+  const chinaGdpGrowthOnLabels=qcol('china_gdp_growth_pct');
+  const usGdpGrowthOnLabels=qcol('us_gdp_growth_pct');
+  const japanGdpGrowthOnLabels=qcol('japan_gdp_growth_pct');
+  const euGdpGrowthOnLabels=qcol('eu_gdp_growth_pct');
   const auxXagOnLabels=labels.map((m,i)=>auxOnLabels[i]!=null&&xagOnLabels[i]!=null?auxOnLabels[i]/xagOnLabels[i]:null);
   const btcXauOnLabels=labels.map((m,i)=>btcOnLabels[i]!=null&&auxOnLabels[i]!=null?btcOnLabels[i]/auxOnLabels[i]:null);
 
@@ -2174,16 +2176,19 @@ function render(rows,predictions,dailyRows){
 
 document.addEventListener('DOMContentLoaded',async ()=>{
   try{
-    const [res,predRes,dailyRes]=await Promise.all([
+    const [res,predRes,dailyRes,qRes]=await Promise.all([
       fetch('monthly_series.csv'),
       fetch('predictions.json'),
       fetch('daily_series.csv'),
+      fetch('quarterly_series.csv'),
     ]);
     if(!predRes.ok) throw new Error(`predictions.json is unavailable (HTTP ${predRes.status}); run xau_predictor.py to regenerate it`);
     if(!dailyRes.ok) throw new Error(`daily_series.csv is unavailable (HTTP ${dailyRes.status}); run fetch.py --daily-series to regenerate it`);
+    if(!qRes.ok) throw new Error(`quarterly_series.csv is unavailable (HTTP ${qRes.status})`);
     const predictions=await predRes.json();
     const dailyRows=parseCSV(await dailyRes.text());
-    render(parseCSV(await res.text()),predictions,dailyRows);
+    const quarterlyRows=parseCSV(await qRes.text());
+    render(parseCSV(await res.text()),predictions,dailyRows,quarterlyRows);
   }catch(e){
     document.getElementById('app').innerHTML='<div class="error">Failed to load dashboard data: '+e.message+'</div>';
   }
