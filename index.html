@@ -218,9 +218,10 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     .map(r=>({
       date:r.date,
       close:num(r.close),
-      comexClose:num(r.comex_gc_close)
+      comexClose:num(r.comex_gc_close),
+      btcUsd:num(r.btc_usd)
     }))
-    .filter(r=>r.date&&(r.close!=null||r.comexClose!=null));
+    .filter(r=>r.date&&(r.close!=null||r.comexClose!=null||r.btcUsd!=null));
   const M={}; rows.forEach(r=>M[r.month]=r);
   const Q={}; (quarterlyRows||[]).forEach(r=>Q[r.month]=r);
   const months=rows.map(r=>r.month);
@@ -276,12 +277,14 @@ function render(rows,predictions,dailyRows,quarterlyRows){
       date:row.date,
       x,
       close:row.close,
-      comexClose:row.comexClose
+      comexClose:row.comexClose,
+      btcUsd:row.btcUsd
     };
   }).filter(Boolean);
   const dailyPointByDate=new Map(dailyPoints.map(point=>[point.date,point]));
   const dailyXauPoints=dailyPoints.filter(point=>point.close!=null).map(point=>({x:point.x,y:point.close}));
   const dailyComexGoldPoints=dailyPoints.filter(point=>point.comexClose!=null).map(point=>({x:point.x,y:point.comexClose}));
+  const dailyBtcPoints=dailyPoints.filter(point=>point.btcUsd!=null).map(point=>({x:point.x,y:point.btcUsd}));
   const dailyComexGoldCurvePoints=(()=>{
     const monthlyLows=new Map();
     for(const point of dailyPoints){
@@ -416,7 +419,11 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const vixOnLabels=col('vix');
   const cftcMmOnLabels=col('cftc_mm_net');
   const goldEtfFlowOnLabels=col('gold_etf_flow_t');
-  const btcOnLabels=col('btc_usd');
+  const btcByMonth=new Map();
+  for(const point of dailyPoints){
+    if(point.btcUsd!=null) btcByMonth.set(point.date.slice(0,7),point.btcUsd);
+  }
+  const btcOnLabels=labels.map(m=>btcByMonth.get(m)??null);
   const auxOnLabels=col('xau_usd');
   const xagOnLabels=col('xag_usd');
   const cbOnLabels=qcol('cb_demand');
@@ -467,7 +474,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   Chart.Interaction.modes.monthlyIndex = function(chart,event,_options,useFinalPosition){
     const dailyIndices=new Set(chart.data.datasets
       .map((dataset,index)=>[dataset.label,index])
-      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel||label===dailyComexGoldCurveLabel||forecastCurveLabels.includes(label))
+      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel||label===dailyComexGoldCurveLabel||label===dailyBtcLabel||forecastCurveLabels.includes(label))
       .map(([,index])=>index));
     const metas=chart.getSortedVisibleDatasetMetas().filter(meta=>!dailyIndices.has(meta.index));
     if(!metas.length) return [];
@@ -500,7 +507,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     else if(axis==='y6'||axis==='y24') formatted=value.toFixed(1)+'t';
     else if(axis==='y27'||axis==='y41') formatted='$'+value.toFixed(1)+'bn';
     else if(axis==='y28'||axis==='y2'||axis==='y8') formatted=value.toFixed(2)+'%';
-    else if(axis==='y7'||axis==='y5'||axis==='y29'||axis==='y31') formatted='$'+value.toFixed(2);
+    else if(axis==='y7'||axis==='y5'||axis==='y29'||axis==='y31'||axis==='y4') formatted='$'+value.toFixed(2);
     else if(axis==='y13') formatted='¥'+value.toFixed(2);
     else if(axis==='y14') formatted='HK$'+value.toFixed(2);
     else if(axis==='y32'||axis==='y35') formatted=value.toFixed(2);
@@ -521,7 +528,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         const meta=chart.getDatasetMeta(datasetIndex);
         return !dataset.hidden&&!meta.hidden;
       })
-      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&!forecastCurveLabels.includes(dataset.label))
+      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&dataset.label!==dailyBtcLabel&&!forecastCurveLabels.includes(dataset.label))
       .map(dataset=>hoverValue(dataset,dataset.data[index]))
       .filter(Boolean);
     hoverValues.innerHTML=`<span class="hover-month">${esc(labels[index]||'')}</span>${values.join('')}`;
@@ -536,7 +543,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     const point=dailyPointByDate.get(date);
     const values=[];
     if(!point) values.push('<span class="hover-value">No daily close on this date</span>');
-    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose'],[dailyComexGoldCurveLabel,'comexCurve']]){
+    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose'],[dailyComexGoldCurveLabel,'comexCurve'],[dailyBtcLabel,'btcUsd']]){
       if(!point||point[key]==null||!isCurveVisible(chart,label)) continue;
       const dataset=chart.data.datasets.find(ds=>ds.label===label);
       const value=hoverValue(dataset,point[key]);
@@ -556,7 +563,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
       const monthlyValues=chart.data.datasets
         .filter((dataset,index)=>{
           const meta=chart.getDatasetMeta(index);
-          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&!forecastCurveLabels.includes(dataset.label);
+          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&dataset.label!==dailyBtcLabel&&!forecastCurveLabels.includes(dataset.label);
         })
         .map(dataset=>hoverValue(dataset,dataset.data[monthIndex]))
         .filter(Boolean);
@@ -692,7 +699,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'VIX':vixOnLabels,
     'CFTC Managed Money Net (contracts)':cftcMmOnLabels,
     'Gold ETF Flows (t)':goldEtfFlowOnLabels,
-    'BTC/USD':btcOnLabels,
     'XAG/USD':xagOnLabels,
     'CB Demand (tonnes)':cbOnLabels,
     'Central Bank USD Reserves (USD bn)':centralBankUsdReservesOnLabels,
@@ -734,10 +740,15 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const dailyCloseLabel='XAU/USD (Daily Close)';
   const dailyComexGoldLabel='COMEX Gold (Daily Close)';
   const dailyComexGoldCurveLabel='COMEX Gold (5% Log-Price Support Curve)';
+  const dailyBtcLabel='BTC/USD (Daily Close)';
+  const dailySeriesBase={
+    [dailyBtcLabel]:dailyBtcPoints
+  };
   const curveNames=[
     dailyCloseLabel,
     dailyComexGoldLabel,
     dailyComexGoldCurveLabel,
+    dailyBtcLabel,
     ...forecastCurveLabels,
     ...Object.keys(signalMap).sort((a,b)=>a.localeCompare(b))
   ];
@@ -745,6 +756,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     [dailyCloseLabel]:'Daily spot gold close in USD per troy ounce (XAU/USD).',
     [dailyComexGoldLabel]:'Daily COMEX gold futures close in USD per troy ounce (GC).',
     [dailyComexGoldCurveLabel]:'5th-percentile trend of monthly COMEX lows in log-price space, shifted at least 0.1% below every daily close.',
+    [dailyBtcLabel]:'Daily Bitcoin price in USD; risk/liquidity alternative asset comparison.',
     [forecastCurveLabels[0]]:'Predicted monthly low-price bound, shown across the forecast month.',
     [forecastCurveLabels[1]]:'Predicted monthly high-price bound, shown across the forecast month.',
     [forecastCurveLabels[2]]:'Predicted three-month low-price bound, shown across the forecast quarter.',
@@ -760,7 +772,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'VIX':'CBOE Volatility Index; expected S&P 500 volatility, a broad risk gauge.',
     'CFTC Managed Money Net (contracts)':'Net futures position of managed money in COMEX gold; speculative positioning.',
     'Gold ETF Flows (t)':'Monthly gold ETF net flows in tonnes; positive means inflows/demand.',
-    'BTC/USD':'Bitcoin price in USD; risk/liquidity alternative asset comparison.',
     'XAG/USD':'Silver spot price in USD per troy ounce.',
     'CB Demand (tonnes)':'Central bank net gold purchases in tonnes.',
     'Central Bank USD Reserves (USD bn)':'Global central bank USD reserves, in USD billions.',
@@ -1018,21 +1029,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         pointHoverRadius:0,
         pointHitRadius:0,
         yAxisID:'y8'
-      },{
-        label:'BTC/USD',
-        data:btcOnLabels,
-        hidden:true,
-        borderColor:'#d97706',
-        backgroundColor:'rgba(217,119,6,0.1)',
-        fill:false,
-        tension:0,
-        pointBackgroundColor:'#d97706',
-        pointBorderColor:'#fff',
-        pointBorderWidth:1.5,
-        pointRadius:0,
-        pointHoverRadius:0,
-        pointHitRadius:0,
-        yAxisID:'y4'
       },{
         label:'XAG/USD',
         data:xagOnLabels,
@@ -1613,6 +1609,20 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         pointHitRadius:0,
         yAxisID:'y5'
       },{
+        label:dailyBtcLabel,
+        data:dailyBtcPoints,
+        parsing:false,
+        borderColor:'#d97706',
+        backgroundColor:'rgba(217,119,6,0.08)',
+        fill:false,
+        tension:0,
+        spanGaps:true,
+        borderWidth:1.5,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        yAxisID:'y4'
+      },{
         label:'Gold Mine Production (t)',
         data:goldProdOnLabels,
         hidden:true,
@@ -1748,11 +1758,11 @@ function render(rows,predictions,dailyRows,quarterlyRows){
       onClick(evt,els,chart){
         const area=chart.chartArea;
         if(!area||evt.x<area.left||evt.x>area.right||evt.y<area.top||evt.y>area.bottom) return;
-        const date=nearestDailyDate(chart,evt.x)||(()=>{
-          const idx=chart.scales.x.getValueForPixel(evt.x);
-          if(!(idx>=0&&idx<labels.length)) return null;
-          return dateFromX(labels[Math.round(idx)],pixelToXIndex(chart.scales.x,evt.x));
-        })();
+        const xIndex=pixelToXIndex(chart.scales.x,evt.x);
+        const idx=chart.scales.x.getValueForPixel(evt.x);
+        const date=(xIndex!=null&&idx>=0&&idx<labels.length
+          ? dateFromX(labels[Math.round(idx)],xIndex)
+          : null)||nearestDailyDate(chart,evt.x);
         if(date) setPinDate(date);
       },
       plugins:{
@@ -1784,7 +1794,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
               else if(ctx.dataset.yAxisID==='y2') v=v.toFixed(2)+'%';
               else if(ctx.dataset.yAxisID==='y8') v=v.toFixed(2)+'%';
               else if(ctx.dataset.yAxisID==='y30') v=v.toFixed(2)+'%';
-              else if(ctx.dataset.yAxisID==='y7'||ctx.dataset.yAxisID==='y5'||ctx.dataset.yAxisID==='y29'||ctx.dataset.yAxisID==='y31') v='$'+v.toFixed(2);
+              else if(ctx.dataset.yAxisID==='y7'||ctx.dataset.yAxisID==='y5'||ctx.dataset.yAxisID==='y29'||ctx.dataset.yAxisID==='y31'||ctx.dataset.yAxisID==='y4') v='$'+v.toFixed(2);
               else if(ctx.dataset.yAxisID==='y10') v=v===null?'N/A':v.toFixed(1);
               else if(ctx.dataset.yAxisID==='y11') v=v===null?'N/A':v.toFixed(1);
               else if(ctx.dataset.yAxisID==='y13') v='¥'+v.toFixed(2);
@@ -2075,6 +2085,10 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     }
     return out;
   }
+  function shiftPointArray(points,n){
+    if(!n) return points;
+    return points.map(point=>({x:point.x+n,y:point.y}));
+  }
   function getChecked(){
     return[...corrChecks.querySelectorAll('input[type=checkbox]:checked')].map(cb=>cb.value);
   }
@@ -2136,10 +2150,11 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     updateCurveInfo(checked);
     const v2=corrS2.value;
     const shift=parseInt(shiftSlider.value);
-    if(v2 && signalMap[v2]){
+    if(v2){
       const dsIndex=idxForLabel(v2);
       if(dsIndex!==null){
-        chart.data.datasets[dsIndex].data=shiftArray(signalMap[v2],shift);
+        if(signalMap[v2]) chart.data.datasets[dsIndex].data=shiftArray(signalMap[v2],shift);
+        else if(dailySeriesBase[v2]) chart.data.datasets[dsIndex].data=shiftPointArray(dailySeriesBase[v2],shift);
       }
     }
     Object.values(chart.options.scales).forEach(s=>{

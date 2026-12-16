@@ -274,21 +274,35 @@ def fetch_gold_etf_flows():
     update_dashboard(pd.DataFrame(rows))
 
 
-def fetch_btc():
+def fetch_btc(output: str = "daily_series.csv"):
     url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD"
     df = pd.read_csv(io.BytesIO(http_get(url)))
     df.columns = ["date", "btc_usd"]
-    df["date"] = pd.to_datetime(df["date"])
-    df = df.sort_values("date").dropna(subset=["btc_usd"]).copy()
-    df["month"] = df["date"].dt.to_period("M")
+    df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
     df = (
-        df.groupby("month", sort=True, as_index=False)
-        .tail(1)
-        .sort_values("month")
+        df.sort_values("date")
+        .dropna(subset=["btc_usd"])
+        .drop_duplicates("date")
+        .round(1)
         .reset_index(drop=True)
     )
-    df["month"] = df["month"].astype(str)
-    update_dashboard(df[["month", "btc_usd"]].round(1))
+    if os.path.exists(output):
+        daily = pd.read_csv(output)
+        daily["date"] = pd.to_datetime(daily["date"]).dt.strftime("%Y-%m-%d")
+        merged = daily.merge(df, on="date", how="outer", suffixes=("", "_new"))
+        if "btc_usd_new" in merged.columns:
+            if "btc_usd" in daily.columns:
+                merged["btc_usd"] = merged["btc_usd"].combine_first(
+                    merged["btc_usd_new"]
+                )
+            else:
+                merged["btc_usd"] = merged["btc_usd_new"]
+            merged = merged.drop(columns="btc_usd_new")
+    else:
+        merged = df
+    merged = merged.sort_values("date").reset_index(drop=True)
+    merged.to_csv(output, index=False)
+    print(f"Updated {len(merged)} daily rows in {output}")
 
 
 def _xau_daily_history() -> pd.DataFrame:
@@ -364,11 +378,12 @@ def fetch_daily_series(output: str = "daily_series.csv"):
     merged = xau.merge(fed, on="date", how="outer").sort_values("date")
     if os.path.exists(output):
         existing = pd.read_csv(output)
-        if "comex_gc_close" in existing.columns:
-            existing["date"] = pd.to_datetime(existing["date"])
-            merged = merged.merge(
-                existing[["date", "comex_gc_close"]], on="date", how="outer"
-            ).sort_values("date")
+        existing["date"] = pd.to_datetime(existing["date"])
+        for col in ("comex_gc_close", "btc_usd"):
+            if col in existing.columns:
+                merged = merged.merge(
+                    existing[["date", col]], on="date", how="outer"
+                ).sort_values("date")
     merged.to_csv(output, index=False)
     print(f"Saved {len(merged)} daily observations to {output}")
 
@@ -1007,7 +1022,7 @@ if __name__ == "__main__":
     parser.add_argument("--vix", action="store_true", help="Fetch monthly CBOE Volatility Index (VIX)")
     parser.add_argument("--cftc-managed-money", action="store_true", help="Fetch CFTC gold managed-money net positioning")
     parser.add_argument("--gold-etf-flows", action="store_true", help="Fetch monthly global gold ETF flows (tonnes)")
-    parser.add_argument("--btc", action="store_true", help="Fetch monthly BTC/USD price")
+    parser.add_argument("--btc", action="store_true", help="Fetch daily BTC/USD price")
     parser.add_argument("--xau", action="store_true", help="Fetch monthly XAU/USD (gold spot) price")
     parser.add_argument("--comex-gold", action="store_true", help="Fetch monthly COMEX gold futures (GC) price, USD/oz")
     parser.add_argument("--daily-series", action="store_true", help="Save daily XAU OHLC with market-implied Fed rates")
