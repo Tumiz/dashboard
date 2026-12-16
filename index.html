@@ -7,8 +7,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
-<script src="xau_events.js"></script>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -28,9 +26,6 @@ body{
 .chart-controls label{font-size:11px;color:#9ca3af;font-weight:500;white-space:nowrap}
 .date-select{display:flex;align-items:center;gap:4px;font-size:10px;color:#d1d5db;white-space:nowrap}
 .date-select input{font-size:10px;padding:2px 4px;border:1px solid #3f3f46;border-radius:4px;background:#16161b;color:#d1d5db}
-.date-clear{font-size:10px;line-height:1.4;padding:2px 8px;border:1px solid #3f3f46;border-radius:4px;background:transparent;color:#fbbf24;cursor:pointer;white-space:nowrap}
-.date-clear[hidden]{display:none}
-.date-clear:hover{background:rgba(251,191,36,.14)}
 .corr-dd{position:relative;flex-shrink:0}
 .corr-dd-btn{font-size:10px;padding:2px 8px;border:1px solid #3f3f46;border-radius:4px;background:#16161b;color:#d1d5db;cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .corr-dd-btn .caret{font-size:8px;color:#9ca3af}
@@ -71,11 +66,11 @@ body{
 .flow-rationale td{white-space:normal;line-height:1.45;vertical-align:top}
 .flow-rationale td.dir{white-space:nowrap;font-weight:600}
 .wrap{overflow-x:auto}
-.xau-events{margin-top:10px;padding:10px;border:1px solid #2d2d35;border-radius:8px;background:#101014}
-.xau-events.pinned{border-color:#fbbf55;background:#141210}
+.xau-events{margin-top:10px;padding:10px;border-radius:8px;background:#101014}
+.xau-events.pinned{background:#141210}
 .xau-events .event-note{margin-top:4px;color:#9ca3af;font-size:10px;line-height:1.45}
 .xau-event-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin-top:8px}
-.xau-event-month{padding:8px;border:1px solid #26262c;border-radius:6px;background:#141418}
+.xau-event-month{padding:8px;border-radius:6px;background:#141418}
 .xau-event-month h4{font-size:11px;color:#fbbf24;margin-bottom:5px}
 .xau-event-month ul{padding-left:15px}
 .xau-event-month li{padding:2px 0;color:#d1d5db;font-size:10px;line-height:1.45}
@@ -154,38 +149,35 @@ function fmtEventDate(date){
 }
 
 let currentXauEventMonth;
-let currentXauEventDate;
-function renderXauEvents(month,force,date){
-  if(!force&&month===currentXauEventMonth&&(date||null)===currentXauEventDate) return;
+let xauEvents=[];
+function renderXauEvents(month,force){
+  if(!force&&month===currentXauEventMonth) return;
   currentXauEventMonth=month;
-  currentXauEventDate=date||null;
-  const events=window.XAU_EVENTS;
+  const events=xauEvents;
   if(!Array.isArray(events)) throw new Error('Failed to load XAU event data');
   const list=document.getElementById('xauEventList');
   list.replaceChildren();
-  const selected=month?events.filter(event=>{
-    if(event.month!==month) return false;
-    if(!date) return true;
-    return event.date===date||!event.date;
-  }):[];
+  const selected=month?events
+    .filter(event=>event.date&&event.date.slice(0,7)===month)
+    .sort((a,b)=>a.date.localeCompare(b.date)):[];
   if(!selected.length){
     const empty=document.createElement('p');
     empty.className='event-note';
-    empty.textContent=date?'No curated major events for this date.':month?`No curated major events for ${month}.`:'Click a date on the chart to see its events.';
+    empty.textContent=month?`No curated major events for ${month}.`:'Click a date on the chart to see its events.';
     list.append(empty);
     return;
   }
   const section=document.createElement('section');
   section.className='xau-event-month';
   const heading=document.createElement('h4');
-  heading.textContent=date?fmtEventDate(date):month;
+  heading.textContent=fmtEventDate(`${month}-00`);
   section.append(heading);
   const items=document.createElement('ul');
   for(const event of selected){
     const li=document.createElement('li');
     const when=document.createElement('span');
     when.className='xau-event-date';
-    when.textContent=event.date?fmtEventDate(event.date):`${month} (month)`;
+    when.textContent=fmtEventDate(event.date);
     li.append(when);
     const title=document.createElement('strong');
     title.textContent=event.title;
@@ -431,7 +423,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const fedOnLabels=col('fed_rate_pct');
   const iorbOnLabels=col('iorb_pct');
   const walclOnLabels=col('walcl');
-  const fomcMonths=new Set((window.XAU_EVENTS||[]).filter(event=>event.fomc&&event.date).map(event=>event.date.slice(0,7)));
+  const fomcMonths=new Set(xauEvents.filter(event=>event.fomc&&event.date).map(event=>event.date.slice(0,7)));
   const fedMarket3mOnLabels=col('fed_rate_market_implied_3m_pct');
   const fedClevelandOnLabels=qcol('fed_rate_cleveland_pct');
   const nasdaqOnLabels=col('nasdaq_close');
@@ -589,7 +581,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   function clearPin(){
     pinnedDate=null;
     dateInput.value='';
-    dateClear.hidden=true;
     updateXauPanel();
     hoverValues.textContent='';
     renderXauEvents(null,true);
@@ -617,10 +608,9 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     if(reveal) revealDate(date);
     pinnedDate=date;
     dateInput.value=date;
-    dateClear.hidden=false;
     updateXauPanel();
     showValuesForDate(chart,date);
-    renderXauEvents(date.slice(0,7),true,date);
+    renderXauEvents(date.slice(0,7),true);
     chart.render();
   }
 
@@ -836,7 +826,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
           <button type="button" class="zoom-reset" id="zoomReset" hidden>Reset view</button>
         </div>
         <label class="date-select" for="dateSelect">Date: <input type="date" id="dateSelect" min="${daily[0]?.date||''}" max="${daily.at(-1)?.date||''}"></label>
-        <button type="button" class="date-clear" id="dateClear" hidden>Clear</button>
         <div class="corr-dd" id="corrDD">
           <button class="corr-dd-btn" id="corrDDToggle" type="button">Select curves <span class="caret">&#9662;</span></button>
           <div class="corr-dd-panel" id="corrDDPanel">
@@ -875,7 +864,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   hoverValues=document.getElementById('hoverValues');
   const xauEventsEl=document.getElementById('xauEvents');
   const dateInput=document.getElementById('dateSelect');
-  const dateClear=document.getElementById('dateClear');
   const chart=new Chart(document.getElementById('priceChart'),{
     type:'line',
     data:{
@@ -1685,7 +1673,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     plugins:[{
       id:'eventDots',
       afterDatasetsDraw(chart){
-        const dots=(window.XAU_EVENTS||[]).map(event=>{
+        const dots=xauEvents.map(event=>{
           if(!event.date) return null;
           const x=dateToX(event.date);
           if(x==null) return null;
@@ -2054,7 +2042,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     }
     setPinDate(dateInput.value,true);
   });
-  dateClear.addEventListener('click',clearPin);
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&pinnedDate!=null) clearPin();
   });
@@ -2191,15 +2178,19 @@ function render(rows,predictions,dailyRows,quarterlyRows){
 
 document.addEventListener('DOMContentLoaded',async ()=>{
   try{
-    const [res,predRes,dailyRes,qRes]=await Promise.all([
+    const [res,predRes,dailyRes,qRes,eventsRes]=await Promise.all([
       fetch('monthly_series.csv'),
       fetch('predictions.json'),
       fetch('daily_series.csv'),
       fetch('quarterly_series.csv'),
+      fetch('events.json'),
     ]);
     if(!predRes.ok) throw new Error(`predictions.json is unavailable (HTTP ${predRes.status}); run xau_predictor.py to regenerate it`);
     if(!dailyRes.ok) throw new Error(`daily_series.csv is unavailable (HTTP ${dailyRes.status}); run fetch.py --daily-series to regenerate it`);
     if(!qRes.ok) throw new Error(`quarterly_series.csv is unavailable (HTTP ${qRes.status})`);
+    if(!eventsRes.ok) throw new Error(`events.json is unavailable (HTTP ${eventsRes.status})`);
+    xauEvents=await eventsRes.json();
+    if(!Array.isArray(xauEvents)) throw new Error('events.json must contain an array');
     const predictions=await predRes.json();
     const dailyRows=parseCSV(await dailyRes.text());
     const quarterlyRows=parseCSV(await qRes.text());
