@@ -2185,7 +2185,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
       fetch('quarterly_series.csv'),
       fetch('events.json'),
     ]);
-    if(!predRes.ok) throw new Error(`predictions.json is unavailable (HTTP ${predRes.status}); run xau_predictor.py to regenerate it`);
+    if(!predRes.ok) throw new Error(`predictions.json is unavailable (HTTP ${predRes.status}); run predictor.py to regenerate it`);
     if(!dailyRes.ok) throw new Error(`daily_series.csv is unavailable (HTTP ${dailyRes.status}); run fetch.py --daily-series to regenerate it`);
     if(!qRes.ok) throw new Error(`quarterly_series.csv is unavailable (HTTP ${qRes.status})`);
     if(!eventsRes.ok) throw new Error(`events.json is unavailable (HTTP ${eventsRes.status})`);

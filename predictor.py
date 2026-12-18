@@ -13,7 +13,9 @@ PREDICTIONS_PATH = Path(__file__).resolve().parent / "predictions.json"
 d = pd.read_csv(DATA_PATH, index_col="month")
 
 MINUS = "\N{MINUS SIGN}"
-PREDICTION_INTERVAL_COVERAGE = 0.90
+PREDICTION_INTERVAL_COVERAGE = 0.60
+DAILY_LOWER_QUANTILE = (1.0 - PREDICTION_INTERVAL_COVERAGE) / 2.0
+DAILY_UPPER_QUANTILE = 1.0 - DAILY_LOWER_QUANTILE
 MIN_CALIBRATION_SAMPLES = 20
 MAX_CALIBRATION_SAMPLES = 120
 HISTORICAL_BASELINE_LOOKBACK = 20
@@ -40,6 +42,36 @@ def add_months(month, k):
 
 def ln_return(series):
     return np.log(series / series.shift(1))
+
+
+@lru_cache(maxsize=1)
+def _xau_daily_closes():
+    daily = pd.read_csv(DAILY_DATA_PATH, usecols=["date", "close"])
+    dates = pd.to_datetime(daily["date"], errors="coerce")
+    closes = pd.to_numeric(daily["close"], errors="coerce")
+    valid = dates.notna() & closes.gt(0)
+    if not valid.any():
+        raise ValueError(f"{DAILY_DATA_PATH} contains no valid XAU/USD closes")
+
+    return pd.Series(
+        closes.loc[valid].to_numpy(dtype=float),
+        index=dates.loc[valid].dt.to_period("M").astype(str),
+        dtype=float,
+        name="close",
+    )
+
+
+@lru_cache(maxsize=1)
+def _xau_daily_quantiles():
+    closes = _xau_daily_closes()
+    quantiles = (
+        closes.groupby(level=0)
+        .quantile([DAILY_LOWER_QUANTILE, DAILY_UPPER_QUANTILE])
+        .unstack(level=-1)
+    )
+    quantiles.columns = ["gold_low", "gold_high"]
+    quantiles.index = quantiles.index.astype(str)
+    return quantiles
 
 
 @lru_cache(maxsize=1)
@@ -217,10 +249,94 @@ def _fit_linear_model(reg, target, predictors):
     }
 
 
+def _fit_quantile_model(reg, target, predictors, quantile):
+    if not len(reg):
+        return {
+            "alpha": 0.0,
+            **{f"beta_{predictor}": 0.0 for predictor in predictors},
+            "r2": None,
+            "pinball_loss": None,
+            "n": 0,
+            "quantile": float(quantile),
+        }
+
+    X = reg[predictors].to_numpy(dtype=float)
+    y = reg[target].to_numpy(dtype=float)
+    X_design = np.column_stack([np.ones(len(X)), X])
+    valid = np.isfinite(X_design).all(axis=1) & np.isfinite(y)
+    X_design = X_design[valid]
+    y = y[valid]
+    if not len(y):
+        return {
+            "alpha": 0.0,
+            **{f"beta_{predictor}": 0.0 for predictor in predictors},
+            "r2": None,
+            "pinball_loss": None,
+            "n": 0,
+            "quantile": float(quantile),
+        }
+
+    mean = X_design[:, 1:].mean(axis=0)
+    scale = X_design[:, 1:].std(axis=0)
+    scale = np.where(scale > 1e-12, scale, 1.0)
+    X_scaled = np.column_stack([
+        np.ones(len(X_design)),
+        (X_design[:, 1:] - mean) / scale,
+    ])
+
+    coef = np.zeros(X_scaled.shape[1], dtype=float)
+    first_moment = np.zeros_like(coef)
+    second_moment = np.zeros_like(coef)
+    learning_rate = 0.02
+    for step in range(1, 2001):
+        residual = y - X_scaled @ coef
+        gradient = -(X_scaled.T @ np.where(
+            residual >= 0,
+            quantile,
+            -(1.0 - quantile),
+        )) / len(y)
+        first_moment = 0.9 * first_moment + 0.1 * gradient
+        second_moment = 0.999 * second_moment + 0.001 * gradient * gradient
+        corrected_first = first_moment / (1.0 - 0.9 ** step)
+        corrected_second = second_moment / (1.0 - 0.999 ** step)
+        coef -= learning_rate * corrected_first / (np.sqrt(corrected_second) + 1e-8)
+
+    physical_coef = coef.copy()
+    physical_coef[1:] = coef[1:] / scale
+    physical_coef[0] = coef[0] - np.dot(coef[1:] / scale, mean)
+    y_hat = X_design @ physical_coef
+    residual = y - y_hat
+    pinball_loss = np.mean(np.where(
+        residual >= 0,
+        quantile * residual,
+        (quantile - 1.0) * residual,
+    ))
+
+    return {
+        "alpha": float(physical_coef[0]),
+        **{
+            f"beta_{predictor}": float(value)
+            for predictor, value in zip(predictors, physical_coef[1:])
+        },
+        "r2": None,
+        "pinball_loss": float(pinball_loss),
+        "n": int(len(y)),
+        "quantile": float(quantile),
+    }
+
+
 def gold_dxy_linear_regression(data, verbose=True, support_gaps=None):
     df = data[
-        ["xau_usd", "xau_usd_low", "xau_usd_high", "twexb", "real_yield_pct"]
-    ].dropna()
+        ["xau_usd", "twexb", "real_yield_pct"]
+    ].dropna().copy()
+    daily_quantiles = _xau_daily_quantiles()
+    df = df.join(
+        daily_quantiles.rename(columns={
+            "gold_low": "xau_usd_low",
+            "gold_high": "xau_usd_high",
+        }),
+        how="left",
+    ).dropna(subset=["xau_usd_low", "xau_usd_high"])
     real_yield_change = df["real_yield_pct"].diff()
     reg = pd.DataFrame({
         "gold_low_return": np.log(df["xau_usd_low"] / df["xau_usd"].shift(1)),
@@ -239,10 +355,18 @@ def gold_dxy_linear_regression(data, verbose=True, support_gaps=None):
         monthly_predictors.append("support_gap")
         monthly_reg = support_reg
     monthly = {
-        bound: _fit_linear_model(
-            monthly_reg, f"gold_{bound}_return", monthly_predictors
-        )
-        for bound in ("low", "high")
+        "low": _fit_quantile_model(
+            monthly_reg,
+            "gold_low_return",
+            monthly_predictors,
+            DAILY_LOWER_QUANTILE,
+        ),
+        "high": _fit_quantile_model(
+            monthly_reg,
+            "gold_high_return",
+            monthly_predictors,
+            DAILY_UPPER_QUANTILE,
+        ),
     }
     if "support_gap" not in monthly_predictors:
         for params in monthly.values():
@@ -257,15 +381,26 @@ def gold_dxy_linear_regression(data, verbose=True, support_gaps=None):
                 f"{_term_txt(params['beta_real_yield_change'])} * RealYield_Change_t "
                 f"{_term_txt(params['beta_support_gap'])} * Log_Distance_To_Support_t"
             )
-            print(f"Monthly {bound} R-squared = {params['r2']:.4f}, n = {params['n']}")
+            print(
+                f"Monthly {bound} quantile = {params['quantile']:.2f}, "
+                f"pinball loss = {params['pinball_loss']:.6f}, n = {params['n']}"
+            )
 
     quarterly = _quarterly_windows(_features(data)).dropna()
     quarterly_predictors = ["dxy_return", "real_yield_change", "gpr"]
     quarterly_models = {
-        bound: _fit_linear_model(
-            quarterly, f"gold_{bound}_return", quarterly_predictors
-        )
-        for bound in ("low", "high")
+        "low": _fit_quantile_model(
+            quarterly,
+            "gold_low_return",
+            quarterly_predictors,
+            DAILY_LOWER_QUANTILE,
+        ),
+        "high": _fit_quantile_model(
+            quarterly,
+            "gold_high_return",
+            quarterly_predictors,
+            DAILY_UPPER_QUANTILE,
+        ),
     }
 
     if verbose:
@@ -278,8 +413,8 @@ def gold_dxy_linear_regression(data, verbose=True, support_gaps=None):
                 f"{_term_txt(params['beta_gpr'], 6)} * GPR_q"
             )
             print(
-                f"Quarterly {bound} R-squared = {params['r2']:.4f}, "
-                f"n = {params['n']}"
+                f"Quarterly {bound} quantile = {params['quantile']:.2f}, "
+                f"pinball loss = {params['pinball_loss']:.6f}, n = {params['n']}"
             )
 
     return {
@@ -302,10 +437,14 @@ def _features(data):
     prev_ry_month = labels.where(ry.notna()).ffill().shift(1)
     dxy_return = np.log(twexb / prev_twexb).where(twexb.gt(0) & prev_twexb.gt(0))
 
+    daily_quantiles = _xau_daily_quantiles()
+    percentile_low = daily_quantiles["gold_low"].reindex(gold.index)
+    percentile_high = daily_quantiles["gold_high"].reindex(gold.index)
+
     return pd.DataFrame({
         "gold": gold,
-        "gold_low": data["xau_usd_low"].astype(float),
-        "gold_high": data["xau_usd_high"].astype(float),
+        "gold_low": percentile_low.astype(float),
+        "gold_high": percentile_high.astype(float),
         "twexb": twexb,
         "ry": ry,
         "gpr": gpr,
@@ -443,11 +582,41 @@ def _forecast_base_price(f, month, horizon):
 
 
 def _actual_log_range(f, month, horizon):
-    actual = _actual_range(f, month, horizon)
+    window = (
+        [month]
+        if horizon == "monthly"
+        else [add_months(month, offset) for offset in (-2, -1, 0)]
+    )
+    closes = _xau_daily_closes()
+    window_closes = closes.loc[closes.index.isin(window)].to_numpy(dtype=float)
     anchor = _forecast_base_price(f, month, horizon)
-    if actual is None or anchor is None or anchor <= 0:
+    if len(window_closes) < 2 or anchor is None or anchor <= 0:
         return None
-    return float(np.log(actual[0] / anchor)), float(np.log(actual[1] / anchor))
+
+    quantiles = np.quantile(
+        np.log(window_closes / anchor),
+        [DAILY_LOWER_QUANTILE, DAILY_UPPER_QUANTILE],
+    )
+    return float(quantiles[0]), float(quantiles[1])
+
+
+def _daily_coverage_fraction(f, month, horizon, interval):
+    window = (
+        [month]
+        if horizon == "monthly"
+        else [add_months(month, offset) for offset in (-2, -1, 0)]
+    )
+    closes = _xau_daily_closes()
+    window_closes = closes.loc[closes.index.isin(window)].to_numpy(dtype=float)
+    anchor = _forecast_base_price(f, month, horizon)
+    if len(window_closes) == 0 or anchor is None or anchor <= 0:
+        return None
+
+    log_returns = np.log(window_closes / anchor)
+    inside = (log_returns >= np.log(interval["lower"] / anchor)) & (
+        log_returns <= np.log(interval["upper"] / anchor)
+    )
+    return float(np.mean(inside))
 
 
 def _range_calibration_score(forecast, actual_low_return, actual_high_return):
@@ -544,15 +713,15 @@ def _calibrated_series(f, series, horizon, backtest_start_month=None):
             month < current_month
             and matched_period
             and interval is not None
-            and actual is not None
         ):
-            coverage_hits.append(
-                forecast["predicted_low_return"]
-                - interval["log_return_adjustment"] <= actual[0]
-                and actual[1]
-                <= forecast["predicted_high_return"]
-                + interval["log_return_adjustment"]
+            daily_fraction = _daily_coverage_fraction(
+                f,
+                month,
+                horizon,
+                interval,
             )
+            if daily_fraction is not None:
+                coverage_hits.append(daily_fraction)
             interval_widths.append(
                 forecast["predicted_high_return"]
                 - forecast["predicted_low_return"]
@@ -627,10 +796,23 @@ def _historical_range_baseline(f, horizon):
             abs(low_return - actual[0]),
             abs(high_return - actual[1]),
         ))
-        coverage_hits.append(
-            low_return - adjustment <= actual[0]
-            and actual[1] <= high_return + adjustment
+        daily_fraction = _daily_coverage_fraction(
+            f,
+            month,
+            horizon,
+            {
+                "lower": float(
+                    _forecast_base_price(f, month, horizon)
+                    * np.exp(low_return - adjustment)
+                ),
+                "upper": float(
+                    _forecast_base_price(f, month, horizon)
+                    * np.exp(high_return + adjustment)
+                ),
+            },
         )
+        if daily_fraction is not None:
+            coverage_hits.append(daily_fraction)
         interval_widths.append(high_return - low_return + 2 * adjustment)
         backtest_months.append(month)
 
@@ -1123,8 +1305,12 @@ def build_dashboard_predictions(target=None):
         "last_actual_month": last_actual_month,
         "models": model,
         "prediction_interval_calibration": {
-            "method": "rolling walk-forward conformal log-return calibration",
+            "method": "rolling walk-forward pinball quantile regression with conformal daily-bound calibration",
             "coverage": PREDICTION_INTERVAL_COVERAGE,
+            "daily_coverage_target": PREDICTION_INTERVAL_COVERAGE,
+            "training_targets": "pinball-loss quantile regression of monthly and quarterly 20th/80th percentile daily XAU/USD closes",
+            "daily_lower_quantile": DAILY_LOWER_QUANTILE,
+            "daily_upper_quantile": DAILY_UPPER_QUANTILE,
             "minimum_calibration_samples": MIN_CALIBRATION_SAMPLES,
             "maximum_calibration_samples": MAX_CALIBRATION_SAMPLES,
             "monthly": monthly_calibration,
@@ -1185,7 +1371,7 @@ if __name__ == "__main__":
         interval = forecast["prediction_interval"]
         if interval is not None:
             print(
-                f"  90% prediction interval: {interval['lower']:.1f}–"
+                f"  {PREDICTION_INTERVAL_COVERAGE:.0%} prediction interval: {interval['lower']:.1f}–"
                 f"{interval['upper']:.1f} USD/oz "
                 f"(calibrated on {interval['calibration_samples']} prior periods)"
             )
