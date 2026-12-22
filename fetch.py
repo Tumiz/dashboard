@@ -803,6 +803,21 @@ def fetch_gold_mine_production():
     update_dashboard(pd.DataFrame(rows))
 
 
+def fetch_china_cb_gold_purchases():
+    """Fetch monthly PBOC net gold purchases in tonnes from official gold reserves."""
+    df = ak.macro_china_foreign_exchange_gold()[["统计时间", "黄金储备"]].copy()
+    df["month"] = pd.to_datetime(df["统计时间"], format="%Y.%m").dt.strftime("%Y-%m")
+    df["reserves_wan_oz"] = pd.to_numeric(df["黄金储备"], errors="coerce")
+    df = df.dropna(subset=["reserves_wan_oz"]).sort_values("month")
+    df = df.drop_duplicates("month", keep="last").reset_index(drop=True)
+    prev_month = pd.to_datetime(df["month"], format="%Y-%m").shift(1).dt.strftime("%Y-%m")
+    consecutive = prev_month == df["month"].shift(1)
+    df["china_cb_gold_purchases_t"] = (
+        df["reserves_wan_oz"].diff().where(consecutive) * 0.311034768
+    )
+    update_dashboard(df[["month", "china_cb_gold_purchases_t"]].round(2))
+
+
 def fetch_cb_demand():
     url = "https://fsapi.gold.org/api/v11/charts/supply-and-demand/42"
     data = json.loads(http_get(url, timeout=60))
@@ -923,6 +938,7 @@ def update_all(timeout: int = TASK_TIMEOUT):
         ("kospi", fetch_kospi, (), {}),
         ("hsi", fetch_hsi, (), {}),
         ("shanghai", fetch_shanghai, (), {}),
+        ("china_cb_gold_purchases", fetch_china_cb_gold_purchases, (), {}),
         ("cb_demand", fetch_cb_demand, (), {}),
         ("central_bank_reserves", fetch_central_bank_reserves, (), {}),
         ("gold_production", fetch_gold_mine_production, (), {}),
@@ -1031,6 +1047,7 @@ if __name__ == "__main__":
     parser.add_argument("--oil", action="store_true", help="Fetch monthly NYMEX WTI crude oil (CL) price, USD/bbl")
     parser.add_argument("--brent", action="store_true", help="Fetch monthly ICE Brent crude oil (OIL) price, USD/bbl")
     parser.add_argument("--au9999", action="store_true", help="Fetch monthly SGE Au99.99 gold price (CNY/g)")
+    parser.add_argument("--china-cb-gold-purchases", action="store_true", help="Fetch monthly Chinese central bank net gold purchases (tonnes)")
     parser.add_argument("--cb-demand", action="store_true", help="Fetch quarterly central-bank gold demand (tonnes)")
     parser.add_argument(
         "--central-bank-reserves",
@@ -1114,6 +1131,8 @@ if __name__ == "__main__":
         fetch_fund_023638()
     elif args.fund_011148:
         fetch_fund_011148()
+    elif args.china_cb_gold_purchases:
+        fetch_china_cb_gold_purchases()
     elif args.cb_demand:
         fetch_cb_demand()
     elif args.central_bank_reserves:

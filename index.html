@@ -54,6 +54,10 @@ body{
 .zoom-reset{font-size:10px;line-height:1.4;padding:1px 8px;border:1px solid #6366f1;border-radius:4px;background:transparent;color:#a5b4fc;cursor:pointer;white-space:nowrap}
 .zoom-reset[hidden]{display:none}
 .zoom-reset:hover{background:rgba(99,102,241,.16)}
+.lag-btn{font-size:11px;line-height:1.2;padding:1px 6px;border:1px solid #3f3f46;border-radius:4px;background:#16161b;color:#d1d5db;cursor:pointer}
+.lag-btn:hover{background:#1f2937}
+#lagInput{-moz-appearance:textfield}
+#lagInput::-webkit-inner-spin-button,#lagInput::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .table-card{background:#16161b;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .table-card h2{font-size:13px;font-weight:600;margin-bottom:8px;color:#f3f4f6}
 .flow-cap{font-size:11px;color:#71717a;margin-top:4px}
@@ -419,6 +423,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const auxOnLabels=col('xau_usd');
   const xagOnLabels=col('xag_usd');
   const cbOnLabels=qcol('cb_demand');
+  const chinaCbGoldPurchasesOnLabels=col('china_cb_gold_purchases_t');
   const goldProdOnLabels=col('gold_mine_production_t');
   const fedOnLabels=col('fed_rate_pct');
   const iorbOnLabels=col('iorb_pct');
@@ -496,7 +501,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     const axis=dataset.yAxisID;
     let formatted;
     if(axis==='y') formatted='¥'+value.toFixed(2);
-    else if(axis==='y6'||axis==='y24') formatted=value.toFixed(1)+'t';
+    else if(axis==='y24'||axis==='y42') formatted=value.toFixed(1)+'t';
     else if(axis==='y27'||axis==='y41') formatted='$'+value.toFixed(1)+'bn';
     else if(axis==='y28'||axis==='y2'||axis==='y8') formatted=value.toFixed(2)+'%';
     else if(axis==='y7'||axis==='y5'||axis==='y29'||axis==='y31'||axis==='y4') formatted='$'+value.toFixed(2);
@@ -691,6 +696,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'Gold ETF Flows (t)':goldEtfFlowOnLabels,
     'XAG/USD':xagOnLabels,
     'CB Demand (tonnes)':cbOnLabels,
+    'China CB Gold Purchases (t)':chinaCbGoldPurchasesOnLabels,
     'Central Bank USD Reserves (USD bn)':centralBankUsdReservesOnLabels,
     'Central Bank USD Share (%)':centralBankUsdShareOnLabels,
     'Gold Mine Production (t)':goldProdOnLabels,
@@ -764,6 +770,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'Gold ETF Flows (t)':'Monthly gold ETF net flows in tonnes; positive means inflows/demand.',
     'XAG/USD':'Silver spot price in USD per troy ounce.',
     'CB Demand (tonnes)':'Central bank net gold purchases in tonnes.',
+    'China CB Gold Purchases (t)':'Monthly People\'s Bank of China net gold purchases in tonnes, derived from month-over-month changes in official gold reserves.',
     'Central Bank USD Reserves (USD bn)':'Global central bank USD reserves, in USD billions.',
     'Central Bank USD Share (%)':'USD share of allocated global central bank reserves.',
     'Gold Mine Production (t)':'Global gold mine production in tonnes.',
@@ -835,10 +842,11 @@ function render(rows,predictions,dailyRows,quarterlyRows){
           </div>
         </div>
         <select id="corrS2" style="font-size:10px;padding:2px 4px;border:1px solid #3f3f46;border-radius:4px;max-width:110px;background:#16161b;color:#d1d5db"><option value="">— pan —</option></select>
-        <label class="shift-group" style="display:flex;align-items:center;gap:4px;font-size:10px;color:#d1d5db;white-space:nowrap">
-          Shift: <input type="range" id="shiftSlider" min="-24" max="24" value="0" step="1" style="width:120px;accent-color:#6366f1">
-          <span id="shiftLabel" style="min-width:30px;text-align:center;font-variant-numeric:tabular-nums">0</span>
-        </label>
+        <div class="shift-group" style="display:flex;align-items:center;gap:4px;font-size:10px;color:#d1d5db;white-space:nowrap">
+          Lag: <button type="button" class="lag-btn" id="lagMinus" aria-label="Decrease lag">−</button>
+          <input type="number" id="lagInput" value="0" step="1" aria-label="Lag in months" style="width:44px;text-align:center;font-size:10px;padding:2px 3px;border:1px solid #3f3f46;border-radius:4px;background:#16161b;color:#d1d5db;font-variant-numeric:tabular-nums">
+          <button type="button" class="lag-btn" id="lagPlus" aria-label="Increase lag">+</button>
+        </div>
       </div>
       <div class="hover-values" id="hoverValues" aria-live="polite"></div>
       <div class="chart-wrapper"><canvas id="priceChart"></canvas></div>
@@ -1053,6 +1061,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         hidden:true,
         borderColor:'#ec4899',
         backgroundColor:'rgba(236,72,153,0.1)',
+        spanGaps:true,
         fill:false,
         tension:0,
         pointBackgroundColor:'#ec4899',
@@ -1061,13 +1070,29 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         pointRadius:0,
         pointHoverRadius:0,
         pointHitRadius:0,
-        yAxisID:'y6'
+        yAxisID:'y42'
+      },{
+        label:'China CB Gold Purchases (t)',
+        data:chinaCbGoldPurchasesOnLabels,
+        hidden:true,
+        borderColor:'#e879f9',
+        backgroundColor:'rgba(232,121,249,0.1)',
+        fill:false,
+        tension:0,
+        pointBackgroundColor:'#e879f9',
+        pointBorderColor:'#fff',
+        pointBorderWidth:1.5,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        yAxisID:'y42'
       },{
         label:'Central Bank USD Reserves (USD bn)',
         data:centralBankUsdReservesOnLabels,
         hidden:true,
         borderColor:'#38bdf8',
         backgroundColor:'rgba(56,189,248,0.1)',
+        spanGaps:true,
         fill:false,
         tension:0,
         pointBackgroundColor:'#38bdf8',
@@ -1083,6 +1108,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         hidden:true,
         borderColor:'#a78bfa',
         backgroundColor:'rgba(167,139,250,0.1)',
+        spanGaps:true,
         fill:false,
         tension:0,
         pointBackgroundColor:'#a78bfa',
@@ -1775,7 +1801,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
             label:ctx=>{
               let v=ctx.parsed.y;
               if(ctx.dataset.yAxisID==='y') v='¥'+v.toFixed(2);
-              else if(ctx.dataset.yAxisID==='y6') v=v.toFixed(1)+'t';
+              else if(ctx.dataset.yAxisID==='y24'||ctx.dataset.yAxisID==='y42') v=v.toFixed(1)+'t';
               else if(ctx.dataset.yAxisID==='y27'||ctx.dataset.yAxisID==='y41') v='$'+v.toFixed(1)+'bn';
               else if(ctx.dataset.yAxisID==='y28') v=v.toFixed(2)+'%';
               else if(ctx.dataset.yAxisID==='y24') v=v.toFixed(1)+'t';
@@ -1830,10 +1856,6 @@ function render(rows,predictions,dailyRows,quarterlyRows){
           position:'right',title:{display:true,text:'XAU/USD'},
           grid:{color:'rgba(255,255,255,0.07)'},display:false,offset:true,
           ticks:{callback:v=>'$'+v}
-        },
-        y6:{
-          position:'right',title:{display:true,text:'CB Demand (t)'},
-          grid:{display:false},display:false,offset:true
         },
         y27:{
           position:'right',title:{display:true,text:'Central Bank USD Reserves (USD bn)'},
@@ -1966,6 +1988,10 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         y41:{
           position:'right',title:{display:true,text:'Fed Total Assets (USD bn)'},
           grid:{display:false},display:false,offset:true
+        },
+        y42:{
+          position:'right',title:{display:true,text:'CB Gold Purchases (t)'},
+          grid:{display:false},display:false,offset:true
         }
       }
     }
@@ -2053,8 +2079,13 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const corrDDPanel=document.getElementById('corrDDPanel');
   const corrChecks=document.getElementById('corrChecks');
   const corrS2=document.getElementById('corrS2');
-  const shiftSlider=document.getElementById('shiftSlider');
-  const shiftLabel=document.getElementById('shiftLabel');
+  const lagInput=document.getElementById('lagInput');
+  const lagMinus=document.getElementById('lagMinus');
+  const lagPlus=document.getElementById('lagPlus');
+  function getLag(){
+    const n=parseInt(lagInput.value,10);
+    return Number.isFinite(n)?n:0;
+  }
   const curveInfo=document.getElementById('curveInfo');
   function updateCurveInfo(checked){
     if(!checked.length){ curveInfo.textContent=''; return; }
@@ -2136,7 +2167,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     updateDDLabel(checked);
     updateCurveInfo(checked);
     const v2=corrS2.value;
-    const shift=parseInt(shiftSlider.value);
+    const shift=getLag();
     if(v2){
       const dsIndex=idxForLabel(v2);
       if(dsIndex!==null){
@@ -2168,8 +2199,15 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   });
   corrChecks.addEventListener('change',updateSelection);
   corrS2.addEventListener('change',updateSelection);
-  shiftSlider.addEventListener('input',()=>{
-    shiftLabel.textContent=shiftSlider.value>0?'+'+shiftSlider.value:shiftSlider.value;
+  function setLag(n){
+    lagInput.value=String(n);
+    updateSelection();
+  }
+  lagMinus.addEventListener('click',()=>setLag(getLag()-1));
+  lagPlus.addEventListener('click',()=>setLag(getLag()+1));
+  lagInput.addEventListener('input',updateSelection);
+  lagInput.addEventListener('change',()=>{
+    if(!Number.isFinite(parseInt(lagInput.value,10))) lagInput.value='0';
     updateSelection();
   });
   updateSelection();
