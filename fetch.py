@@ -379,7 +379,7 @@ def fetch_daily_series(output: str = "daily_series.csv"):
     if os.path.exists(output):
         existing = pd.read_csv(output)
         existing["date"] = pd.to_datetime(existing["date"])
-        for col in ("comex_gc_close", "btc_usd"):
+        for col in ("comex_gc_close", "btc_usd", "usd_cny"):
             if col in existing.columns:
                 merged = merged.merge(
                     existing[["date", col]], on="date", how="outer"
@@ -425,6 +425,32 @@ def fetch_brent():
     df = last_trading_day_close(df)
     df["month"] = df["month"].astype(str)
     update_dashboard(df[["month", "close"]].rename(columns={"close": "brent_usd"}).round(1))
+
+
+def fetch_world_crude_oil_production():
+    url = "https://www.eia.gov/opendata/bulk/INTL.zip"
+    rows = []
+    with zipfile.ZipFile(io.BytesIO(http_get(url, timeout=90))) as archive:
+        with archive.open("INTL.txt") as handle:
+            for line in handle:
+                entry = json.loads(line)
+                if entry.get("series_id") != "INTL.57-1-WORL-TBPD.M":
+                    continue
+                for period, value in entry["data"]:
+                    if value in ("--", None, ""):
+                        continue
+                    try:
+                        number = float(value)
+                    except (TypeError, ValueError):
+                        continue
+                    rows.append({
+                        "month": f"{period[:4]}-{period[4:6]}",
+                        "world_crude_oil_production": number,
+                    })
+                break
+            else:
+                raise RuntimeError("EIA INTL.zip missing INTL.57-1-WORL-TBPD.M")
+    update_dashboard(pd.DataFrame(rows).round(1))
 
 
 def fetch_au9999():
@@ -657,6 +683,39 @@ def fetch_usd_cny():
     df = df.set_index("date").resample("ME").mean(numeric_only=True).dropna().reset_index()
     df["month"] = df["date"].dt.strftime("%Y-%m")
     update_dashboard(df[["month", "usd_cny"]].round(2))
+
+
+def fetch_usd_cny_daily(output: str = "daily_series.csv"):
+    url = (
+        "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        "?id=DEXCHUS&cosd=1981-01-02&coed=9999-12-31"
+    )
+    df = pd.read_csv(io.BytesIO(http_get(url)))
+    df.columns = ["date", "usd_cny"]
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["usd_cny"] = pd.to_numeric(df["usd_cny"], errors="coerce")
+    df = (
+        df.dropna(subset=["date", "usd_cny"])
+        .sort_values("date")
+        .drop_duplicates("date")
+    )
+    df["usd_cny"] = df["usd_cny"].round(4)
+    updates = df.assign(date=df["date"].dt.strftime("%Y-%m-%d"))
+    if os.path.exists(output):
+        daily = pd.read_csv(output)
+        daily["date"] = pd.to_datetime(daily["date"]).dt.strftime("%Y-%m-%d")
+    else:
+        daily = pd.DataFrame(columns=["date"])
+    merged = daily.merge(updates, on="date", how="outer", suffixes=("", "_new"))
+    if "usd_cny_new" in merged.columns:
+        if "usd_cny" in daily.columns:
+            merged["usd_cny"] = merged["usd_cny"].combine_first(merged["usd_cny_new"])
+        else:
+            merged["usd_cny"] = merged["usd_cny_new"]
+        merged = merged.drop(columns="usd_cny_new")
+    merged = merged.sort_values("date").reset_index(drop=True)
+    merged.to_csv(output, index=False)
+    print(f"Updated {len(merged)} daily rows in {output}")
 
 
 def fetch_walcl():
@@ -913,6 +972,7 @@ def update_all(timeout: int = TASK_TIMEOUT):
         ("copper", fetch_copper, (), {}),
         ("oil", fetch_oil, (), {}),
         ("brent", fetch_brent, (), {}),
+        ("world_crude_oil_production", fetch_world_crude_oil_production, (), {}),
         ("au9999", fetch_au9999, (), {}),
         ("fed_rate_market_implied", fetch_fed_rate_market_implied, (), {}),
         ("daily_series", fetch_daily_series, (), {}),
@@ -928,6 +988,7 @@ def update_all(timeout: int = TASK_TIMEOUT):
         ("fund_011148", fetch_fund_011148, (), {}),
         ("nasdaq", fetch_nasdaq, (), {}),
         ("usd_cny", fetch_usd_cny, (), {}),
+        ("usd_cny_daily", fetch_usd_cny_daily, (), {}),
         ("twexb", fetch_twexb, (), {}),
         ("zijin", fetch_zijin, (), {}),
         ("tencent", fetch_tencent, (), {}),
@@ -1046,6 +1107,7 @@ if __name__ == "__main__":
     parser.add_argument("--copper", action="store_true", help="Fetch monthly COMEX copper (HG) price")
     parser.add_argument("--oil", action="store_true", help="Fetch monthly NYMEX WTI crude oil (CL) price, USD/bbl")
     parser.add_argument("--brent", action="store_true", help="Fetch monthly ICE Brent crude oil (OIL) price, USD/bbl")
+    parser.add_argument("--world-crude-oil-production", action="store_true", help="Fetch monthly world crude oil production (EIA, thousand barrels/day)")
     parser.add_argument("--au9999", action="store_true", help="Fetch monthly SGE Au99.99 gold price (CNY/g)")
     parser.add_argument("--china-cb-gold-purchases", action="store_true", help="Fetch monthly Chinese central bank net gold purchases (tonnes)")
     parser.add_argument("--cb-demand", action="store_true", help="Fetch quarterly central-bank gold demand (tonnes)")
@@ -1077,6 +1139,7 @@ if __name__ == "__main__":
     parser.add_argument("--fund-023638", action="store_true", help="Fetch monthly NAV of China fund 023638")
     parser.add_argument("--fund-011148", action="store_true", help="Fetch monthly NAV of China fund 011148")
     parser.add_argument("--usd-cny", action="store_true", help="Fetch monthly USD/CNY exchange rate")
+    parser.add_argument("--usd-cny-daily", action="store_true", help="Fetch daily USD/CNY exchange rate")
     parser.add_argument("--twexb", action="store_true", help="Fetch monthly Broad Trade-Weighted USD Index (FRED DTWEXBGS)")
     parser.add_argument("--zijin", action="store_true", help="Fetch monthly Zijin Mining (601899.SH) stock price")
     parser.add_argument("--tencent", action="store_true", help="Fetch monthly Tencent HK (0700.HK) stock price")
@@ -1155,6 +1218,8 @@ if __name__ == "__main__":
         fetch_oil()
     elif args.brent:
         fetch_brent()
+    elif args.world_crude_oil_production:
+        fetch_world_crude_oil_production()
     elif args.au9999:
         fetch_au9999()
     elif args.gpr:
@@ -1179,6 +1244,8 @@ if __name__ == "__main__":
         fetch_tencent()
     elif args.usd_cny:
         fetch_usd_cny()
+    elif args.usd_cny_daily:
+        fetch_usd_cny_daily()
     elif args.twexb:
         fetch_twexb()
     elif args.zijin:
