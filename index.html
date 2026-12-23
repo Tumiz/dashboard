@@ -215,9 +215,10 @@ function render(rows,predictions,dailyRows,quarterlyRows){
       date:r.date,
       close:num(r.close),
       comexClose:num(r.comex_gc_close),
-      btcUsd:num(r.btc_usd)
+      btcUsd:num(r.btc_usd),
+      usdCny:num(r.usd_cny)
     }))
-    .filter(r=>r.date&&(r.close!=null||r.comexClose!=null||r.btcUsd!=null));
+    .filter(r=>r.date&&(r.close!=null||r.comexClose!=null||r.btcUsd!=null||r.usdCny!=null));
   const M={}; rows.forEach(r=>M[r.month]=r);
   const Q={}; (quarterlyRows||[]).forEach(r=>Q[r.month]=r);
   const months=rows.map(r=>r.month);
@@ -274,13 +275,15 @@ function render(rows,predictions,dailyRows,quarterlyRows){
       x,
       close:row.close,
       comexClose:row.comexClose,
-      btcUsd:row.btcUsd
+      btcUsd:row.btcUsd,
+      usdCny:row.usdCny
     };
   }).filter(Boolean);
   const dailyPointByDate=new Map(dailyPoints.map(point=>[point.date,point]));
   const dailyXauPoints=dailyPoints.filter(point=>point.close!=null).map(point=>({x:point.x,y:point.close}));
   const dailyComexGoldPoints=dailyPoints.filter(point=>point.comexClose!=null).map(point=>({x:point.x,y:point.comexClose}));
   const dailyBtcPoints=dailyPoints.filter(point=>point.btcUsd!=null).map(point=>({x:point.x,y:point.btcUsd}));
+  const dailyUsdCnyPoints=dailyPoints.filter(point=>point.usdCny!=null).map(point=>({x:point.x,y:point.usdCny}));
   const dailyComexGoldCurvePoints=(()=>{
     const monthlyLows=new Map();
     for(const point of dailyPoints){
@@ -351,32 +354,30 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   });
   const forecastCurveLabels=[
     'Monthly Forecast Low',
-    'Monthly Forecast High',
-    'Three-Month Forecast Low',
-    'Three-Month Forecast High'
+    'Monthly Forecast High'
   ];
   const shiftMonth=(month,offset)=>{
     const [year,monthNumber]=month.split('-').map(Number);
     const shifted=new Date(Date.UTC(year,monthNumber-1+offset,1));
     return `${shifted.getUTCFullYear()}-${String(shifted.getUTCMonth()+1).padStart(2,'0')}`;
   };
-  const forecastCurveData=(forecast,durationMonths,bound)=>{
-    const price=forecast?.[`predicted_${bound}_price`];
-    if(!Number.isFinite(price)) return [];
-    const endMonth=forecast.month;
-    const startMonth=shiftMonth(endMonth,1-durationMonths);
-    const endDate=new Date(Date.UTC(
-      Number(endMonth.slice(0,4)),
-      Number(endMonth.slice(5,7)),
-      0
-    )).getUTCDate();
-    const startX=dateToX(`${startMonth}-01`);
-    const endX=dateToX(`${endMonth}-${String(endDate).padStart(2,'0')}`);
-    if(startX==null||endX==null) return [];
-    return [{x:startX,y:price},{x:endX,y:price}];
-  };
   const monthlyBoundLabels=[forecastCurveLabels[0],forecastCurveLabels[1]];
   const monthlyBoundsOption='Monthly Forecast Bounds';
+  const quarterlyBoundLabels=['Quarterly Forecast Low','Quarterly Forecast High'];
+  const quarterlyBoundsOption='Quarterly Forecast Bounds';
+  const quarterBoundSegment=(month,value)=>{
+    const [year,monthNumber]=month.split('-').map(Number);
+    const daysInMonth=new Date(Date.UTC(year,monthNumber,0)).getUTCDate();
+    const startX=dateToX(`${shiftMonth(month,-2)}-01`);
+    const endX=dateToX(`${month}-${String(daysInMonth).padStart(2,'0')}`);
+    return startX==null||endX==null?null:[{x:startX,y:value},{x:endX,y:value}];
+  };
+  const quarterlyBoundData=bound=>Object.entries(predictions.quarterly_series||{})
+    .filter((_,index)=>index%3===0)
+    .flatMap(([month,entry])=>{
+      const value=entry?.[`predicted_${bound}_price`];
+      return Number.isFinite(value)?quarterBoundSegment(month,value)||[]:[];
+    });
   const monthBoundSegment=(month,value)=>{
     const [year,monthNumber]=month.split('-').map(Number);
     const daysInMonth=new Date(Date.UTC(year,monthNumber,0)).getUTCDate();
@@ -392,28 +393,29 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     {
       label:forecastCurveLabels[0],
       data:monthlyBoundData('low'),
-      borderColor:'#34d399',
-      borderDash:[7,4]
+      borderColor:'#16a34a',
+      borderDash:[8,4]
     },
     {
       label:forecastCurveLabels[1],
       data:monthlyBoundData('high'),
-      borderColor:'#fb7185',
-      borderDash:[7,4]
+      borderColor:'#dc2626',
+      borderDash:[8,4]
     },
     {
-      label:forecastCurveLabels[2],
-      data:forecastCurveData(predictions.forecasts?.three_months,3,'low'),
-      borderColor:'#60a5fa',
-      borderDash:[3,4]
+      label:quarterlyBoundLabels[0],
+      data:quarterlyBoundData('low'),
+      borderColor:'#00b0ff',
+      borderDash:[2,4]
     },
     {
-      label:forecastCurveLabels[3],
-      data:forecastCurveData(predictions.forecasts?.three_months,3,'high'),
-      borderColor:'#a78bfa',
-      borderDash:[3,4]
+      label:quarterlyBoundLabels[1],
+      data:quarterlyBoundData('high'),
+      borderColor:'#d500f9',
+      borderDash:[2,4]
     }
   ];
+  const forecastBoundLabelSet=new Set([...monthlyBoundLabels,...quarterlyBoundLabels]);
   const xYCurveLabels=new Set(forecastCurveLabels);
   const gprices=[...new Array(preLabels.length).fill(null),...goldMonths.map(m=>num(M[m].au9999_close)),...new Array(extMonths.length).fill(null),...new Array(labels.length-preLabels.length-goldMonths.length-extMonths.length).fill(null)];
   const col=key=>labels.map(m=>{const r=M[m];return r&&r[key]!==''?num(r[key]):null});
@@ -456,6 +458,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const copperOnLabels=col('copper_close');
   const oilOnLabels=col('oil_usd');
   const brentOnLabels=col('brent_usd');
+  const worldCrudeOilProductionOnLabels=col('world_crude_oil_production');
   const tencentOnLabels=col('tencent_close');
   const cac40OnLabels=col('cac40_close');
   const daxOnLabels=col('dax_close');
@@ -484,7 +487,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   Chart.Interaction.modes.monthlyIndex = function(chart,event,_options,useFinalPosition){
     const dailyIndices=new Set(chart.data.datasets
       .map((dataset,index)=>[dataset.label,index])
-      .filter(([label])=>label===dailyCloseLabel||label===dailyComexGoldLabel||label===dailyComexGoldCurveLabel||label===dailyBtcLabel||xYCurveLabels.has(label))
+      .filter(([label])=>dailyCurveLabelSet.has(label)||xYCurveLabels.has(label)||forecastBoundLabelSet.has(label))
       .map(([,index])=>index));
     const metas=chart.getSortedVisibleDatasetMetas().filter(meta=>!dailyIndices.has(meta.index));
     if(!metas.length) return [];
@@ -528,6 +531,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     else if(axis==='y38') formatted='¥'+value.toFixed(4);
     else if(axis==='y39') formatted='¥'+value.toFixed(4);
     else if(axis==='y40') formatted='¥'+value.toFixed(4);
+    else if(axis==='y43') formatted=value.toLocaleString('en-US',{maximumFractionDigits:0})+' kb/d';
     else formatted=value.toFixed(1);
     return `<span class="hover-value" style="color:${dataset.borderColor}">${esc(dataset.label)}: ${formatted}</span>`;
   }
@@ -538,7 +542,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         const meta=chart.getDatasetMeta(datasetIndex);
         return !dataset.hidden&&!meta.hidden;
       })
-      .filter(dataset=>dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&dataset.label!==dailyBtcLabel&&!xYCurveLabels.has(dataset.label))
+      .filter(dataset=>!dailyCurveLabelSet.has(dataset.label)&&!xYCurveLabels.has(dataset.label)&&!forecastBoundLabelSet.has(dataset.label))
       .map(dataset=>hoverValue(dataset,dataset.data[index]))
       .filter(Boolean);
     hoverValues.innerHTML=`<span class="hover-month">${esc(labels[index]||'')}</span>${values.join('')}`;
@@ -553,7 +557,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     const point=dailyPointByDate.get(date);
     const values=[];
     if(!point) values.push('<span class="hover-value">No daily close on this date</span>');
-    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose'],[dailyComexGoldCurveLabel,'comexCurve'],[dailyBtcLabel,'btcUsd']]){
+    for(const [label,key] of [[dailyCloseLabel,'close'],[dailyComexGoldLabel,'comexClose'],[dailyComexGoldCurveLabel,'comexCurve'],[dailyBtcLabel,'btcUsd'],[dailyUsdCnyLabel,'usdCny']]){
       if(!point||point[key]==null||!isCurveVisible(chart,label)) continue;
       const dataset=chart.data.datasets.find(ds=>ds.label===label);
       const value=hoverValue(dataset,point[key]);
@@ -579,7 +583,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
       const monthlyValues=chart.data.datasets
         .filter((dataset,index)=>{
           const meta=chart.getDatasetMeta(index);
-          return !dataset.hidden&&!meta.hidden&&dataset.label!==dailyCloseLabel&&dataset.label!==dailyComexGoldLabel&&dataset.label!==dailyComexGoldCurveLabel&&dataset.label!==dailyBtcLabel&&!xYCurveLabels.has(dataset.label);
+          return !dataset.hidden&&!meta.hidden&&!dailyCurveLabelSet.has(dataset.label)&&!xYCurveLabels.has(dataset.label)&&!forecastBoundLabelSet.has(dataset.label);
         })
         .map(dataset=>hoverValue(dataset,dataset.data[monthIndex]))
         .filter(Boolean);
@@ -742,6 +746,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'Copper (COMEX)':copperOnLabels,
     'Crude Oil WTI':oilOnLabels,
     'Brent Crude':brentOnLabels,
+    'World Crude Oil Production (kb/d)':worldCrudeOilProductionOnLabels,
     'CAC 40':cac40OnLabels,
     'DAX':daxOnLabels,
     'S&P 500':sp500OnLabels,
@@ -756,17 +761,26 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   const dailyComexGoldLabel='COMEX Gold (Daily Close)';
   const dailyComexGoldCurveLabel='COMEX Gold (5% Log-Price Support Curve)';
   const dailyBtcLabel='BTC/USD (Daily Close)';
+  const dailyUsdCnyLabel='USD/CNY (Daily Close)';
+  const dailyCurveLabelSet=new Set([
+    dailyCloseLabel,
+    dailyComexGoldLabel,
+    dailyComexGoldCurveLabel,
+    dailyBtcLabel,
+    dailyUsdCnyLabel
+  ]);
   const dailySeriesBase={
-    [dailyBtcLabel]:dailyBtcPoints
+    [dailyBtcLabel]:dailyBtcPoints,
+    [dailyUsdCnyLabel]:dailyUsdCnyPoints
   };
   const curveNames=[
     dailyCloseLabel,
     dailyComexGoldLabel,
     dailyComexGoldCurveLabel,
     dailyBtcLabel,
+    dailyUsdCnyLabel,
     monthlyBoundsOption,
-    forecastCurveLabels[2],
-    forecastCurveLabels[3],
+    quarterlyBoundsOption,
     ...Object.keys(signalMap).sort((a,b)=>a.localeCompare(b))
   ];
   const curveMeaning={
@@ -774,9 +788,9 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     [dailyComexGoldLabel]:'Daily COMEX gold futures close in USD per troy ounce (GC).',
     [dailyComexGoldCurveLabel]:'5th-percentile trend of monthly COMEX lows in log-price space, shifted at least 0.1% below every daily close.',
     [dailyBtcLabel]:'Daily Bitcoin price in USD; risk/liquidity alternative asset comparison.',
+    [dailyUsdCnyLabel]:'Daily US dollar to Chinese yuan spot exchange rate (FRED DEXCHUS).',
     [monthlyBoundsOption]:'Walk-forward monthly model predicted low and high price bounds for every month in predictions.json.',
-    [forecastCurveLabels[2]]:'Predicted three-month low-price bound, shown across the forecast quarter.',
-    [forecastCurveLabels[3]]:'Predicted three-month high-price bound, shown across the forecast quarter.',
+    [quarterlyBoundsOption]:'Walk-forward 3-month (quarterly) model predicted low and high price bounds, sampled every third forecast month so consecutive quarters do not overlap.',
     'Au99.99 (¥/g)':'China Au99.99 spot gold price in yuan per gram (SGE).',
     'USD Index':'US Dollar Index (DXY), strength of USD against a basket of currencies.',
     'US CPI YoY (%)':'US Consumer Price Index year-over-year inflation rate.',
@@ -806,7 +820,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'EU GDP Growth (YoY, %)':'Euro area/EU real GDP growth, year-over-year.',
     'NASDAQ':'NASDAQ Composite index level; US growth/tech equity benchmark.',
     'Tencent (0700.HK)':'Tencent Holdings stock price in HKD (0700.HK).',
-    'USD/CNY':'US dollar to Chinese yuan exchange rate.',
+    'USD/CNY':'Monthly average US dollar to Chinese yuan exchange rate (FRED DEXCHUS).',
     'Trade-Wtd USD (TWEXB)':'Trade-weighted US dollar index (broad).',
     'Zijin Mining (601899)':'Zijin Mining stock price in CNY (601899.SS).',
     'Nonferrous Metals ETF Feeder (010990)':'NAV of Nonferrous Metals ETF feeder fund (010990).',
@@ -817,6 +831,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     'Copper (COMEX)':'COMEX copper futures price; industrial demand/proxy.',
     'Crude Oil WTI':'WTI crude oil price in USD per barrel.',
     'Brent Crude':'Brent crude oil price in USD per barrel.',
+    'World Crude Oil Production (kb/d)':'Monthly world crude oil including lease condensate production in thousand barrels/day (EIA International Energy Statistics, INTL.57-1-WORL-TBPD.M).',
     'CAC 40':'France CAC 40 equity index.',
     'DAX':'Germany DAX equity index.',
     'S&P 500':'S&P 500 US large-cap equity index.',
@@ -856,7 +871,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         <div class="corr-dd" id="corrDD">
           <button class="corr-dd-btn" id="corrDDToggle" type="button">Select curves <span class="caret">&#9662;</span></button>
           <div class="corr-dd-panel" id="corrDDPanel">
-            <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel||s===monthlyBoundsOption?' checked':''}>${s}</label>`).join('')}</div>
+            <div class="corr-checks" id="corrChecks">${curveNames.map(s=>`<label><input type="checkbox" value="${s}"${s===dailyComexGoldLabel?' checked':''}>${s}</label>`).join('')}</div>
             <div class="corr-dd-actions"><button type="button" id="corrAll">All</button><button type="button" id="corrNone">None</button></div>
             <div class="corr-dd-info" id="curveInfo" aria-live="polite"></div>
           </div>
@@ -1615,6 +1630,22 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         pointHitRadius:0,
         yAxisID:'y31'
       },{
+        label:'World Crude Oil Production (kb/d)',
+        data:worldCrudeOilProductionOnLabels,
+        hidden:true,
+        borderColor:'#f59e0b',
+        backgroundColor:'rgba(245,158,11,0.1)',
+        fill:false,
+        borderWidth:2.5,
+        tension:0,
+        pointBackgroundColor:'#f59e0b',
+        pointBorderColor:'#fff',
+        pointBorderWidth:1.5,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        yAxisID:'y43'
+      },{
         label:dailyComexGoldCurveLabel,
         data:dailyComexGoldCurvePoints,
         parsing:false,
@@ -1686,6 +1717,21 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         pointHoverRadius:0,
         pointHitRadius:0,
         yAxisID:'y25'
+      },{
+        label:dailyUsdCnyLabel,
+        data:dailyUsdCnyPoints,
+        hidden:false,
+        parsing:false,
+        borderColor:'#0ea5e9',
+        backgroundColor:'rgba(14,165,233,0.08)',
+        fill:false,
+        tension:0,
+        spanGaps:true,
+        borderWidth:1.5,
+        pointRadius:0,
+        pointHoverRadius:0,
+        pointHitRadius:0,
+        yAxisID:'y13'
       },{
         label:dailyCloseLabel,
         data:dailyXauPoints,
@@ -1841,6 +1887,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
               else if(ctx.dataset.yAxisID==='y38') v='¥'+v.toFixed(4);
               else if(ctx.dataset.yAxisID==='y39') v='¥'+v.toFixed(4);
               else if(ctx.dataset.yAxisID==='y40') v='¥'+v.toFixed(4);
+              else if(ctx.dataset.yAxisID==='y43') v=v.toLocaleString('en-US',{maximumFractionDigits:0})+' kb/d';
               else v=v.toFixed(1);
               return ctx.dataset.label+': '+v;
             }
@@ -2012,6 +2059,10 @@ function render(rows,predictions,dailyRows,quarterlyRows){
         y42:{
           position:'right',title:{display:true,text:'CB Gold Purchases (t)'},
           grid:{display:false},display:false,offset:true
+        },
+        y43:{
+          position:'right',title:{display:true,text:'World Crude Oil (kb/d)'},
+          grid:{display:false},display:false,offset:true
         }
       }
     }
@@ -2136,7 +2187,7 @@ function render(rows,predictions,dailyRows,quarterlyRows){
   }
   function updatePanDropdown(checked){
     const prev=corrS2.value;
-    const panOptions=checked.filter(s=>s!==dailyCloseLabel&&s!==monthlyBoundsOption&&!xYCurveLabels.has(s));
+    const panOptions=checked.filter(s=>s!==dailyCloseLabel&&s!==monthlyBoundsOption&&s!==quarterlyBoundsOption&&!xYCurveLabels.has(s));
     corrS2.innerHTML='<option value="">— pan —</option>'+panOptions.map(s=>`<option value="${s}"${s===prev?' selected':''}>${s}</option>`).join('');
   }
   function updateDDLabel(checked){
@@ -2147,8 +2198,9 @@ function render(rows,predictions,dailyRows,quarterlyRows){
     const checked=getChecked();
     const visibleNames=new Set(checked);
     const showMonthlyBounds=visibleNames.has(monthlyBoundsOption);
+    const showQuarterlyBounds=visibleNames.has(quarterlyBoundsOption);
     chart.data.datasets.forEach((ds,idx)=>{
-      const show=visibleNames.has(ds.label)||(showMonthlyBounds&&monthlyBoundLabels.includes(ds.label));
+      const show=visibleNames.has(ds.label)||(showMonthlyBounds&&monthlyBoundLabels.includes(ds.label))||(showQuarterlyBounds&&quarterlyBoundLabels.includes(ds.label));
       ds.hidden=!show;
       chart.getDatasetMeta(idx).hidden=!show;
     });
