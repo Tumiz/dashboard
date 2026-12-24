@@ -611,5 +611,112 @@
         "url": "https://www.cnbc.com/2026/11/04/private-companies-added-86000-jobs-in-october-slightly-higher-than-expected-adp-says.html"
       }
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "title": "U.S. payrolls unexpectedly fell 6,000 in November; unemployment rate at 4%",
+    "urls": [
+      {
+        "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+        "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+      },
+      {
+        "title": "10-year Treasury yield slides after unexpected November decline in jobs",
+        "url": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "fomc": true,
+    "title": "Fed raises rates by 25 basis points to 4%-4.25% and signals two more hikes in 2027",
+    "urls": [
+      {
+        "title": "Federal Reserve issues FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+        "title": "Fed hikes rates and signals two more coming in 2027",
+        "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "U.S. consumer prices dip 0.1% in November; annual inflation stays at 3.7%",
+    "urls": [
+      {
+        "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
+        "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "title": "ECB raises deposit rate by 25 basis points to 2.75%",
+    "urls": [
+      {
+        "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+        "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Bank of England unexpectedly holds rates at 4% in 5-4 vote",
+    "urls": [
+      {
+        "title": "Interest rate held unexpectedly - find out how it affects you",
+        "url": "https://news.sky.com/story/interest-rate-bank-of-england-mortgage-pension-live-latest-13040934?postid=13060199"
+      },
+      {
+        "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+        "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+    "urls": [
+      {
+        "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+        "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Japan core inflation rises to 2.6%, highest in a year, ahead of BOJ rate decision",
+    "urls": [
+      {
+        "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+        "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "U.S. November PCE inflation rises to 3.8%; core PCE hits three-year high of 3.4%",
+    "urls": [
+      {
+        "title": "Core inflation accelerated to a three-year high, Fed's preferred measure shows",
+        "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
+      },
+      {
+        "title": "Dollar gains as inflation, growth data back Fed hike bets",
+        "url": "https://www.cnbc.com/2026/12/23/dollar-price-today-federal-reserve-forex-euro.html"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "U.S. and China extend trade truce by six months",
+    "urls": [
+      {
+        "title": "Trump's U.S.-China trade truce extended by six months, Bessent says",
+        "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+      }
+    ]
   }
 ]
